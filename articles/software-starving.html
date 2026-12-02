@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>软件曾吞噬世界，如今正走向饥饿而死 | Software Ate the World. Now It’s Starving to Death.</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #121110;
+      --surface: #1c1a18;
+      --surface-alt: #252220;
+      --text: #f5f2ed;
+      --text-muted: #a8a29e;
+      --border: #2e2a27;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.12);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .brand-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      color: var(--text);
+    }
+
+    button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .theme-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .meta a:hover {
+      text-decoration: underline;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .hero .title-en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(19px, 2.3vw, 24px);
+      line-height: 1.35;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      font-weight: 500;
+    }
+
+    .hero-note {
+      font-size: 14px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 0;
+    }
+
+    .article-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+      transition: border-color 0.15s ease;
+    }
+
+    .row:hover {
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+    }
+
+    .row.heading-row {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--border);
+      border-radius: 0;
+      padding: 26px 4px 12px;
+      margin-top: 10px;
+    }
+
+    .row.heading-row h2 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .row.heading-row .en h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text-muted);
+      font-size: 19px;
+    }
+
+    .col p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.78;
+    }
+
+    .col.en p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.72;
+      color: color-mix(in srgb, var(--text) 90%, var(--text-muted));
+    }
+
+    .bullet {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .bullet-dot {
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 10px;
+    }
+
+    .media-note {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Stacked Mode */
+    body.mode-stacked .row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    body.mode-stacked .col.en {
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* English Only */
+    body.mode-en .row {
+      grid-template-columns: 1fr;
+    }
+    body.mode-en .col.zh {
+      display: none;
+    }
+
+    /* Chinese Only */
+    body.mode-zh .row {
+      grid-template-columns: 1fr;
+    }
+    body.mode-zh .col.en {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        padding: 24px 20px;
+      }
+      .row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px 18px;
+      }
+      .col.en {
+        padding-bottom: 10px;
+        border-bottom: 1px dashed var(--border);
+      }
+      body.mode-en .col.en,
+      body.mode-zh .col.en {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;opacity:0.75;">← 信号书架</a>
+        <span class="brand-tag">中英对照全文</span>
+        <span>Andrew Wilkinson · X Article</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" title="切换深浅色主题">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="meta">
+        <span>作者：Andrew Wilkinson (@awilkinson，Tiny 联合创始人)</span>
+        <span>发布时间：2026-11-30</span>
+        <a href="https://x.com/awilkinson/status/2127434438682542350" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+      </div>
+      <h1>软件曾吞噬世界，如今正走向饥饿而死</h1>
+      <p class="title-en">Software Ate the World. Now It’s Starving to Death.</p>
+      <p class="hero-note">核心引语：Long Live Software. RIP Software Billionaires.（软件永存，软件亿万富翁安息。）</p>
+    </section>
+
+    <div class="article-body">
+
+      <div class="row">
+        <div class="col en"><p>Even typing this makes me squirm a little, because I’ve spent the last twenty years building, buying, and holding internet and software businesses.</p></div>
+        <div class="col zh"><p>就连敲下这句话都让我有点坐立不安，因为过去二十年里，我一直在创办、收购并持有互联网和软件公司。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>I love software. I made my whole career buying what I like to call the dry cleaners and car washes of the internet—profitable, unglamorous software companies with sticky recurring revenue—and leaving them alone to compound.</p></div>
+        <div class="col zh"><p>我热爱软件。我的整个职业生涯，靠的都是收购我称之为“互联网里的干洗店和洗车行”的公司——那些利润丰厚、毫不花哨、拥有高粘性经常性收入的软件企业——然后放手让它们复利增长。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>For two decades, SaaS was the greatest business model on earth. High margins, locked-in customers, predictable cash flow. Whole private equity empires—Vista, Thoma Bravo, Constellation Software—built tens of billions in wealth treating software subscriptions like invincible, inflation-protected tollbooths.</p></div>
+        <div class="col zh"><p>二十年来，SaaS 是地球上最伟大的商业模式。高利润率、被深度锁定的客户、可预测的现金流。Vista、Thoma Bravo、Constellation Software 等一整个私募股权帝国，正是把软件订阅当成坚不可摧、抗通胀的高速公路收费站，才积累起数百亿美元的财富。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Now? I think software is basically over as a category.</p></div>
+        <div class="col zh"><p>现在呢？我认为作为一个商业品类，软件基本已经结束了。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>We’re a bunch of portrait painters, and the camera just came out.</p></div>
+        <div class="col zh"><p>我们就像一群肖像画家，而照相机刚刚问世。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Fifteen years ago, Marc Andreessen famously wrote that software is eating the world.</p></div>
+        <div class="col zh"><p>十五年前，马克·安德森（Marc Andreessen）写下了那句名言：软件正在吞噬世界。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Soon, OpenAI, Anthropic, and Google are going to eat software.</p></div>
+        <div class="col zh"><p>很快，OpenAI、Anthropic 和 Google 就会把软件吞噬殆尽。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Investor Brad Gerstner recently shared a simple mental model for investing right now: “You want to own businesses that get better as the models get smarter.”</p></div>
+        <div class="col zh"><p>投资人布拉德·格斯特纳（Brad Gerstner）最近分享了一个当下投资的极简心智模型：“你要持有那些随着大模型变得更聪明而变得更好的生意。”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>When I heard him say this, it stopped me in my tracks.</p></div>
+        <div class="col zh"><p>听到他这么说时，我整个人瞬间停住了脚步。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Sit with it for a second. Which software businesses actually get better when the AI models can do more?</p></div>
+        <div class="col zh"><p>停下来想一秒钟：当 AI 模型能做的事情越来越多时，究竟有哪些软件公司会因此真正变得更好？</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>I look around at 95% of the software industry and I struggle to think of many.</p></div>
+        <div class="col zh"><p>环顾整个软件行业 95% 的公司，我绞尽脑汁也想不出几家。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Whenever I bring this up at dinners, founder friends immediately point to all the stuff that won’t go away—zombie subscriptions from older customers who never cancel, Fortune 500 bloatware, extreme compliance niches, or 40-year-old mainframe code nobody dares touch.</p></div>
+        <div class="col zh"><p>每当我在饭局上提起这个话题，做创始人的朋友总会立刻指出那些不会消失的东西——从不取消的老客户僵尸订阅、财富 500 强企业的臃肿软件、极端严格的合规细分市场，或者没人敢动的 40 年老大型机代码。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Then they always cap it off with the same line: “Relax. People said streaming would kill vinyl, too, and there are still record shops!”</p></div>
+        <div class="col zh"><p>然后他们总会用同一句话收尾：“放轻松，当年人们也说流媒体会杀死黑胶唱片，现在不照样还有唱片店吗！”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Sure. The difference is, the guy who owned a chain of record stores in 1995 flew around on a private jet. Today, he drives a beat-up Ford Taurus.</p></div>
+        <div class="col zh"><p>没错。但区别在于，1995 年拥有连锁唱片店的老板坐的是私人飞机，而今天他开的是一辆破旧的福特金牛座。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Software isn’t disappearing—in fact, there’s going to be more of it than ever.</p></div>
+        <div class="col zh"><p>软件并不会消失——事实上，未来的软件数量会比历史上任何时候都多。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>What’s dying are the margins, the moats, and the fortunes of the people who make it.</p></div>
+        <div class="col zh"><p>真正正在死去的，是利润率、护城河，以及软件制造者们的财富。</p></div>
+      </div>
+
+      <!-- Section 1 -->
+      <div class="row heading-row">
+        <div class="col en"><h2>Feature Not a Product</h2></div>
+        <div class="col zh"><h2>只是功能，而非产品</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You don’t even have to squint into the future to see this happening. Just look at the trail of wreckage over the last two years as OpenAI and Anthropic casually shipped minor product updates that turned billion-dollar companies, hot VC categories, and public SaaS darlings into checkboxes:</p></div>
+        <div class="col zh"><p>你甚至不需要眯着眼去眺望未来就能看到这一幕。只要看看过去两年留下的满目疮痍——OpenAI 和 Anthropic 只是随手发布几个小版本更新，就把一批十亿美元独角兽、热门风投赛道和上市 SaaS 宠儿变成了界面上的一个小复选框：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Stack Overflow:</strong> Monthly questions collapsed by 99% from its peak—falling from over 200,000 a month to around 1,400—because developers stopped leaving their terminals.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>Stack Overflow：</strong>月度提问量较峰值暴跌 99%——从每月超过 20 万个跌至约 1400 个——因为开发者已经不再离开终端了。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>AI Coding Startups:</strong> First, AI coding wrappers ate traditional dev tools. Now the frontier labs are eating the wrappers. Anthropic launched Claude Code (capturing over half of enterprise AI coding spend practically overnight) and OpenAI shipped Codex, stepping right in front of dozens of VC-backed coding startups. Windsurf (Codeium) saw its CEO poached by Google before getting chopped up and absorbed into Devin; Accel-backed vibe-coding rival Rocket—which was just chasing a $500M valuation—announced it’s shutting down completely.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>AI 编程初创公司：</strong>起初，AI 编程套壳应用吞噬了传统开发工具；如今，前沿模型实验室正在吞噬这些套壳应用。Anthropic 推出 Claude Code（几乎一夜之间拿下了企业级 AI 编程支出的半壁江山），OpenAI 推出了 Codex，直接挡在了数十家风投支持的编程初创公司面前。Windsurf（Codeium）的 CEO 被 Google 挖走，公司随后被拆解并入 Devin；获得 Accel 投资的氛围编程（vibe-coding）竞争对手 Rocket 不久前还在寻求 5 亿美元估值，如今已宣布彻底关停。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Chegg:</strong> ChatGPT absorbed its entire reason to exist. Chegg laid off two-thirds of its staff and lost 99% of its $14 billion market cap, trading around a buck a share.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>Chegg：</strong>ChatGPT 吞噬了它存在的全部意义。Chegg 裁员三分之二，140 亿美元市值蒸发了 99%，股价跌至 1 美元左右。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Character.ai:</strong> Went from a multi-billion-dollar unicorn darling to filing for bankruptcy once ChatGPT Voice, Memory, and custom personas became native features.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>Character.ai：</strong>在 ChatGPT 的语音、记忆和自定义角色成为原生功能后，这家公司从数十亿美元的独角兽宠儿一路滑向申请破产。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Tome:</strong> Raised tens of millions from top-tier VCs to be the future of AI slide decks, only to shut down its presentation app completely once Claude Artifacts and ChatGPT started generating decks and docs inline.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>Tome：</strong>从顶级风投融了数千万美元、立志成为 AI 幻灯片的未来，结果在 Claude Artifacts 和 ChatGPT 开始直接在对话内生成演示文稿和文档后，彻底关停了自家的演示应用。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Jasper &amp; Copywriting SaaS:</strong> Jasper raised at a $1.5 billion valuation, then got gutted the moment ChatGPT Canvas and Claude Projects turned marketing copy and tone-editing into a free default.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>Jasper 与文案 SaaS：</strong>Jasper 曾以 15 亿美元估值融资，随后在 ChatGPT Canvas 和 Claude Projects 把营销文案和语气润色变成免费默认功能的那一刻被彻底掏空。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Notion Mail:</strong> Notion launched its own hyped AI email app, then quietly shut it down after realizing users were bypassing inbox apps altogether and letting standalone AI agents manage their email directly.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>Notion Mail：</strong>Notion 推出了备受吹捧的自研 AI 邮件应用，但在意识到用户正在彻底绕过收件箱软件、直接让独立 AI Agent 管理邮件后，悄悄将其关停。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>The $285 Billion "Claude Cowork" Wipeout:</strong> Earlier this year, Anthropic dropped Claude Cowork alongside 11 open-source plugins for sales, finance, legal, and data. A journalist filmed himself building a working Monday.com Kanban clone in under ten minutes, and Wall Street panicked—erasing $285 billion in SaaS market cap in 48 hours.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>2850 亿美元的“Claude Cowork”大屠杀：</strong>今年早些时候，Anthropic 发布了 Claude Cowork 以及面向销售、财务、法务和数据的 11 个开源插件。一名记者拍下自己用不到十分钟搭出一个可用版 Monday.com 看板克隆体的视频，华尔街瞬间恐慌——48 小时内抹去了 2850 亿美元的 SaaS 市值。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Research Wrappers:</strong> Hundreds of Y Combinator startups built around document Q&amp;A, audio summaries (like Huxe, built by ex-NotebookLM devs, which just shut down), and market research got vaporized overnight by giant context windows and OpenAI’s Deep Research.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>研究套壳应用：</strong>数百家围绕文档问答、音频摘要（比如前 NotebookLM 团队开发的 Huxe，刚刚关停）以及市场调研建立的 YC 初创公司，在超长上下文窗口和 OpenAI Deep Research 的冲击下一夜蒸发。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Website Builders:</strong> Inside our own portfolio, we used to spend thousands of dollars a month on Webflow. Now we spend a fraction of that using ChatGPT sites or Vercel because AI handles the build end-to-end, making hosts like Wix and Webflow feel completely unnecessary.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>建站工具：</strong>就在我们自己的投资组合里，过去每个月要在 Webflow 上花掉数千美元；现在使用 ChatGPT 建站或 Vercel 只花原来的零头，因为 AI 端到端包办了构建，让 Wix 和 Webflow 这类托管建站工具显得完全多余。</p></div></div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="row heading-row">
+        <div class="col en"><h2>One Guy With Claude Just Cloned Adobe’s Entire Deca-Billion-Dollar Software Suite in Ten Days</h2></div>
+        <div class="col zh"><h2>一个人用 Claude，十天克隆了 Adobe 价值数百亿美元的全套软件</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Everyone already accepts the bloodbath at the low end—calorie trackers, habit apps, basic to-do lists. Instant race to the bottom.</p></div>
+        <div class="col zh"><p>低端市场的血洗大家早已接受——卡路里记录器、习惯养成应用、基础待办清单，瞬间陷入价格战。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Right now, smart technical founders comfort themselves by looking further up the stack.</p></div>
+        <div class="col zh"><p>此刻，聪明的技术型创始人正通过仰望技术栈更上层的产品来安慰自己。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>They say, “Sure, vibe coding kills wrapper apps. Try using Claude to rebuild Adobe Creative Cloud, or Microsoft Office, or Supabase. You’d be insane—it took thousands of genius engineers decades to build that stuff.”</p></div>
+        <div class="col zh"><p>他们会说：“没错，氛围编程能干掉套壳应用，但你试试用 Claude 重写 Adobe Creative Cloud、Microsoft Office 或者 Supabase？你一定是疯了——那可是成千上万名天才工程师花了几十年才造出来的东西。”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Except one guy just did exactly this.</p></div>
+        <div class="col zh"><p>然而，有个人刚刚就这么干了。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Recently, an engineer named Brandon Thomas used Claude to build clean-room, open-source, native Rust clones of seven flagship Adobe apps in about ten days under a project called ArtCraft—Photoshop (PhotoCraft), Premiere, After Effects, Illustrator, Lightroom, InDesign, and Acrobat. PhotoCraft racked up tens of thousands of GitHub stars almost overnight, opens layered .psd files, puts the shortcuts right where your hands expect them, and comes pre-wired so AI agents can drive the whole app.</p></div>
+        <div class="col zh"><p>最近，一位名叫布兰登·托马斯（Brandon Thomas）的工程师用 Claude 花了大约十天时间，在名为 ArtCraft 的项目下，用原生 Rust 从零干净室复刻了七款 Adobe 旗舰应用的开源克隆版——包括 Photoshop（PhotoCraft）、Premiere、After Effects、Illustrator、Lightroom、InDesign 和 Acrobat。PhotoCraft 几乎一夜之间在 GitHub 上斩获数万星标，支持打开分层 .psd 文件，快捷键就在你手习惯的位置，而且出厂就预接好了接口，AI Agent 可以直接操控整个应用。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Then, just for fun, he dropped open-source clones of Word, Excel, and PowerPoint a few days later, with AutoCAD and SolidWorks next on his hit list.</p></div>
+        <div class="col zh"><p>接着，纯粹为了好玩，几天后他又放出了 Word、Excel 和 PowerPoint 的开源克隆版，下一批目标名单上是 AutoCAD 和 SolidWorks。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Predictably, software engineers jumped into the replies to scoff: “I downloaded it and the brush tool is laggy! It’s only 60% of Photoshop! Not ready for client work!”</p></div>
+        <div class="col zh"><p>不出所料，软件工程师们涌进评论区嘲讽：“我下载试了，画笔工具卡得要命！只做到了 Photoshop 的 60%！根本没法用来接客户单子！”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Talk about missing the point. One guy with an AI subscription recreated sixty percent of Adobe’s $200-billion empire in ten days and handed it to an army of developers whose own coding agents are now submitting pull requests around the clock.</p></div>
+        <div class="col zh"><p>这简直完全抓错了重点。一个人只靠一份 AI 订阅，十天就复刻了 Adobe 2000 亿美元帝国的 60%，然后把它交给了成千上万名开发者——而这些开发者手里的编程 Agent 正 24 小时不停地提交 Pull Request。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>But even the people freaking out about open-source clones are still thinking too small.</p></div>
+        <div class="col zh"><p>但哪怕是那些为开源克隆体感到恐慌的人，格局依然还是小了。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Open-source knockoffs are just a three-year bridge. A free Photoshop clone on GitHub, or an open-source CRM, still has one massive point of friction: it requires you to switch. You still have to go find it, download it, host it, migrate your files, and learn a new tool. Inertia is a powerful drug, and plenty of businesses would still pay Adobe or Salesforce just to avoid the headache.</p></div>
+        <div class="col zh"><p>开源山寨版只是三年的过渡桥梁。GitHub 上的免费 Photoshop 克隆版或开源 CRM，仍然存在一个巨大的摩擦点：它需要你去切换。你得自己去找、去下载、去部署、迁移文件，还得学习新工具。惯性是一剂强效药，大量企业为了省去麻烦，依然愿意给 Adobe 或 Salesforce 付钱。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The real extinction event is what happens next—when you don't "switch" software at all, because ChatGPT and Claude intercept your intent upstream and simply generate the tool inline.</p></div>
+        <div class="col zh"><p>真正的灭绝事件是接下来会发生的事——届时你根本不需要“切换”软件，因为 ChatGPT 和 Claude 会直接在最上游截获你的意图，然后在对话内即时生成你需要的工具。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Think about what happens today when you Google "flights to New York." You don’t click through to Expedia, create an account, and learn their interface anymore. Google upstreamed the query and put a live flight-booking engine right inside the search box.</p></div>
+        <div class="col zh"><p>想想今天你在 Google 搜索“飞往纽约的航班”时会发生什么。你不再点进 Expedia、注册账号、学习它的界面了。Google 把需求截留到了上游，直接在搜索框里嵌入了一个实时机票预订引擎。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Now apply that to every piece of software on earth.</p></div>
+        <div class="col zh"><p>现在，把这个逻辑套用到地球上的每一款软件上。</p></div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="row heading-row">
+        <div class="col en"><h2>Soon it will take 8 seconds to generate Microsoft Excel.</h2></div>
+        <div class="col zh"><h2>很快，生成一套 Microsoft Excel 只需要 8 秒</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Fable 5.2 just rebuilt a working version of Microsoft Excel—complete with formulas and pivot tables—from scratch in roughly 50 hours (via @MatthewBerman).</p></div>
+        <div class="col zh"><p>Fable 5.2 刚刚从零开始重写了一个可用版的 Microsoft Excel——连公式和数据透视表都一应俱全——耗时大约 50 小时（消息来自 @MatthewBerman）。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Look at what happens if that rate of improvement simply holds:</p></div>
+        <div class="col zh"><p>看看如果这种进步速度只是单纯保持下去，会发生什么：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>2027: 7 hours</p></div>
+        <div class="col zh"><p>2027 年：7 小时</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>2028: 57 minutes</p></div>
+        <div class="col zh"><p>2028 年：57 分钟</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>2029: 8 minutes</p></div>
+        <div class="col zh"><p>2029 年：8 分钟</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>2030: 1 minute</p></div>
+        <div class="col zh"><p>2030 年：1 分钟</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>2031: 8 seconds</p></div>
+        <div class="col zh"><p>2031 年：8 秒</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>ChatGPT already tipped its hand by launching generative interfaces right inside chat results—ask a question today, and instead of a wall of text, it dynamically builds the cleanest way to interact with the answer, whether that’s an interactive map or a custom data view.</p></div>
+        <div class="col zh"><p>ChatGPT 已经通过在对话结果中直接推出生成式界面亮出了底牌——今天你问一个问题，它不再只吐出一堵文字墙，而是会动态构建出最清爽的交互方式来呈现答案，无论是交互式地图还是定制数据视图。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Within three to five years, when you drop a messy CSV into Claude or tell ChatGPT you need to edit a video or track sales leads, it won’t send you a link to Excel, Premiere, or HubSpot. It won’t even tell you to go download an open-source clone. It will spin up the exact interface and underlying software you need right inside the window—in less time than it takes to microwave a burrito.</p></div>
+        <div class="col zh"><p>三到五年内，当你把一个乱七八糟的 CSV 文件拖进 Claude，或者告诉 ChatGPT 你需要剪辑一段视频、追踪销售线索时，它不会给你发 Excel、Premiere 或 HubSpot 的链接，甚至不会让你去下载开源克隆版。它会在窗口里直接为你启动你所需要的那套界面和底层软件——耗时比用微波炉热一个墨西哥卷饼还要短。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You don't switch to a competitor. You never even leave the prompt box.</p></div>
+        <div class="col zh"><p>你不是切换到了竞争对手那里，你甚至根本没有离开过那个提示词输入框。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>How long until that climbs the rest of the stack and comes for Vercel itself? Or Supabase? PostHog? Even Stripe?</p></div>
+        <div class="col zh"><p>这股浪潮还要多久才会沿着技术栈一路向上攀爬，最终找上 Vercel 自己？或者 Supabase、PostHog，乃至 Stripe？</p></div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="row heading-row">
+        <div class="col en"><h2>The End of Focus as a Moat</h2></div>
+        <div class="col zh"><h2>“专注”作为护城河的时代终结了</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>For my entire career, the single best defense a small software company had against Big Tech was focus.</p></div>
+        <div class="col zh"><p>在我的整个职业生涯里，小软件公司抵御科技巨头最有效的单一武器，就是“专注”。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Whenever people worried that Google, Microsoft, or Apple would crush their startup, the classic startup advice was always the same: “Don’t worry. Big companies can’t focus on your tiny $50-million niche. They only have so many A-player PMs, designers, and engineers, and putting them on a small market is a distraction from their core business.”</p></div>
+        <div class="col zh"><p>每当有人担心 Google、微软或苹果会碾压自己的初创公司时，经典的创业建议总是同一套：“别担心，大公司没法专注在你那个区区 5000 万美元的细分市场。他们手里的顶尖产品经理、设计师和工程师数量有限，把人派去小市场会分散他们核心业务的精力。”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Look at how old-school Google gutted TripAdvisor over a decade:</p></div>
+        <div class="col zh"><p>看看旧时代的 Google 是如何用十年时间掏空 TripAdvisor 的：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>2010: You Google "hotels in New York" → Google sends you to TripAdvisor.</p></div>
+        <div class="col zh"><p>2010 年：你在 Google 搜索“纽约酒店” → Google 把你导流给 TripAdvisor。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>2020: You Google "hotels in New York" → Google displays its own hotel booking widget right at the top of the page and keeps the toll for itself. RIP TripAdvisor (go check their stock chart from 2015 to today).</p></div>
+        <div class="col zh"><p>2020 年：你在 Google 搜索“纽约酒店” → Google 直接在页面顶部展示自家的酒店预订组件，把过路费留给自己。安息吧，TripAdvisor（去看看它从 2015 年至今的股价走势图就知道了）。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Google made hundreds of billions watching what people searched for and building vertical products on top of the highest-traffic keywords.</p></div>
+        <div class="col zh"><p>Google 靠观察人们搜索什么，然后在流量最高的关键词之上自建垂直产品，赚了数千亿美元。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The only reason B2B software companies survived that era was scarcity of talent and attention. Even Google couldn't justify pulling fifty $500k-a-year engineers, PMs, and UX designers off Search Ads to go build niche software for dry cleaners, veterinary clinics, or mid-market CRMs. Focus was a zero-sum game. Saying yes to flights and hotels meant saying no to ten thousand smaller verticals.</p></div>
+        <div class="col zh"><p>B2B 软件公司之所以能从那个时代幸存下来，唯一的原因是人才和注意力的稀缺。哪怕是 Google，也无法合理地说服自己把五十名年薪 50 万美元的工程师、产品经理和 UX 设计师从搜索广告部门抽调出来，去为干洗店、兽医诊所或中型企业 CRM 开发细分软件。专注曾是一场零和博弈：选择做机票和酒店，就意味着放弃一万个更小的垂直领域。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Now, focus is irrelevant.</p></div>
+        <div class="col zh"><p>如今，“专注”已经无关紧要了。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>When programmers, product managers, and designers stop being scarce human headcount and become unlimited background compute, opportunity cost disappears.</p></div>
+        <div class="col zh"><p>当程序员、产品经理和设计师不再是稀缺的人力编制，而是变成无限的后台算力时，机会成本就消失了。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>OpenAI, Anthropic, and Gemini-era Google don’t have to choose between building a spreadsheet, a CRM, a whiteboard tool, or niche dental software. They can spin up ten thousand autonomous product teams overnight for the cost of electricity.</p></div>
+        <div class="col zh"><p>OpenAI、Anthropic 和 Gemini 时代的 Google，不需要在做电子表格、CRM、白板工具还是牙科诊所小众软件之间做取舍。只要花点电费，它们一夜之间就能拉起一万支自主运转的产品团队。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>When the marginal cost to design, code, ship, and maintain software drops near zero, you don’t stop at flights and hotels. You swallow everything, on demand:</p></div>
+        <div class="col zh"><p>当设计、编写、发布和维护软件的边际成本趋近于零时，你不会止步于机票和酒店。你会按需吞下一切：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Yesterday: Ask ChatGPT for the best CRM → It recommends Attio, Pipedrive, and Zoho.</p></div>
+        <div class="col zh"><p>昨天：问 ChatGPT 最好的 CRM 是哪个 → 它推荐 Attio、Pipedrive 和 Zoho。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Tomorrow: Ask ChatGPT for the best CRM → It builds one tailored to your exact business, migrates your data in thirty seconds, and runs it for pennies on the dollar.</p></div>
+        <div class="col zh"><p>明天：问 ChatGPT 最好的 CRM 是哪个 → 它直接为你量身打造一套贴合业务的 CRM，30 秒内迁移好你的数据，而且运行成本只有原来的几分之一。</p></div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="row heading-row">
+        <div class="col en"><h2>The Per-Seat Implosion &amp; The "Agent API" Delusion</h2></div>
+        <div class="col zh"><h2>按席位收费的崩塌与“Agent API”的幻想</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Even if your customers don't rip out your software for an AI-generated replacement tomorrow, SaaS is walking into a brutal math problem: the death of per-seat pricing.</p></div>
+        <div class="col zh"><p>就算你的客户明天没有立刻把你的软件拆掉换成 AI 生成的替代品，SaaS 也正在走进一道残酷的算术难题：按席位收费模式的死亡。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>For twenty years, B2B software printed money by charging $100 a month per human eyeball. What happens when one smart manager supervising five AI agents does the work of a thirty-person customer support or sales team? Even if that company keeps its Zendesk or Salesforce contract, they just canceled twenty-nine seats.</p></div>
+        <div class="col zh"><p>二十年来，B2B 软件靠着按每个人类员工每月收 100 美元疯狂印钞。可当一名聪明的经理带着五个 AI Agent 就能干完原本三十人客服或销售团队的活时，会发生什么？哪怕那家公司保留了 Zendesk 或 Salesforce 的合同，他们也刚刚退订了 29 个席位。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>And remember why we needed forty different SaaS subscriptions in the first place: humans can’t read raw databases.</p></div>
+        <div class="col zh"><p>别忘了我们当初为什么需要订阅四十种不同的 SaaS：因为人类看不懂原始数据库。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Most enterprise software is just a maze of menus and pretty buttons sitting on top of SQL so human brains can click things. AI agents don’t need pretty Kanban boards or onboarding tooltips. When humans step out of the loop, 90% of "UI" stops needing to exist.</p></div>
+        <div class="col zh"><p>绝大多数企业软件，本质上只是盖在 SQL 数据库上方的一座菜单和漂亮按钮迷宫，好让人类大脑能点来点去。AI Agent 不需要漂亮的看板，也不需要新手引导弹窗。当人类退出操作环路，90% 的“UI”就失去了存在的必要。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Which brings me to Silicon Valley’s favorite new cope.</p></div>
+        <div class="col zh"><p>这就引出了硅谷眼下最流行的新款精神安慰剂。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Ten years ago, the advice was “Learn to code.”</p></div>
+        <div class="col zh"><p>十年前，流行建议是“去学编程”。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Two years ago, it was “Learn to prompt.”</p></div>
+        <div class="col zh"><p>两年前，变成了“去学写提示词”。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Today, the pivot is: “Build agent-friendly APIs! Optimize your SEO so AI agents buy your tool!”</p></div>
+        <div class="col zh"><p>今天，风向变成了：“做对 Agent 友好的 API！优化你们的 SEO，让 AI Agent 来采购你们的工具！”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Play that forward five minutes. Where do ruthlessly rational, unemotional AI agents send their dollars over the long run?</p></div>
+        <div class="col zh"><p>顺着这个逻辑往后推演五分钟。冷酷理性、毫无感情的 AI Agent，长期会把钱花在哪里？</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>To the absolute lowest-cost commodity provider.</p></div>
+        <div class="col zh"><p>花在绝对最低成本的大宗商品化供应商那里。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Or worse—if the model is smart enough, the agent bypasses you completely and writes the code itself. Frontier models are already capable of rebuilding most of the APIs we pay for every month; we just haven't handed them enough permissions yet.</p></div>
+        <div class="col zh"><p>或者更糟——只要模型足够聪明，Agent 会直接绕过你，自己把代码写出来。前沿模型其实已经具备能力重写我们每个月付费的大多数 API 了，只不过我们还没把足够的权限交给它们而已。</p></div>
+      </div>
+
+      <!-- Section 6 -->
+      <div class="row heading-row">
+        <div class="col en"><h2>Software Is Aluminum Foil</h2></div>
+        <div class="col zh"><h2>软件就是铝箔纸</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The best historical parallel I’ve heard for what’s happening to software isn’t the printing press or the internet. It’s aluminum.</p></div>
+        <div class="col zh"><p>关于软件正在经历什么，我听过最贴切的历史类比不是印刷术，也不是互联网，而是铝。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Two hundred years ago, aluminum was one of the rarest, most precious metals on earth.</p></div>
+        <div class="col zh"><p>两百年前，铝是地球上最稀有、最珍贵的金属之一。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Kings literally served state dinners on aluminum plates while lesser guests ate off gold, and master artisans made a fortune crafting it.</p></div>
+        <div class="col zh"><p>国王在国宴上甚至亲自使用铝制餐盘，而次一等的宾客才用金盘子，锻造铝器的顶级工匠也因此赚得盆满钵满。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Then chemists figured out how to extract aluminum cheaply from bauxite.</p></div>
+        <div class="col zh"><p>后来，化学家找到了从铝土矿中低成本提炼铝的方法。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Today, we tear off a sheet of aluminum foil, wrap a leftover sandwich in it, and throw it in the garbage.</p></div>
+        <div class="col zh"><p>今天，我们扯下一张铝箔纸，把吃剩的三明治一包，然后直接扔进垃圾桶。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Here’s the funny thing: the global aluminum industry is infinitely bigger today than it was in the 1800s.</p></div>
+        <div class="col zh"><p>有意思的地方在于：今天的全球铝产业规模，比 19 世纪大了无数倍。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Aluminum is in everything.</p></div>
+        <div class="col zh"><p>铝无处不在。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Yet every single artisan who made luxury aluminum plates for kings went away.</p></div>
+        <div class="col zh"><p>然而，当年为国王打造奢侈铝盘的工匠，已经一个不剩地消失了。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Today, nobody has a moat just because they know how to make aluminum. The only way to make money in aluminum is owning cheap electricity and massive industrial scale.</p></div>
+        <div class="col zh"><p>今天，没有人能仅凭“会炼铝”就拥有护城河。在铝行业赚钱的唯一方式，是掌握廉价电力和庞大的工业规模。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>AI is doing the exact same thing to code. Soon, spinning up custom software will feel like tearing off a sheet of aluminum foil. Even taste—the last refuge product designers love to cling to—is getting absorbed straight into the models.</p></div>
+        <div class="col zh"><p>AI 正在对代码做一模一样的事。很快，随手生成一个定制软件的感觉，就会像扯下一张铝箔纸一样平常。就连“品味”——产品设计师们最爱死守的最后堡垒——也正在被模型直接吸收。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>After all, what do great designers do with their clients?</p></div>
+        <div class="col zh"><p>毕竟，顶尖设计师平时是怎么和客户打交道的？</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>There’s a line I love: “Consulting is the art of picking your client’s pocket watch to tell them the time.”</p></div>
+        <div class="col zh"><p>我很喜欢一句话：“咨询这门艺术，就是偷摸掏出客户的怀表，再告诉他现在几点。”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>A great designer simply asks a ton of questions to learn about the client’s desires, then translates it into their work.</p></div>
+        <div class="col zh"><p>优秀的设计师无非是提出大量问题来摸清客户的渴望，然后再把这些渴望转化成自己的作品。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>AI is far better than any human at doing this.</p></div>
+        <div class="col zh"><p>而 AI 做这件事，比任何人类都要出色得多。</p></div>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="row heading-row">
+        <div class="col en"><h2>They’re Going to Drink Your Milkshake</h2></div>
+        <div class="col zh"><h2>他们会把你的奶昔吸得一干二净</h2></div>
+      </div>
+
+      <div class="media-note">
+        🎬 原文此处嵌入了一张经典电影《血色将至》（There Will Be Blood）“I drink your milkshake” 动图梗
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>So what does the software business actually look like on the other side of this?</p></div>
+        <div class="col zh"><p>那么，跨越这一轮巨变之后，软件生意究竟会变成什么样子？</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>It’s going to look a lot like e-commerce: razor-thin margins, unlimited competition, and a brutal way to make a living.</p></div>
+        <div class="col zh"><p>它会非常像电子商务：薄如刀片的利润率、无穷无尽的竞争，以及一种极其残酷的谋生方式。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Right now, most founders think "vibe coding" just means indie hackers launching cheap SaaS clones on third-party hosting. Everyone gets that vibe coding equals infinite competition.</p></div>
+        <div class="col zh"><p>眼下，大多数创始人以为“氛围编程”只是独立开发者在第三方托管平台上发布廉价的 SaaS 克隆品。所有人都明白氛围编程意味着无限竞争。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>What people aren't pricing in is what happens when OpenAI, Anthropic, and Google finish building out their own vertical infrastructure to run the software they generate seamlessly under the hood.</p></div>
+        <div class="col zh"><p>大家还没有充分计入定价的是：当 OpenAI、Anthropic 和 Google 建完自己的垂直基础设施，能够在底层无缝运行它们所生成的软件时，会发生什么。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Think Claude’s Artifacts, grown up into secure, self-hosted, self-healing enterprise software.</p></div>
+        <div class="col zh"><p>想象一下 Claude Artifacts 长大成人，进化成安全、自托管、可自我修复的企业级软件。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>For twenty years, the dirty secret of SaaS—and the entire thesis behind every software roll-up—was that the moat was never the code.</p></div>
+        <div class="col zh"><p>二十年来，SaaS 行业心照不宣的秘密——也是每一家软件并购整合基金背后的核心逻辑——在于护城河从来都不是代码。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The moat was switching costs, messy data migrations, and lock-in.</p></div>
+        <div class="col zh"><p>护城河是高昂的切换成本、混乱的数据迁移，以及客户锁定。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>None of those things are actually good for the consumer, it’s just that consumers—unlike AI agents—are lazy.</p></div>
+        <div class="col zh"><p>这些东西其实没有一样对消费者有利，只不过人类消费者——不像 AI Agent——天生怕麻烦。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>When an AI can rebuild your product inline and migrate a customer’s database automatically, that moat evaporates. Worse, the AI labs own the prompt box—they're taking your customer before that customer ever even goes looking for you.</p></div>
+        <div class="col zh"><p>当 AI 能在对话内当场重建你的产品并自动迁移客户数据库时，那道护城河就会瞬间蒸发。更糟的是，AI 实验室掌握着那个提示词输入框——早在客户动念去搜你之前，他们就已经把客户截胡了。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Software isn't going away. There’s going to be a billion times more of it in ten years than there is today.</p></div>
+        <div class="col zh"><p>软件不会消失。十年后，世界上的软件数量会是今天的十亿倍。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>But it’s turning into e-commerce and tin foil—a brutal, near-zero-margin knife fight for everyone except the giants with cheap compute at massive scale, or the rare businesses with real-world assets, proprietary networks, and distribution that don’t rely on an AI gatekeeper to stay alive.</p></div>
+        <div class="col zh"><p>但它正在变成电子商务和锡箔纸——一场残酷的、利润率接近于零的贴身肉搏，除非你是掌握大规模廉价算力的巨头，或者是极少数拥有现实世界资产、专有网络和独立分发渠道、无需仰仗 AI 守门人鼻息而活的公司。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>They drink your milkshake. They're about to drink it all up.</p></div>
+        <div class="col zh"><p>他们正在吸走你的奶昔，而且很快就要吸得一滴不剩。</p></div>
+      </div>
+
+    </div>
+
+    <footer>
+      全文共 7 个章节 · 依据 Andrew Wilkinson 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

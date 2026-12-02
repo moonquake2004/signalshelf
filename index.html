@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>信号书架 · SignalShelf | 双语深度文章库</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #18181b;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(24, 24, 27, 0.05), 0 10px 28px rgba(24, 24, 27, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #f87171;
+      --accent-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .brand-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .count {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .card-en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15.5px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .card-summary {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="brand-pill">Bilingual Reading Library</span>
+        <h1>信号书架 · SignalShelf</h1>
+        <p class="subtitle">精选 AI、软件与商业深度长文，中英双语对照精读库</p>
+      </div>
+      <button class="theme-btn" id="themeBtn">🌙 深色</button>
+    </header>
+
+    <div class="toolbar">
+      <input class="search-box" id="search" type="search" placeholder="搜索文章标题、作者或关键词..." />
+      <span class="count" id="count"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      SignalShelf · 静态双语文章库 · 可免费托管于 GitHub Pages 与 Netlify
+    </footer>
+  </div>
+
+  <script>
+    // 后续新增文章：将 HTML 放入 articles/ 目录，并在此数组追加一条记录即可
+    const ARTICLES = [
+      {
+        titleZh: "你的野心，才是 Agent 的瓶颈",
+        titleEn: "Your Ambition is your Agent's Bottleneck.",
+        author: "Addy Osmani (@addyosmani)",
+        date: "2026-12-02",
+        tags: ["AI Agent", "工程管理", "产品思维"],
+        summary: "大模型时代，限制 10x–100x 产出的不再是写代码的能力，而是你的目标格局，以及验证、决策和果断砍掉冗余产出的能力。含全部 19 张原图。",
+        href: "articles/addyosmani-ambition.html"
+      },
+      {
+        titleZh: "软件曾吞噬世界，如今正走向饥饿而死",
+        titleEn: "Software Ate the World. Now It’s Starving to Death.",
+        author: "Andrew Wilkinson (@awilkinson)",
+        date: "2026-11-30",
+        tags: ["SaaS", "商业模式", "AI 颠覆"],
+        summary: "软件不会消失，但高利润率、传统护城河与按席位收费的造富神话正在终结。当生成软件像扯下一张铝箔纸一样廉价，谁能活下来？",
+        href: "articles/software-starving.html"
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const count = document.getElementById("count");
+    const search = document.getElementById("search");
+
+    function render(keyword = "") {
+      const q = keyword.trim().toLowerCase();
+      const filtered = ARTICLES.filter(a =>
+        !q ||
+        a.titleZh.toLowerCase().includes(q) ||
+        a.titleEn.toLowerCase().includes(q) ||
+        a.author.toLowerCase().includes(q) ||
+        a.summary.toLowerCase().includes(q) ||
+        a.tags.some(t => t.toLowerCase().includes(q))
+      );
+      count.textContent = `共 ${filtered.length} 篇文章`;
+      grid.innerHTML = filtered.map(a => `
+        <a class="card" href="${a.href}">
+          <div class="card-meta">
+            <span>${a.date}</span>
+            <span>·</span>
+            <span>${a.author}</span>
+            ${a.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          <h2>${a.titleZh}</h2>
+          <p class="card-en">${a.titleEn}</p>
+          <p class="card-summary">${a.summary}</p>
+        </a>
+      `).join("");
+    }
+
+    search.addEventListener("input", e => render(e.target.value));
+    render();
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      themeBtn.textContent = isDark ? "☀️ 浅色" : "🌙 深色";
+    });
+  </script>
+</body>
+</html>

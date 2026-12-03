@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>超详细 Google Colab 教程｜8 种玩法、4 个实测，Google 会员费直接回本 | 信号书架</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --code-bg: #18181b;
+      --code-text: #f4f4f5;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --code-bg: #09090b;
+      --code-text: #e4e4e7;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.8;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 880px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.8; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag {
+      background: var(--accent-soft); color: var(--accent);
+      padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .theme-btn {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 13px; color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .container { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 28px;
+    }
+    .hero-cover {
+      width: 100%; max-height: 420px; object-fit: cover; display: block;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-content { padding: 28px 32px; }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 8px 18px;
+      font-size: 13px; color: var(--text-muted); margin-bottom: 14px;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .hero h1 {
+      margin: 0; font-size: clamp(24px, 3.4vw, 34px);
+      line-height: 1.3; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .article-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 32px 36px; box-shadow: var(--shadow);
+    }
+    .article-card h2 {
+      margin: 38px 0 14px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      font-size: 23px; line-height: 1.35; font-weight: 800;
+    }
+    .article-card h2:first-child { margin-top: 0; }
+    .article-card h3 {
+      margin: 26px 0 10px; font-size: 18.5px; line-height: 1.4; font-weight: 700;
+      color: var(--accent);
+    }
+    .article-card p { margin: 0 0 15px; font-size: 16px; }
+    .article-card ul, .article-card ol {
+      margin: 0 0 18px; padding-left: 24px; font-size: 16px;
+    }
+    .article-card li { margin-bottom: 8px; }
+    .article-card blockquote {
+      margin: 18px 0; padding: 12px 18px;
+      background: var(--surface-alt); border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0; color: var(--text-muted); font-size: 15.5px;
+    }
+    .article-card code {
+      background: var(--surface-alt); padding: 2px 6px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px;
+    }
+    .article-card a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .code-block {
+      background: var(--code-bg); color: var(--code-text);
+      padding: 16px 18px; border-radius: 12px; overflow-x: auto;
+      margin: 16px 0 20px; font-size: 13.5px; line-height: 1.6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .code-block code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+    .media-block {
+      margin: 20px 0; padding: 10px; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 14px; text-align: center;
+    }
+    .media-block img {
+      max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;
+    }
+    .tweet-card {
+      display: block; text-decoration: none !important;
+      margin: 16px 0; padding: 12px 16px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; font-size: 14px; font-weight: 600;
+      color: var(--accent) !important;
+    }
+    .tweet-card:hover { border-color: var(--accent); }
+    @media (max-width: 680px) {
+      .hero-content { padding: 20px 18px; }
+      .article-card { padding: 22px 18px; }
+    }
+    footer {
+      margin-top: 40px; text-align: center; font-size: 13px; color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 信号书架</a>
+        <span class="brand-tag">实测教程</span>
+        <span>Leaf Yeah! · X Article</span>
+      </div>
+      <button class="theme-btn" id="themeBtn">🌙 深色</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="google-colab-guide-assets/2126863289284177920.jpg" alt="Cover" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Leaf Yeah! (@leaf_sanren)</span>
+          <span>发布时间：2026-11-28</span>
+          <a href="https://x.com/leaf_sanren/status/2126661354790785099" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>超详细 Google Colab 教程｜8 种玩法、4 个实测，Google 会员费直接回本</h1>
+      </div>
+    </section>
+    <article class="article-card">
+      <p>Google AI Pro 每个月送你 200 个 Colab 算力单元，你用过吗？</p><p>这段香港航拍，就是用它在 Colab 上渲出来的，只花了 2.7 个单元：</p><a class="tweet-card" href="https://x.com/i/status/2126607485142499401" target="_blank" rel="noopener noreferrer">🔗 原文引用推文（x.com/i/status/2126607485142499401）↗</a><p>我昨天一天跑了 4 个实测，<strong>全部加起来才花 22 个单元。</strong> 方法很简单：装一个 Google 官方命令行（下面细讲），跟 Agent 说一句话，它就自己借显卡、跑活、还卡。</p><p>下面 8 种玩法，每种都写了做法、踩过的坑，和一段能直接贴给 Agent 的指令。</p><p><strong>小目录：</strong></p><ul><li>一、你不知道的 Colab 权益：是什么、值多少、显卡怎么选</li><li>二、装好官方命令行：一句话借卡、跑活、还卡</li><li>三、实测 1｜超分修复：Flow 以外的视频，才值得拿去 Colab 超分</li><li>四、实测 2｜Blender 云端快速渲染：Blender 管运镜，AI 管质感</li><li>五、实测 3｜部署开源视频模型：ComfyUI + MiniMax H3，不花一分生成积分</li><li>六、实测 4｜爆款视频二创：三张关键帧，给爆款换个主角</li><li>七、还有 4 种玩法：训练模型、批量处理、私人大模型、一键包</li><li>八、抢卡攻略：跟全球 80 亿人抢显卡</li><li>写在最后</li></ul><p>先看全貌，8 种玩法一张图：</p><figure class="media-block"><img src="google-colab-guide-assets/2126649965611237376.jpg" alt="article image" /></figure><p>───</p><h2>一、你不知道的 Colab 权益：是什么、值多少、显卡怎么选</h2><h3>Colab 是什么</h3><p>Colab（<a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">colab.research.google.com</a>）是 Google 的云端笔记本。你写一段 Python，Google 在它机房的电脑上帮你跑，还可以挂一张显卡。</p><p>你可以把它理解成：<strong>Google 把一台带显卡的电脑，按小时租给你。</strong> 你的笔记本电脑再轻薄、没有独立显卡都没关系，重活都在 Google 那边跑，你只负责下指令和收成品。</p><p>以前大家用的多是免费版：显卡不保证有，跑着跑着就断。付费版按&quot;计算单元&quot;（Compute Unit，下面简称单元）计费，开着显卡就按小时扣，扣多少看你借的是哪张卡。</p><h3>值多少：会员每月送多少单元</h3><p>2026 年 9 月起，<strong>Google AI 会员自带 Colab 单元</strong>，不用另外开通，也不用另外付钱：</p><figure class="media-block"><img src="google-colab-guide-assets/2126649981553811456.jpg" alt="article image" /></figure><p>单独买的话，Colab 的按量包是 9.99 美元 100 个单元（<a href="https://colab.research.google.com/signup" target="_blank" rel="noopener noreferrer">官方价格页</a>）。Pro 每月送的 200 个，单买就是 20 美元左右，<strong>差不多一个月的会员费。</strong> 也就是说，你订 Pro 的那份钱，光这一项权益就已经值回来了，前提是你真的用。</p><p>换成显卡时间，200 个单元大约够 L4 跑 86 个小时。我这次 4 个实测、每个重做两三轮，一共才花了 22 个。</p><h3>显卡怎么选</h3><p>选卡很多人只看快不快。其实<strong>先看显存</strong>：模型文件塞不进显存，卡再快也跑不了。其次才看单价。</p><p>下面是我们用 Pro 账号实测的结果，单价来自命令行的实时显示，会有浮动：</p><figure class="media-block"><img src="google-colab-guide-assets/2126649995525038080.jpg" alt="article image" /></figure><p><strong>给 Pro 用户的建议：</strong></p><ul><li><strong>默认选 L4。</strong> 24GB 显存，够跑量化过的开源视频模型，单价也不高，是 Pro 的主力。</li><li><strong>T4 当保底。</strong> 几乎秒出，适合语音转写、轻量超分这种小活；跑视频模型显存不够。</li><li><strong>A100 遇到就用。</strong> 晚高峰基本抢不到，中午有机会；单价贵，但跑得快，大活不一定更花钱。</li><li><strong>G4 是大显存怪兽。</strong> 96GB，能塞下几千亿参数的大模型，但很难抢。</li><li><strong>H100 别试了。</strong> 我的 Pro 账号去申请，4 秒返回&quot;没有配额或资格&quot;。</li></ul><p><strong>一个反直觉的结论：重活用快卡，反而更省。</strong></p><p>同一个香港航拍镜头（Blender 渲染 144 帧）：</p><ul><li>T4：每帧约 25 秒，一个镜头跑 1 小时，扣 1.24 个单元；</li><li>L4：每帧约 4 秒，10 分钟跑完，只扣 0.40 个单元。</li></ul><p>L4 单价是 T4 的近两倍，但快了 5.7 倍，同一件活反而便宜了 3 倍。所以别为了单价便宜硬用 T4，能抢到 L4 就用 L4。</p><h3>三件你可能不知道的事</h3><p><strong>会攒，也会过期。</strong> 每个月发的单元不会月底清零，社区普遍说每一笔有效期约 90 天，所以 Pro 最多能攒到 600 左右。我三个月没碰过，账上攒到了 598 个，几乎就是上限。再不用，最早那批就过期了。</p><p><strong>不是人人都有。</strong> 免费试用期不发；家庭组的成员分不到，只给主订阅人；韩国区的 Ultra 不含 Colab。你自己是什么档位，可以在 <a href="https://one.google.com/" target="_blank" rel="noopener noreferrer">Google One 的订阅页</a> 看。</p><p><strong>怎么看自己还剩多少。</strong> 打开 <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Colab</a>，随便新建或打开一个笔记本，点右上角&quot;连接&quot;旁边的小箭头 →&quot;查看资源&quot;，就能看到余额和当前每小时扣多少。装好下一节的命令行以后，更简单，敲一句 <strong>colab usage</strong> 就行。</p><p>入门的网页操作，比如怎么新建笔记本、怎么点运行，蓝哥写过一篇很细的保姆级教程，我就不重复了，新手可以先看他这篇：</p><a class="tweet-card" href="https://x.com/i/status/2126239508475867194" target="_blank" rel="noopener noreferrer">🔗 原文引用推文（x.com/i/status/2126239508475867194）↗</a><p>───</p><h2>二、装好官方命令行：一句话借卡、跑活、还卡</h2><h3>为什么不在网页上点</h3><p>我第一次用 Colab，是让 Antigravity 接管我的 Chrome，在网页里点点点：上传视频、选显卡、运行、下载。一条视频折腾了 15 分钟，大部分时间花在 AI 截图、识别按钮上，还经常点错。</p><p>后来发现 Google 出了官方命令行 <a href="https://github.com/googlecolab/google-colab-cli" target="_blank" rel="noopener noreferrer">google-colab-cli</a>，就是给 Agent 用的。开机、跑代码、传文件、关机，全都是一句命令。Antigravity、Claude Code、Codex 这类 Agent 都能直接调用。</p><p><strong>网页是给人点的，命令行是给 Agent 用的。</strong> 换成命令行以后，Agent 不用再&quot;看屏幕找按钮&quot;，同样的活几十秒就下发完了，而且不会点错。</p><h3>安装和登录</h3><pre class="code-block"><code>uv tool install google-colab-cli
+colab usage</code></pre><p>第一次敲 <strong>colab usage</strong> 会弹浏览器让你授权。<strong>一定选你订了 AI 会员的那个 Google 账号</strong>，不然看到的余额是 0。</p><p>装完要是找不到 <strong>colab</strong> 这个命令，多半是没把安装目录加进 PATH，让 Agent 帮你修一下就行。不会装 uv 的，也可以直接把这一节丢给 Agent：&quot;帮我装好 google-colab-cli 并登录&quot;。</p><h3>先认识这几条命令</h3><p>保命的三条，人也要记住：</p><ul><li><strong>colab usage</strong>：余额、每小时扣多少、开着几台机器</li><li><strong>colab sessions</strong>：有没有忘了关的机器</li><li><strong>colab stop</strong>：关机</li></ul><p>干活用的几条，交给 Agent：</p><ul><li><strong>colab new --gpu L4</strong>：借一台 L4</li><li><strong>colab upload</strong>、<strong>colab download</strong>：传文件、拉成品</li><li><strong>colab exec</strong>：在机器上跑一段 Python</li><li><strong>colab ssh</strong>：在机器上跑一条命令</li><li><strong>colab run</strong>：开机 + 跑脚本 + 关机，一条命令做完</li><li><strong>colab log -o 文件名.ipynb</strong>：把这次干的事导出成笔记本</li></ul><p>最后一条很值。显卡一关就什么都不剩了，但导出的笔记本记下了代码、参数和输出。下次换个新模型，拿出来改两行就能重跑。我每个任务都导了一份。</p><p><strong>机器开着就在扣，发呆也扣。</strong> 而且扣费显示有延迟，刚关机看到的数字，过几分钟还会再变。</p><h3>先给 Agent 定花钱规则</h3><p>我不让 Agent 直接碰显卡，先给它一段规则。这段可以直接贴进你的 Agent 规则文件：</p><pre class="code-block"><code>使用 Google Colab（colab 命令行）时遵守：
+1. 开机前先跑 colab usage 记余额；读不到余额就停下来问我。
+2. T4、L4 可以自己开；A100、G4、H100 和高内存机器要先问我。
+3. 每个任务用自己的会话名和本地记录文件（--config），只关自己开的机器，看到别的会话不要碰。
+4. 先拿 1 帧或 2 秒试跑，确认没问题再跑全量。
+5. 长任务的 colab exec 一律加 --timeout 900。
+6. 不管成功失败，结束必须 colab stop，再用 colab sessions 确认，10 分钟后复查一次余额。
+7. 永远不要买单元。</code></pre><p>第 3 条和第 5 条都是踩出来的：</p><ul><li>我同时开了三个 Agent 跑三个任务，共用一份本地记录会互相覆盖，差点把别人的机器关了。每个任务给一个独立的记录文件，就没事了。</li><li><strong>colab exec</strong> 默认 30 秒收不到输出就断开，但远端的程序其实还在跑。不加参数，Agent 会以为任务失败了，跑去重开一台，白白多扣钱。</li></ul><h3>再装一个&quot;保险丝&quot;</h3><p>有一次我的 Agent 额度用完了，会话全断，两台显卡还开着在扣钱。</p><p>所以我在本机后台挂了一个不依赖任何 Agent 的小脚本：到点自动把所有机器关掉。就算 Agent 全挂了，最坏也只扣到那个时间点。</p><p>给 Agent 的指令：帮我写一个本机后台脚本，到指定时间自动对我所有 Colab 会话执行 colab stop，再把 colab sessions 和 colab usage 的结果写进日志。用 nohup 启动，不依赖你的会话。</p><p>───</p><h2>三、实测 1｜超分修复：Flow 以外的视频，才值得拿去 Colab 超分</h2><h3>超分是什么，什么时候该用 Colab</h3><p>超分，就是把低分辨率的视频&quot;放大&quot;成高清，比如 720p 变 1080p。它不是简单拉伸，而是用 AI 模型把边缘、纹理、五官细节&quot;补&quot;出来。</p><p>顺手还能做两件事：<strong>人脸修复</strong>（专门把糊掉的脸修清楚）和<strong>补帧</strong>（把 24 帧补到 60 帧，画面更顺滑）。</p><p>那什么时候该用 Colab 超分？先分清视频是哪来的：</p><p><strong>Flow 自己生成的视频，直接用 Flow 自带的超分就行。</strong> <a href="https://labs.google/flow" target="_blank" rel="noopener noreferrer">Google Flow</a> 是 Google 的 AI 视频网站。会员在 Flow 里可以超分到 1080p，10 秒以内免费，超出部分每秒 1 个积分，很便宜。用 <a href="https://github.com/ffroliva/gflow-cli" target="_blank" rel="noopener noreferrer">gflow-cli</a> 还能让 Agent 自动完成，一点都不用折腾 Colab。</p><p><strong>Flow 以外的视频，才值得拿去 Colab。</strong> Flow 的一键超分只认它自己生成的作品，下面这些都丢不进去：</p><ul><li>剪映、CapCut 导出的成片</li><li>开源模型、可灵、即梦出的片</li><li>手机拍的、几年前的老素材</li></ul><p>另外，就算是 Flow 的片子，下面这几件事 Flow 也做不了，Colab 可以：</p><ul><li>Pro 账号想要 4K（Flow 里 Pro 最高 1080p，4K 只有 Ultra 有）</li><li>补帧到 60fps</li><li>自己调降噪强度、人脸修复的力度</li><li>一次批量处理几十条</li></ul><h3>怎么做</h3><p>整个流程就五步，全部交给 Agent：</p><ol><li><strong>借卡</strong>：开一台 L4，先跑 <strong>nvidia-smi</strong> 确认显卡到位。</li><li><strong>上传</strong>：把视频传上去。</li><li><strong>超分</strong>：用开源的 <a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" rel="noopener noreferrer">Real-ESRGAN</a>，逐帧放大。我用的是 <strong>realesr-general-x4v3</strong> 这个通用模型，降噪调到 0.5。</li><li><strong>可选</strong>：有人脸的，加一道 <a href="https://github.com/TencentARC/GFPGAN" target="_blank" rel="noopener noreferrer">GFPGAN</a> 修脸；想更顺滑的，再补帧到 60fps。</li><li><strong>拉回、关机</strong>：处理好的视频下载回来，导出笔记本留档，关机。</li></ol><p>一个提速的小技巧：用 ffmpeg 读帧，GPU 上推理，处理好的帧直接&quot;管道&quot;给显卡的硬件编码器，不往硬盘上存几千张中间图片。30 秒的视频，43 秒就处理完了。</p><h3>实测：列宾名画动起来</h3><p>我拿列宾的名画《多自由啊！》（1903 年，已进入公有领域）做了一条 30 秒的视频：画里一对年轻人在冰冷的海浪里手拉手大笑，让他们&quot;活&quot;过来，最后再回到原画。</p><p>这条推发出去流量还不错：</p><a class="tweet-card" href="https://x.com/i/status/2126317638058115170" target="_blank" rel="noopener noreferrer">🔗 原文引用推文（x.com/i/status/2126317638058115170）↗</a><p>当时我的思路是：Flow 先用最便宜的档位出低清片，再拿去 Colab 超分，省积分。</p><p><strong>第一轮：360p 起步。</strong> Flow 最便宜的 360p 档，每秒只扣 1 点，4 段共 32 秒的素材才花 32 点。拿到 Colab 的 L4 上超分到 1080p，这一趟扣了 0.52 个单元。</p><p>近景的脸效果很好，眼睛、耳朵、帽檐上的铜扣都清楚了：</p><figure class="media-block"><img src="google-colab-guide-assets/2126650013514391552.jpg" alt="article image" /></figure><p><strong>第二轮：改成 720p 起步。</strong> Flow 720p 每秒 3 点，4 段花了 96 点。再上 L4 超分到 1080p，30 秒视频 98 秒处理完，约 0.12 个单元。远景的脸清楚多了：</p><figure class="media-block"><img src="google-colab-guide-assets/2126650028538421248.jpg" alt="article image" /></figure><p>顺手还解决了一个问题：给最后一段指定&quot;尾帧&quot;为原画，视频结尾就能稳稳回到列宾的静止画布，首尾闭环。第二段还自己生成了一句俄语欢呼&quot;多美啊！多自由啊！&quot;，正好对上画名。</p><figure class="media-block"><img src="google-colab-guide-assets/2126650041440043008.jpg" alt="article image" /></figure><h3>踩坑</h3><p><strong>坑 1：有人脸的镜头，别从 360p 起步。</strong></p><p>远景里的小脸，在 360p 里只有十几个像素。超分模型只能&quot;猜&quot;，猜出来是红嘴唇、红鼻头的小丑妆。我又加了一道人脸修复，修脸模型在远景里时认得出、时认不出，脸会一闪一闪的。</p><p><strong>原始信息太少的片子，超分加修脸都救不回来。</strong> 超分能把清楚的东西变得更清楚，但不能凭空造出原片里没有的细节。纯风景、静物可以用 360p 省钱，有人脸的从 720p 起步。</p><p><strong>坑 2：Flow 自己的片子，其实不用绕到 Colab。</strong></p><p>这条是我发完推才反应过来的。列宾这条是 Flow 生成的，直接在 Flow 里超分到 1080p 就行，10 秒以内还免费，根本不用去 Colab 排队抢机器。我后来专门发了一条更正，跟看过的朋友道了歉。这也是为什么这一章的标题是&quot;Flow 以外的视频&quot;。</p><p><strong>坑 3：720p 放大会爆显存。</strong> 720p 的片子放大 4 倍，中间帧有 5120×2880，L4 一次处理 4 帧会爆显存，改成一次处理 1 帧就稳了。</p><p><strong>小结：</strong> Colab 超分便宜得离谱，30 秒视频只要 0.1 到 0.5 个单元。适合处理别的工具出的片、老素材，或者 Flow 做不到的 4K、60 帧、自定义修脸。</p><p>给 Agent 的指令：</p><blockquote>用 colab 命令行开一台 L4，先跑 nvidia-smi 确认显卡。用 Real-ESRGAN 的 realesr-general-x4v3 模型把我这个视频放大到 1080p，保留原音轨：ffmpeg 读帧，GPU 上推理，处理好的帧直接管道给 h264_nvenc 编码，不落地中间帧。不要 pip 装 realesrgan 包，直接加载 .pth 权重自己写网络结构。显存不够就把批量改成 1。先拿 2 秒试跑，没问题再跑全片。跑完下载回来，导出 colab log，关机。</blockquote><p>───</p><h2>四、实测 2｜Blender 云端快速渲染：Blender 管运镜，AI 管质感</h2><h3>为什么要 Blender + AI</h3><p>AI 视频模型拍得很真，但<strong>很难拍出又长又稳、地理上又准确的航拍运镜</strong>。飞着飞着，楼就变形了，路就歪了，地标也对不上。</p><p><a href="https://www.blender.org/" target="_blank" rel="noopener noreferrer">Blender</a> 是一款免费的 3D 软件，镜头路线可以精确到每一帧，楼的位置也是真实的，但画面一看就是游戏。</p><p>两者一拼，各补对方的短板：</p><ul><li><strong>Blender 管运镜</strong>：路线、速度、角度，每一帧都可控，地标位置准确；</li><li><strong>AI 管质感</strong>：把&quot;游戏画面&quot;重画成写实的夜景、霓虹、水面反光；</li><li><strong>Colab 管算力</strong>：3D 渲染特别吃显卡，本机跑一个镜头要几个小时，借 L4 十分钟。</li></ul><p>这套做法是跟日本推友 @29meat_ai 学的，他做的京都夜景特别震撼：</p><a class="tweet-card" href="https://x.com/i/status/2125064361886777797" target="_blank" rel="noopener noreferrer">🔗 原文引用推文（x.com/i/status/2125064361886777797）↗</a><h3>怎么做</h3><ol><li><strong>拿数据</strong>：下载真实的城市数据。建筑轮廓和高度来自 <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>，再加航拍底图和地形高程。</li><li><strong>搭城市</strong>：写一个 Blender 脚本，把每栋楼按高度&quot;挤&quot;出来，贴上航拍图，打上夜景灯光。</li><li><strong>设计镜头</strong>：定好无人机的飞行路线，本机先用低分辨率预演一遍，确认路线对了。</li><li><strong>上卡渲染</strong>：把场景传到 Colab 的 L4，用无界面模式渲 720p 的&quot;毛坯&quot;视频。每个镜头先渲 1 帧确认，再渲全段。</li><li><strong>实拍化</strong>：把毛坯交给 Gemini Omni 做&quot;视频转视频&quot;：保留运动和构图，只把画面重画成写实质感。</li></ol><p>第 5 步调的是 <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio</a> 的接口，花的是 Pro 会员每月送的 AI Studio 赠金，不扣 Colab 单元。</p><h3>实测：香港维港</h3><p>先用 OpenStreetMap 把维港一带的楼都搭了出来，按高度着色是这样的：</p><figure class="media-block"><img src="google-colab-guide-assets/2126650056761843712.jpg" alt="article image" /></figure><p>最后做成 4 个穿越机镜头：贴街霓虹、俯冲穿楼、贴海拔升、太平山穿缝。成片抽帧：</p><figure class="media-block"><img src="google-colab-guide-assets/2126650091150966784.jpg" alt="article image" /></figure><p>账单：</p><ul><li>渲染：4 个镜头，先开 T4 保底、后台抢到 L4 接力，一共约 2.7 个单元；</li><li>实拍化：4 次视频转视频，每次约 1 分钟，花的是 AI Studio 赠金，一个 Colab 单元都不扣。</li></ul><h3>踩坑</h3><p><strong>坑 1：中国城市的数据没日本细。</strong></p><p>日本有国土交通省出的官方精细城市模型（<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener noreferrer">PLATEAU</a>），楼的形状、屋顶、外墙都有，所以 29meat 的京都才那么精细。中国城市没有这种公开数据，我们只能用 OpenStreetMap，全球志愿者标注的地图。</p><p>维港一带 5092 栋楼，只有 5.7% 标了精确高度，一半标了层数，剩下的连高度都没有，只能估。挤出来就是一堆方块楼。</p><p>远景没问题，AI 能把方块&quot;脑补&quot;成真楼，国际金融中心、中银大厦都认得出来。贴得太近的穿楼镜头，就补不出细节了。</p><p><strong>坑 2：运镜太平，看着像监控。</strong></p><p>第一版只有一条&quot;沿着海面慢慢推进&quot;的镜头，跟 29meat 差一大截。</p><p>后来把他的福冈原片逐秒拆了一遍，发现差在相机上。重写成这样：</p><ul><li>16mm 超广角</li><li>左右侧倾 20 到 28 度，像穿越机过弯</li><li>贴着街道俯冲、穿过楼缝</li><li>加运动模糊</li></ul><p><strong>AI 只负责质感，运镜的好坏全看 Blender 这一层。</strong> 底子的运镜平，实拍化以后照样平。</p><p><strong>坑 3：别用 T4 渲。</strong> 前面说过，同一个镜头 T4 一小时、L4 十分钟，L4 反而便宜 3 倍。</p><h3>这套东西还能用在哪</h3><ul><li><strong>房地产</strong>：楼还没盖好，先出写实的航拍宣传片；</li><li><strong>城市宣传片、文旅</strong>：不用租直升机；</li><li><strong>广告分镜预演</strong>：先把镜头调度做准，再出接近成片的效果给甲方看；</li><li><strong>禁飞区航拍</strong>：香港很多地方无人机飞不了，3D 能飞。</li></ul><p>这些行业手里本来就有精细的 3D 模型，不缺底稿，效果会比我们用 OpenStreetMap 好得多。</p><p>给 Agent 的指令：下载 [城市名] 中心区域的 OpenStreetMap 建筑轮廓和高度、Esri 航拍图和高程数据，先在本机出一张俯视预览图，告诉我数据够不够。够的话，写一个 Blender 场景脚本：建筑按高度挤出、贴航拍图、夜景灯光，设计 4 个 FPV 穿越机镜头（16mm 超广角、侧倾滚转、贴街俯冲、拉升）。本机先低分辨率预演，然后用 colab 命令行开 L4，无界面渲染 720p，每个镜头先渲 1 帧确认。最后把每个镜头交给 Gemini Omni 做视频转视频，转成写实夜景。</p><p>───</p><h2>五、实测 3｜部署开源视频模型：ComfyUI + MiniMax H3，不花一分生成积分</h2><h3>为什么要自己部署</h3><p>小云雀、可灵、即梦这些，是&quot;别人家的模型、别人家的机器&quot;，按次扣积分。</p><p>开源模型是把模型文件下载到你借来的显卡上，自己出片。<strong>花的是会员送的 Colab 单元，Flow 积分一点不动。</strong></p><p>自己部署还有两个好处：</p><ul><li><strong>能定制</strong>：用什么 LoRA、多少步、什么分辨率，全由你定；</li><li><strong>没有云端的前置审核</strong>：云端工具写个&quot;露腰&quot;都可能被拦，开源模型部署在你自己借的机器上，不会被平台的审核接口卡住。（但规则照样要守，后面单独说。）</li></ul><p>我们用的是 <a href="https://huggingface.co/Comfy-Org/MiniMax-H3" target="_blank" rel="noopener noreferrer">MiniMax H3</a>：开源、能生成带原生声音的视频，日本推友用 Pro 自带的 L4 就跑通过。</p><h3>两个名词，用人话说</h3><p><strong>ComfyUI</strong>（<a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener noreferrer">GitHub</a>）：可以理解成开源版的&quot;工作台画布&quot;。用一个个节点把&quot;加载模型 → 生成 → 放大 → 输出&quot;连成一条流水线，图片、视频、声音都能接进来。开源模型一发布，第一时间适配的基本都是它，所以大家都用它。</p><p><strong>LoRA</strong>：给模型打的小补丁。比如我们用的 8 步加速 LoRA，能让生成快好几倍；还有专门学某种画风的 LoRA。</p><figure class="media-block"><img src="google-colab-guide-assets/2126650104463691776.jpg" alt="article image" /></figure><h3>怎么做：部署其实就四步</h3><ol><li><strong>开机</strong>：借一台 L4，拿到一台装好显卡驱动的空 Linux 机器。</li><li><strong>装 ComfyUI</strong>：Agent 一条命令装好。</li><li><strong>下模型</strong>：MiniMax H3 一共 5 个文件、约 42GB。别往 Google Drive 里放，直接在机房下载到临时盘。用 <a href="https://aria2.github.io/" target="_blank" rel="noopener noreferrer">aria2</a> 多线程，<strong>两分钟拉完</strong>。</li><li><strong>出片</strong>：把首帧图和提示词发给 ComfyUI，等它出片，下载回来，关机。</li></ol><p>装环境加下模型，一共 2 分 39 秒。</p><p><strong>一定要知道：Colab 的机器是一次性的。</strong> 一关机，装的软件、下的 42GB 模型全部清空。真正留下来的是你本地的脚本，下次一跑，几分钟就原样重建。所以别心疼&quot;装了半天又没了&quot;，脚本在，环境就在。</p><h3>实测一：对标 @noel_ai_lab 的节奏感短片</h3><p>对标的是这条，日本创作者用 Pro 自带的 L4 跑出了 15 秒带声音的视频：</p><a class="tweet-card" href="https://x.com/i/status/2125943869783371922" target="_blank" rel="noopener noreferrer">🔗 原文引用推文（x.com/i/status/2125943869783371922）↗</a><p>我们第一版没做好：首帧是侧身跑步的扁平插画，镜头只有 4 个，节奏慢吞吞的。改了两处以后，出来是这样：</p><figure class="media-block"><img src="google-colab-guide-assets/2126650123929399296.jpg" alt="article image" /></figure><figure class="media-block"><img src="google-colab-guide-assets/2126650134813642752.jpg" alt="article image" /></figure><p>10 个镜头全对上，人物前后一致，画面上的英文大字没有乱码，鼓点卡着切镜头。画风比对方偏扁平一点。</p><p>账单：</p><ul><li>抢卡 2 分 16 秒（新加坡机房的 L4）</li><li>装环境加下模型 2 分 39 秒</li><li>2 秒试跑 3 分 15 秒</li><li>15 秒正片 49 分 35 秒（8 步，每步约 6 分钟，显存吃到 22GB）</li><li><strong>整轮约 2.24 个单元</strong></li></ul><h3>实测二：占着卡，连续出片</h3><p>第一条跑完，机器上的 ComfyUI 和 42GB 模型都还在。我没关机，直接喂了下一条，不用重装，也不用重新下载。</p><p>同一台 L4 上连续跑了两条：</p><p><strong>3D 潮玩风的马斯克女团热舞</strong>：大屏上马斯克睁眼闪出星光，捧脸比心，四宫格扭胯。</p><figure class="media-block"><img src="google-colab-guide-assets/2126650144888430592.jpg" alt="article image" /></figure><p><strong>黄仁勋夜市谍战</strong>：老黄穿皮夹克、系大排档围裙炒饭打掩护，大妈比个暗号，他左右瞟一眼，悄悄推出一个显卡盒子。</p><figure class="media-block"><img src="google-colab-guide-assets/2126650157571936256.jpg" alt="article image" /></figure><p>两条都是 12 秒、1280×736、带原生立体声，一次出片，没有返工。两条加装机一共约 3.3 个单元，平均每条 1.6 个，每条生成约 29 分钟。</p><p>这种涉及名人的题材，大多数云端平台会直接拒绝。开源模型不会拦你，但这不等于什么都能做：</p><ul><li><strong>&quot;没有审核&quot;指的是模型和机器不拦你，Colab 的使用规则照样有效。</strong> 它的<a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener noreferrer">常见问题</a>里明确禁止制作 deepfake。技术上做得出来，不代表规则允许：被举报或被检测到，轻则断机器，重则影响账号。</li><li><strong>MiniMax H3 的社区许可</strong>要求公开发布时显著标注&quot;AI 生成&quot;，不能用来冒充真人或欺诈。另外它对使用地区有限制，我们特意确认过机器在新加坡机房。</li></ul><h3>踩坑</h3><p><strong>坑 1：首帧决定颜值上限。</strong> 对方的首帧是一张正面全身的精细海报，五官、发色、衣服的褶子从第一帧就锁死了，后面再怎么动都不会崩。我们一开始拿了张侧身的扁平插画，后面怎么改提示词都救不回来。重画了一张正面海报，画质立刻上来了。马斯克和黄仁勋那两条，也是定妆图先确认过才上卡。</p><p><strong>坑 2：镜头密度差了快 3 倍。</strong> 对方 15 秒切了 10 个镜头：开场海报、频谱激光、眼睛特写、大字冲刺、分屏、黑胶唱片、阶梯跳跃、四宫格快闪、起跳定格。我们一开始只写了 4 个。把提示词扩成同样的 10 个镜头，再写上&quot;132 BPM 电子鼓点、激光扫频、急停&quot;这些声音描述，节奏感就出来了。</p><p><strong>坑 3：下载的文件名会变成乱码。</strong> Hugging Face 下载会跳转，aria2 存下来是一串哈希名，ComfyUI 找不到模型。在下载清单里给每个文件写死文件名就好了。</p><p><strong>坑 4：跑太久连接会断。</strong> 本机连着远端等 50 分钟，中途很容易断线。正确做法是把生成脚本放到远端后台跑，本机每分钟查一次进度。</p><p>给 Agent 的指令：</p><blockquote>用 colab 命令行开一台 L4（抢不到就每 30 秒轮询一次）。在机器上装 ComfyUI，用 aria2 从 Hugging Face 的 Comfy-Org/MiniMax-H3 仓库把 int8 主模型、文本编码器、视频和音频解码器、8 步 Turbo LoRA 直接下到临时盘，下载清单里给每个文件写死文件名，不走 Google Drive。用我给的首帧图和提示词跑图生视频，先出 2 秒试跑，确认能出片再跑正片。正片放到远端后台跑，你每分钟查一次进度。跑完先别关机，问我还要不要接着跑下一条；不跑了再下载、导出 colab log、关机。</blockquote><p>───</p><h2>六、实测 4｜爆款视频二创：三张关键帧，给爆款换个主角</h2><h3>为什么要做二创</h3><p>刷到一条爆款，最想做的就是&quot;同款&quot;：画面、节奏、氛围都保留，只换掉主角，换成你的 IP、你的产品、你想要的角色。</p><p>这件事有两种思路：</p><ul><li><strong>逐帧替换</strong>：一帧一帧把人抠出来、换掉。听起来最&quot;准&quot;，实际最容易翻车；</li><li><strong>关键帧桥接</strong>：先把几个关键画面做对，再让视频模型把中间的过程补出来。</li></ul><p>我两种都试了，结论很明确：<strong>选第二种。</strong></p><h3>怎么做</h3><ol><li><strong>抽关键帧</strong>：从原片里挑出 3 个最关键的时刻。</li><li><strong>换主角</strong>：用生图模型把每张关键帧里的人换成你要的角色，其他元素（场景、光影、动物、道具）都保持不变。</li><li><strong>桥接</strong>：把 3 张图按顺序交给 MiniMax H3 的&quot;首尾帧&quot;模式，让它补出中间的动作，声音也一起重新生成。</li><li><strong>拼接</strong>：几段接成一条完整的视频。</li></ol><h3>实测：巨猫舔头</h3><p>刷到一条抖音爆款：一只巨大的猫抱着一个女生，舔她的头。我们想试试：猫、客厅、光影全部保留，只把人换掉。</p><p><strong>第一轮：逐帧换人，翻车了。</strong></p><p>用的是开源界专做&quot;视频换人&quot;的 <a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener noreferrer">Wan2.2-Animate</a>。流程很复杂：先用 <a href="https://github.com/facebookresearch/sam2" target="_blank" rel="noopener noreferrer">SAM2</a> 把人从每一帧里抠出来（猫的舌头和爪子要留在外面），再逐帧把人替换掉，最后修一遍脸。猫和光影很真，但脸糊、穿帮、还带着原声。这一轮跑了 74 分钟，扣了 2.88 个单元。</p><p><strong>第二轮：换成关键帧桥接。</strong></p><p>先用 Grok 生成 3 张关键帧：捧脸、被舔头发、猫爪抱胸比耶。每张都保留原片的猫和客厅，只换人。再让 MiniMax H3 把这 3 张图桥接成一条连续的视频，声音重新生成：钢琴、猫的呼噜、舔头发的声音、男声轻笑。</p><p>这一轮第一次抢到了 A100（美国拉斯维加斯机房，40GB），每小时 8.16 个单元。A100 跑得飞快，每步 16 秒，一段只要 190 秒。<strong>整轮只花了 1.52 个单元</strong>，比第一轮还便宜。</p><figure class="media-block"><img src="google-colab-guide-assets/2126650167512399872.jpg" alt="article image" /></figure><h3>踩坑</h3><p><strong>坑 1：逐帧换人，三个问题一起来。</strong></p><ul><li>换上去的脸偏糊。修脸模型只有 128×128 的分辨率，放大到 720p 就糊了；</li><li>头和猫爪交界的地方偶尔穿帮；</li><li>原片里的女声也跟着带了过来，男主角配女声，一秒出戏。</li></ul><p><strong>坑 2：贵卡不一定贵。</strong> A100 的单价是 L4 的三倍多，但这一轮反而最便宜。因为它快，按时间扣下来总数更少。</p><p><strong>坑 3：二创也要守规矩。</strong> 换主角用的是别人的爆款画面，公开发布前想清楚版权和肖像；原片里的真人，记得打码。</p><p><strong>小结：</strong> 想改视频里的东西，别执着于&quot;逐帧替换&quot;。<strong>先把关键画面做对，再让模型补中间的过程</strong>，往往更干净，也更省钱。</p><p>给 Agent 的指令：</p><blockquote>先帮我从这条视频里抽出 3 个关键时刻的画面，用生图模型把画面里的人换成我指定的角色，其他元素保持不变。然后用 colab 命令行开一台 A100 或 L4，用 ComfyUI + MiniMax H3 的首尾帧模式，把 3 张关键帧桥接成一条连续视频，声音重新生成。先跑一段试试，再跑全片。</blockquote><p>───</p><h2>七、还有 4 种玩法：训练模型、批量处理、私人大模型、一键包</h2><p>前面 4 个实测是我亲手跑的。下面 4 种我这次没实测，但有人跑通了，或者我以前在别的平台做过。</p><h3>玩法 5：训练你自己的模型</h3><p>前面都是&quot;用&quot;别人训练好的模型，这一类是用你自己的数据，&quot;教&quot;出一个模型。</p><p><strong>我自己做过一次。</strong> 7 月份我想让腾格尔唱《死了都要爱》，当时在 RunPod 上租卡，训练了一个 <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI" target="_blank" rel="noopener noreferrer">RVC</a> 声音模型。训练的产出是一个模型文件，有了它，任何一段人声都能换成腾格尔的嗓子。现在这种活完全可以搬到 Colab 上，用会员单元跑，不用另外租卡。</p><p><strong>波兰的 @miroburn 也在做。</strong> 他订了 Ultra，让 Agent 一查，账上有 3023 个单元，然后开始训练自己的声音模型。这条推有 98 万浏览：</p><a class="tweet-card" href="https://x.com/i/status/2124852908134940977" target="_blank" rel="noopener noreferrer">🔗 原文引用推文（x.com/i/status/2124852908134940977）↗</a><p><strong>想训练一个会写网文的模型行不行？</strong> 行。用 LoRA 微调一个几十亿参数的开源小模型，喂大量网文进去。但要说实话：</p><ul><li>语料要多、要干净，还有版权问题；</li><li>小模型的剧情能力远不如 Gemini、Claude；</li><li>很多时候直接给大模型几段范文当参考，效果反而更好。</li></ul><p>参考价格：几十亿参数的小模型做 LoRA 微调，L4 跑三四个小时，约 5 到 6 个单元（来自 Bill French 的估算，原文见<a href="https://impertinent.substack.com/p/you-already-paid-for-the-gpu-heres" target="_blank" rel="noopener noreferrer">这里</a>）。</p><h3>玩法 6：批量处理，音频转文字、图片打标签</h3><p>这类活不炫，但很实用：</p><ul><li><strong>Whisper 批量转写</strong>：口播、播客、会议录音，在 T4 上用 <a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener noreferrer">faster-whisper</a> 大约 10 倍速转成带时间戳的字幕。100 小时音频约 11 到 12 个单元。</li><li><strong>给素材库打标签</strong>：用开源视觉模型给几万张截图、素材图自动写描述，T4 上两三个单元。打完标签，找素材就能直接搜了。</li></ul><p>做内容的人手里，往往躺着几百条没整理的口播和素材。一个周末让 T4 跑一遍，以后找东西就是一句搜索的事。</p><p>给 Agent 的指令：用 colab 命令行开一台 T4，装 faster-whisper，把我这个文件夹里的音视频批量转写成带时间戳的 SRT。跑完下载、关机。</p><h3>玩法 7：96GB 显卡变成你的私人大模型接口</h3><p>英文圈最火的玩法：@superalesha 用一个脚本，在 Colab 的 G4（96GB 显存）上拉起一个 3210 亿参数的开源大模型，每秒 102 个 token，再转发成本机能调用的接口，接给编程 Agent 用。这条推 28 万浏览：</p><a class="tweet-card" href="https://x.com/i/status/2126011712692224264" target="_blank" rel="noopener noreferrer">🔗 原文引用推文（x.com/i/status/2126011712692224264）↗</a><p>按 G4 每小时约 10 个单元算，Pro 的 200 个单元够跑 20 小时左右。适合想试大参数开源模型、手里又没有大显存的人。缺点是 G4 很难抢，抢到了要抓紧用。</p><h3>玩法 8：一键包，不会代码也能玩</h3><p>ComfyUI 不只能跑视频，开源的生图、换装、放大模型基本都第一时间适配它。不想自己搭的话，有现成的一键包：</p><ul><li><a href="https://github.com/deepbeepmeep/Wan2GP" target="_blank" rel="noopener noreferrer">WanGP</a>：把 Wan、混元、LTX、Flux 等模型集成进一个网页，自带任务队列</li><li><a href="https://github.com/camenduru" target="_blank" rel="noopener noreferrer">camenduru</a>：新开源模型的一键 Colab 笔记本，更新最快</li><li><a href="https://github.com/amrzv/awesome-colab-notebooks" target="_blank" rel="noopener noreferrer">awesome-colab-notebooks</a>：按方向整理好的 Colab 笔记本索引</li></ul><p>这些一键包的好处是快，坏处是你不知道它里面装了什么、默认开多大的卡。用之前让 Agent 先读一遍，看看会借哪张卡、跑多久，心里有数再点。</p><p>───</p><h2>八、抢卡攻略：跟全球 80 亿人抢显卡</h2><p><em>（皮一下：Colab 当然没有 80 亿用户，Google 公开说的是</em><a href="https://blog.google/technology/ai/democratizing-access-to-ai-enabled-coding-with-colab/" target="_blank" rel="noopener noreferrer"><em>月活超过 1000 万</em></a><em>。但晚高峰抢卡的时候，你真会觉得全世界都在跟你抢。）</em></p><p>玩法讲完了，最后讲最容易卡住人的一步：抢卡。</p><p><strong>单元是钱，显卡是 Google 机房的库存。</strong> 全世界的用户都在抢同一批卡，钱够、库存不够，就会被拒。我们这几天被拒了很多次，总结出下面这几条。</p><h3>1. 先看懂三种被拒</h3><ul><li><strong>503</strong>：这个型号现在没货。最常见，晚高峰 L4、A100、G4 都会遇到。</li><li><strong>412</strong>：你自己已经占着一台<strong>同型号</strong>的卡。</li><li><strong>没有配额或资格</strong>：你的档位不能用这张卡，比如 Pro 申请 H100。</li></ul><h3>2. 同型号不能同时开两台，不同型号可以</h3><p>账号已经占着一台 L4，再申请 L4，3 秒就被拒（412）；占着 T4 再要 T4 也一样。</p><p>但<strong>一台 L4 加一台 T4 可以同时跑</strong>，我们稳定复现了 4 次，两台一起每小时扣 3.57 个单元。</p><p>我一开始还以为&quot;一个账号只能开一台&quot;，后来发现是 L4 一时没货。被拒的原因要看报错，别猜。</p><h3>3. 必须写脚本抢，别手动刷</h3><p>官方命令行遇到 503 会自动重试，但每次要傻等 3 分钟左右。加一个环境变量让它立刻返回，然后每 30 秒按顺序问一轮：</p><pre class="code-block"><code>while true; do
+  for gpu in L4 A100 G4; do
+    if COLAB_CLI_ASSIGN_RETRIES=0 colab new -s fast --gpu &quot;$gpu&quot;; then
+      echo &quot;抢到 $gpu&quot;
+      break 2
+    fi
+  done
+  sleep 30
+done</code></pre><p>我们实测，用这个脚本，L4 一般 6 秒到 6 分钟就能抢到；A100 是中午第 7 轮、8 分半抢到的。</p><h3>4. 双卡接力：先开 T4 保底，后台再抢 L4</h3><p>T4 几乎秒出。所以别干等好卡：</p><ol><li>先开一台 T4，把第一个任务跑起来；</li><li>后台挂着上面的脚本抢 L4（跳过 T4，不然会 412）；</li><li>L4 一到手，剩下的活全交给它。</li></ol><p>香港那 4 个镜头就是这么跑完的。</p><h3>5. 错峰</h3><p>美国半夜的时候最好抢。日本推友 @29meat_ai 实测的好抢时段，换成北京时间大约是早上 6 点到 11 点、下午 2 点到 8 点。他还分享了一段让 Agent 定时抢卡的指令：</p><a class="tweet-card" href="https://x.com/i/status/2125077894942859754" target="_blank" rel="noopener noreferrer">🔗 原文引用推文（x.com/i/status/2125077894942859754）↗</a><h3>6. 抢到好卡别急着关，但要知道两条红线</h3><p>不关机，机器上装好的软件和下好的模型都在，可以接着喂下一个任务，0 秒重新部署。实测 3 里马斯克和黄仁勋那两条就是这么连着跑的。</p><p>但是：</p><ul><li>完全闲置大约半小时到一个半小时，机器会被回收；</li><li>单次会话最长约 12 小时。</li></ul><p>所以要么持续喂活，要么用完就关。</p><p>给 Agent 的指令：帮我写一个 Colab 抢卡脚本：用 COLAB_CLI_ASSIGN_RETRIES=0，每 30 秒按 L4 → A100 → G4 的顺序申请一次，跳过我已经占着的型号，抢到就停下来通知我。只在北京时间 6 点到 11 点、14 点到 20 点运行。</p><p>───</p><h2>写在最后</h2><p>再算一遍账。</p><p>4 个实测，每个都重做了两三轮，中间抢卡被拒、断线都遇到过好几回。Colab 余额从 598.94 降到 576.89，<strong>一共花了 22 个单元。</strong></p><p>Pro 每个月送 200 个。</p><p>超分、城市航拍、开源视频、爆款二创，这些以前要么得买显卡，要么得去平台充积分。现在你的 Google 会员里，可能已经躺着几百个单元在等过期。</p><p>今晚就去敲一句 <strong>colab usage</strong>，看看自己攒了多少。跑完记得 <strong>colab stop</strong>。</p>
+    </article>
+    <footer>
+      信号书架 SignalShelf · 保留全部 15 张原文配图与代码块
+    </footer>
+  </main>
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

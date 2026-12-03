@@ -1,0 +1,31 @@
+# 信号书架 · SignalShelf
+
+精选 AI、软件工程与商业深度长文的个人双语精读库，基于纯静态网页构建，托管于 GitHub Pages。
+
+🌐 **在线阅读地址**：[https://moonquake2004.github.io/signalshelf/](https://moonquake2004.github.io/signalshelf/)
+
+## ✨ 特性
+
+- **多种阅读模式**：英文长文提供「并排对照 / 逐段对照 / 仅中文 / 仅英文」四种切换视图
+- **完整保留原图**：自动抓取并本地化保存原文封面图、正文插图、代码块与引用推文
+- **阅读体验优化**：支持深色/浅色主题切换、顶部阅读进度条与首页关键词检索
+- **朋友圈适配**：本地工作流支持同步导出 1280px 宽度的 2 倍高清 9 图分页长图
+
+## 📚 已收录文章
+
+| 标题 | 作者 | 发布日期 | 在线阅读 |
+| :--- | :--- | :--- | :--- |
+| 超详细 Google Colab 教程｜8 种玩法、4 个实测，Google 会员费直接回本 | Leaf Yeah! (`@leaf_sanren`) | 2026-11-28 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/google-colab-guide.html) |
+| 你的野心，才是 Agent 的瓶颈（Your Ambition is your Agent's Bottleneck.） | Addy Osmani (`@addyosmani`) | 2026-12-02 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/addyosmani-ambition.html) |
+| 软件曾吞噬世界，如今正走向饥饿而死（Software Ate the World. Now It’s Starving to Death.） | Andrew Wilkinson (`@awilkinson`) | 2026-11-30 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/software-starving.html) |
+
+## 📁 目录结构
+
+```text
+signalshelf/
+├── index.html          # 书架首页与文章检索索引
+├── articles/           # 文章 HTML 页面与本地配图资源（<slug>-assets/）
+├── exports/            # 本地导出的速读图与朋友圈分页图（已配置 .gitignore 排除）
+├── AGENTS.md           # 自动化收录与发布工作流规范
+└── README.md           # 项目说明文档
+```

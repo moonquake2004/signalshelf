@@ -26,5 +26,6 @@
 4. **导出手机端分页长图**：
    - 按章节合理合并为不超过 9 页的逐段对照 HTML，使用本地 Google Chrome 无头模式以 `640px` 视口、`2x` 缩放（输出宽度 `1280px`）渲染为高清 PNG，保存至 `exports/<slug>/pages/page-01.png` ... `page-09.png`（方便直接发朋友圈）。
    - 如需速读版信息图，输出至 `exports/<slug>/<slug>-speedread.png`。
+   - **最后一页底端落款**：在最后一页（如 `page-09.png`）底端必须附带信号书架网址 `https://moonquake2004.github.io/signalshelf/` 与 `制作 by waterfly` 文字。
 5. **发布上线**：
    - 执行 `git add .`、`git commit` 与 `git push origin main`，GitHub Pages 将自动重新构建并更新线上站点。

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如果你兴趣广泛，请别浪费接下来的两三年 | If you have multiple interests, do not waste the next 2-3 years</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 信号书架</a>
+        <span class="brand-tag">中英对照全文</span>
+        <span>Dan Koe · X Article</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" title="切换深浅色主题">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="dankoe-multiple-interests-assets/2010041529419653120.jpg" alt="Cover Image" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：DAN KOE (@thedankoe)</span>
+          <span>发布时间：2026-01-10</span>
+          <a href="https://x.com/thedankoe/status/2010042119121957316" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>如果你兴趣广泛，请别浪费接下来的两三年</h1>
+        <p class="title-en">If you have multiple interests, do not waste the next 2-3 years</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>Society made you think that having multiple interests was a weakness. Go to school. Get a degree. Get a job. Retire at some point. But there is so much wrong with that sequence of events.</p></div>
+        <div class="col zh"><p>社会让你误以为“兴趣太多”是一种弱点。去上学、拿文凭、找工作、熬到退休——但这条按部就班的流水线人生，错得实在太离谱了。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>We don’t live in the Industrial Age anymore. Specializing in one skill is almost certain death. I feel like we all know by this point how dangerous mechanical living and siloed learning is for your psyche and soul. And people can feel that we’re going through a second renaissance. Your curiosity and love for learning are your advantages in today’s world, but there is something missing.</p></div>
+        <div class="col zh"><p>我们早已不再生活在工业时代，只死磕一项单一技能几乎等于慢性自杀。我想大家都已经明白，机械麻木的生活和画地为牢的孤岛式学习对精神和灵魂有多危险。而且人们能隐约感觉到，我们正在经历第二次文艺复兴。在这个时代，你的好奇心与对学习的热爱本是巨大优势，但中间还缺少一环。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>For the longest time, I learned and learned and learned. I was stuck in tutorial hell. Some may call it shiny object syndrome to point out your lack of focus. I got my dopamine from feeling smart, but my life didn’t change all that much. Honestly, I felt like I was just falling behind. I tried so many different things in college. I had dreams of doing my own thing... earning an income from something creative... but after spending 5 years “learning,” I was met with the reality that I had to get the best job I could find just so I could survive.</p></div>
+        <div class="col zh"><p>很长一段时间里，我只是不停地学、学、学，被困在“教程地狱”里。有人称之为“闪亮物体综合征”，用来嘲笑你缺乏专注。我从“感觉自己很聪明”中获得了多巴胺，但生活本身却几乎毫无起色。老实说，我甚至觉得自己一直在掉队。大学时我尝试了无数新鲜事，梦想着单干、靠创造性工作挣钱……结果“学习”了五年之后，迎面撞上的现实却是：为了活下去，我不得不找一份能找到的最好工作去打工。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The missing piece was a vessel. A vessel that would allow me to channel all of my interests into meaningful work that I could earn a decent income from. If you’ve ever felt guilty for not being able to pick one thing, if you’ve been told to niche down when your mind wants to expand, if you’ve wondered whether there’s a path you can take that doesn’t lead to the misery you see in everyone else’s eyes – this is the greatest time to be alive.</p></div>
+        <div class="col zh"><p>缺失的那块拼图，是一个“载体”（Vessel）——一个能把我所有的兴趣汇聚起来、转化成有意义的工作并带来可观收入的载体。如果你曾因为“选不出唯一热爱的方向”而自责，如果当你的大脑渴望扩张时却总被劝说“往窄了做”，如果你也曾疑惑是否还有另一条路、不至于走向别人眼里那种麻木痛苦的生活——那你正活在史上最好的时代。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Here are 7 of the most compelling ideas I could come up with. We’ll start by understanding why having multiple interests is a superpower in today's world, then I’ll give you practical steps to turn that into your life’s work.</p></div>
+        <div class="col zh"><p>下面是我能想到的 7 个最核心的观点：我们先搞明白为什么“兴趣广泛”在当今世界是一项超能力，然后我会给你一套切实可行的步骤，把它变成你一生的事业。</p></div>
+      </div>
+
+      <!-- Section I -->
+      <div class="row heading-row">
+        <div class="col en"><h2>I – The 3 ingredients of individual success &amp; the death of the expert</h2></div>
+        <div class="col zh"><h2>一、个体成功的三大要素，以及“单一专家”的终结</h2></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“The man whose whole life is spent in performing a few simple operations... generally becomes as stupid and ignorant as it is possible for a human creature to become.” — Adam Smith</p></div>
+        <div class="col zh"><p>“一个人如果把整个人生都耗在重复几项简单操作上……他通常会变得像人类所能达到的极限那样愚蠢和无知。” —— 亚当·斯密（Adam Smith）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Specialization took over during industrialization because, in a pin factory, for example, one worker doing every step could make 20 pins a day. Then workers, each doing one step, could make 48,000. So we built an entire world around this model. Humans became assembly lines working 9 to 5 because frankly, governments don’t serve the national interest, they serve their own interest. Corporations don’t serve the employees interest, they serve their own. Schools were designed to serve that interest. Their sole purpose was to create factory workers who were punctual and obedient.</p></div>
+        <div class="col zh"><p>专业化分工之所以在工业化时期占据统治地位，是因为在别针工厂里，一个工人包办所有工序一天只能做 20 根；而每个工人只重复一道工序，一天就能产 48,000 根。于是我们围绕这个效率模型搭建了整个现代世界。人类变成了朝九晚五的流水线零件——坦白讲，企业服务的是自身利益而非员工利益，而学校的设计初衷正是为这套体系服务：唯一目的就是培养守时、听话的工厂工人。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>But this is no way to live. If pure specialization makes people stupid and dependent, what makes an individual smart and sovereign? Three ingredients: Self-education, self-interest, self-sufficiency.</p></div>
+        <div class="col zh"><p>但这绝不是人该有的活法。如果纯粹的专业化让人变得愚钝且充满依赖性，那么究竟什么才能让一个个体既聪明又独立自主？答案是三大要素：自我教育（Self-education）、自利驱动（Self-interest）与自给自足（Self-sufficiency）。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Self-education</strong> is clear, because if you want to achieve a result different from that of traditional education, you must direct your own learning.<br/><strong>Self-interest</strong> simply means “concern with one’s own interest,” because the only other option is to serve the interest of the organizations that compose society as it is. Follow your interest, because your interest can very well benefit others in a selfless way.<br/><strong>Self-sufficiency</strong> is the refusal to outsource your judgment, learning, and agency.</p></div>
+        <div class="col zh"><p><strong>自我教育：</strong>道理很明白，想要拿到和传统教育截然不同的结果，你就必须亲自掌舵自己的学习。<br/><strong>自利驱动：</strong>听起来刺耳，其实只是“关心自己真正看重的事”——否则你唯一的下场就是去服务社会机器的利益。追随自己的兴趣，它完全能以利他的方式造福他人（而沉迷短视频等廉价多巴胺不是你的利益，那是靠你的麻木赚钱的公司的利益）。<br/><strong>自给自足：</strong>拒绝把自己的判断力、学习力和主宰力外包给他人。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“The truly selfish person, in Ayn Rand’s view, is a self-respecting, self-supporting human being who neither sacrifices others to himself nor sacrifices himself to others. This rejects both the predator and the doormat.”</p></div>
+        <div class="col zh"><p>“在安·兰德看来，真正自爱的人是一个自尊、自立的人——既不为了自己牺牲他人，也不为了他人牺牲自己。他既不做掠夺者，也不做受气包。”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The generalist emerges naturally from this triad. Self-interest motivates self-education. Self-education enables self-sufficiency. Self-sufficiency clarifies self-interest. When your interests become your life’s work, most of them start to filter out. When we look at every CEO, founder, or creative that we actually admire, they are generalists. They understand enough about marketing to direct it, enough about product to build it, and enough about people to lead them. More importantly, they understand that ideas across domains complement each other and create a unique way of viewing the world.</p></div>
+        <div class="col zh"><p>通才正是从这组铁三角中自然生长出来的：自利驱动激发自我教育，自我教育带来真正的独立自主，而独立自主反过来让你更看清自己真正想要什么。当你把兴趣变成终身事业时，许多浅层爱好会自动被过滤掉。看看你真正敬佩的每一位 CEO、创始人或创作者，全都是通才：他们懂足够的营销去把控方向，懂足够的产品去推进建造，懂足够的人性去带领团队；更重要的是，他们明白跨领域的想法会彼此激发，形成独一无二的世界观。</p></div>
+      </div>
+
+      <!-- Section II -->
+      <div class="row heading-row">
+        <div class="col en"><h2>II – You are living through the second renaissance, take advantage of it</h2></div>
+        <div class="col zh"><h2>二、你正活在第二次文艺复兴中，务必抓住它</h2></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“Study the science of art. Study the art of science. Develop your senses—especially learn how to see. Realize that everything connects to everything else.” — Leonardo da Vinci</p></div>
+        <div class="col zh"><p>“研究艺术中的科学，研究科学中的艺术。锤炼你的感官——尤其是学会如何‘看见’。意识到万物皆彼此相连。” —— 达·芬奇（Leonardo da Vinci）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The ultimate moat, or the final competitive edge worth paying for, in my opinion, is an opinion. A perspective that only you can see, because the uniqueness of your life experience created it. That may just be the last thing anyone else can replicate. And since that’s always been the case, why not prioritize that now? Especially when automation is at our doorstep?</p></div>
+        <div class="col zh"><p>在我看来，终极护城河——或者说未来唯一值得别人付费的竞争优势——是一个“独到的观点”（Opinion）。一种只有你能看见的视角，因为它是你独一无二的人生经历孕育出来的，也可能是最后一样别人（和 AI）无法复制的东西。既然自动化浪潮已经兵临城下，为什么不现在就把优先级全押在这上面呢？</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Every interest you’ve ever pursued leaves behind a residue. Every interest increases the number of connections that can be made. Every interest expands and increases the complexity of how you model and interpret reality. The more complex your model of reality, the more problems you can solve, opportunities you can see, and value you can create. Specialism completely halts this process, and your shiny object syndrome has been trying to tell you this whole time.</p></div>
+        <div class="col zh"><p>你追随过的每一种兴趣，都会在思维里留下一层沉淀；每多一个兴趣，大脑能建立的连接数就呈指数级增加，你理解和建模现实的复杂度也随之提升。你对现实的认知模型越立体，能解决的问题就越多、能看见的机会就越广、能创造的价值就越大。狭隘的专才思维会彻底扼杀这个过程，而你一直自责的“三分钟热度”，其实一直在提醒你这件事。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>A person who studied psychology and design sees user behavior differently from the pure designer. A person who learned sales and philosophy closes deals differently than the pure salesman. A person who understands fitness and business builds health companies that MBAs can’t comprehend. Your edge lies more in intersection than it does in expertise.</p></div>
+        <div class="col zh"><p>既学过心理学又懂设计的人，看用户行为的眼光绝不同于纯设计师；既懂销售又读哲学的人，成交客户的方式不同于纯销售；既懂健身又懂商业的人，能做出 MBA 们根本看不懂的健康公司。你真正的优势，存在于交叉地带，而不是单一深井。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Before the printing press, knowledge was scarce. Then Gutenberg changed everything. Within 50 years, 20 million books flooded Europe. For the first time in history, a person could realistically pursue multiple domains of mastery in a single lifetime. The Renaissance was the result. Da Vinci didn’t pick one thing. He painted, sculpted, engineered, studied anatomy, designed war machines, and mapped the human body. Michelangelo was a painter, sculptor, architect, and poet.</p></div>
+        <div class="col zh"><p>在古登堡发明印刷机之前，知识极度稀缺；之后短短五十年，两千万册图书涌入欧洲，知识的获取成本断崖式下跌。人类历史上第一次，一个人可以在有生之年涉猎并精通多个领域——文艺复兴由此诞生。达·芬奇从未只选一件事：他画画、雕塑、做工程、学解剖、设计器械；米开朗基罗同时是画家、雕塑家、建筑师与诗人。今天 AI 与互联网带来的信息平权，正是又一次古登堡时刻。</p></div>
+      </div>
+
+      <!-- Section III -->
+      <div class="row heading-row">
+        <div class="col en"><h2>III – How to turn multiple interests into a lucrative way of life</h2></div>
+        <div class="col zh"><h2>三、如何把多重兴趣变成一种赚钱的生活方式</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>How do we combine learning and earning into something you can do for work? To make money from your interests, you need other people to become interested in them too. That part is trivial. If you became interested in something, other people can too, you simply must learn to persuade. Further, you need a way for them to pay you — usually a product. In other words, you need attention. Attention is one of the last moats.</p></div>
+        <div class="col zh"><p>我们该如何把“学习”与“赚钱”合并成同一份工作？想靠兴趣变现，你需要让别人也对你的兴趣产生兴趣——这其实不难，既然你能被它吸引，别人一样会，你只需学会如何表达和说服。接着，你需要一个让他们向你付费的载体（通常是产品）。换句话说，你需要“注意力”。注意力，是当今仅存的几道真正护城河之一。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Because when anyone can write anything or build any software, which ones are going to win? The ones that people know about. As an aside, no, I don’t think everyone will just “build their own software.” Most people don’t even spend 20 minutes cooking their own food. They would rather pay a few bucks for Uber Eats.</p></div>
+        <div class="col zh"><p>当任何人都能用 AI 写文章或造软件时，最终谁会赢？答案是“被人们知道的那个”。顺便说一句，我不认为未来每个人都会自己动手写软件——大多数人甚至不愿花 20 分钟自己做饭，而是宁可花几块钱点外卖。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You need to become a creator. I mean that the solution to stop creating for someone else because you need them to give you a paycheck is to create for yourself. Every business is a media business now. You love learning? Great, reframe it as “research” and now that’s literally your main job. Most of the things I write about simply come from me learning about my interests and treating social media like I’m “taking notes in public.”</p></div>
+        <div class="col zh"><p>你需要成为一名创作者——意思是停止为了领一份薪水而替别人创造，转而为自己创造。如今每家公司本质上都是媒体公司。你热爱学习？太好了，把学习重新定义为“调研”，从此它就是你的正职。我写的大部分文章，无非是我在钻研自己感兴趣的事，然后把社交媒体当成“公开记笔记”的笔记本。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You need to become self-sufficient? Every business needs to attract customers, and you probably don’t care about paid ads or SEO. Public writing solves distribution. You need to be able to adapt? Amazing, you can build and launch new products to your audience as fast as you can build them. No other job or business model allows you to do that with so much freedom.</p></div>
+        <div class="col zh"><p>这样一来所有问题迎刃而解：想独立自主？公开写作本身就是最高效的获客与分发渠道，省去烧钱投广告的苦差事；需要快速适应变化？只要手里有受众，你就能像搭积木一样迅速推出新产品测试市场。没有任何一份传统工作能给你如此高的自由度。</p></div>
+      </div>
+
+      <!-- Section IV -->
+      <div class="row heading-row">
+        <div class="col en"><h2>IV – How to turn yourself into a business</h2></div>
+        <div class="col zh"><h2>四、如何把自己变成一门生意</h2></div>
+      </div>
+
+      <div class="media-block">
+        <img src="dankoe-multiple-interests-assets/2010036069417529347.png" alt="Turn yourself into a business" />
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“If you’ve ever helped someone with your interests, you’re qualified to start a business.”</p></div>
+        <div class="col zh"><p>“只要你曾经用自己的兴趣帮到过哪怕一个人，你就完全有资格开启一门生意。”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The reality is that entrepreneurship is in our nature. It is modern survival. Further, the barrier of entry has collapsed. All you really need is a laptop and internet connection. Tools and technology now handle what used to require teams of people. Now, there are 2 paths you can take to start:</p></div>
+        <div class="col zh"><p>创业其实刻在人类天性里，它就是现代版的野外生存。而且如今的准入门槛已经彻底塌陷：一台笔记本电脑加一根网线，配合 AI 和各种现代工具，一个人就能干完过去一整个团队的活。起步有两条路可选：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Path 1) Skill-Based:</strong> You “learn a marketable skill.” You teach that skill through content. Then you sell a product or service related to that skill. The limitation here is the limitation of being a specialist. You put yourself in a box and build yourself into a second 9-5.</p></div>
+        <div class="col zh"><p><strong>路径一：技能导向型（Skill-Based）</strong>—— 学一项好变现的技能、写内容教这项技能、然后卖相关产品或服务。它的局限性在于依然把你锁进了专才的盒子里，很容易不知不觉给自己造出“第二份朝九晚五”。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Path 2) Development-Based:</strong> The creators that win right now are those without a niche they can be pinned down to. Typically, they are focused on one of the 4 eternal markets: health, wealth, relationships, happiness. Or even all of them.</p></div>
+        <div class="col zh"><p><strong>路径二：自我成长导向型（Development-Based）</strong>—— 当下真正胜出的创作者，往往无法被钉死在某一个窄领域。他们聚焦于人类永恒的四大市场：健康、财富、关系与幸福（甚至是全部）。说到底，每个人的赛道都是“自我实现”。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>They pursue their own goals (<strong>brand</strong>).</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>追寻你自己的目标（这就是你的<strong>品牌</strong>）。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>They teach what they learn (<strong>content</strong>).</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>分享你一路学到的东西（这就是你的<strong>内容</strong>）。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>They help others achieve the goal faster (<strong>product</strong>).</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>帮别人更快达成同样的目标（这就是你的<strong>产品</strong>）。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You don’t create a customer avatar so that you can niche down and only focus on that. You turn yourself into the customer avatar. You pursue your goals in life and develop yourself → you have already validated the usefulness of what you will offer → you help the past version of yourself reach that same goal. Don’t be a personal brand or influencer. Be you, in a place where your work can be discovered.</p></div>
+        <div class="col zh"><p>你不需要硬憋出一个“目标用户画像”然后画地为牢，你只需要把自己变成那个目标用户。你自己去追寻目标、打磨自己 → 亲身验证过这套东西确实有用 → 回过头去帮“过去的自己”更快走到今天的位置。别去刻意扮演什么“网红”或“个人品牌”，做你自己就好，只是把这一切放在互联网上能被看见的地方。</p></div>
+      </div>
+
+      <!-- Section V -->
+      <div class="row heading-row">
+        <div class="col en"><h2>V – Brand is an environment</h2></div>
+        <div class="col zh"><h2>五、品牌，是一个邀请他人进入的“精神环境”</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Stop thinking of your brand as a profile picture and social media bio. Brand is an environment where people come to transform. Brand is the little world you are inviting others into. Brand isn’t illustrated when a reader first visits your profile. Brand is the accumulation of ideas in your reader’s mind after 3-6 months of following you. In other words, your brand is this:</p></div>
+        <div class="col zh"><p>别再把“品牌”狭隘地理解成头像和一句话简介了。品牌是一个让人产生蜕变的场域，是你邀请别人走进的那个小世界。品牌不是读者第一次点进你主页时看到的东西，而是他连续关注你三到六个月后，脑海里沉淀下来的所有观念总和。换句话说，你的品牌就是下面这张图：</p></div>
+      </div>
+
+      <div class="media-block">
+        <img src="dankoe-multiple-interests-assets/2010035936432934912.png" alt="Brand ecosystem" />
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Your brand is your story. It would help to spend a day writing out where you came from, the “low” points of your life, the experiences you’ve had and skills you’ve acquired, and how those things have helped you the most. The difficult part is realizing that your story is worth telling, even if you think it’s boring. In all honesty, I wouldn’t overcomplicate this. Your brand will take shape as you start writing content.</p></div>
+        <div class="col zh"><p>你的品牌就是你的故事。花一天时间写下你的来处、人生低谷、经历与习得的技能，以及哪些东西真正帮到了你。最难的一步，是意识到你自己的故事其实非常值得一讲，哪怕你觉得它很平淡。老实说，别把品牌包装想得太复杂，只要开始持续输出内容，你的品牌自然会慢慢显形。</p></div>
+      </div>
+
+      <!-- Section VI -->
+      <div class="row heading-row">
+        <div class="col en"><h2>VI – Content is novel perspectives</h2></div>
+        <div class="col zh"><h2>六、内容的核心，是提供新颖而高密度的视角</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The internet is a fire hose of information. AI is only adding more noise. That means trust and signal are more important than ever. In my opinion, the guiding light for your content should be to curate the best possible ideas in one place. Once the “idea density” of your content increases with time and effort, that’s what creates a brand worth following and paying for. The goal of curating ideas should fall at the intersection of:</p></div>
+        <div class="col zh"><p>互联网是一根高压水枪般的信息洪流，而 AI 只会制造更多噪音。这意味着“信任度”和“高信噪比”变得前所未有地珍贵。你的内容核心原则，应该是把最棒的观点策展并汇集到一处。随着“观点密度”（Idea Density）不断提高，人们自然会愿意关注你、为你付费。选题应该落在以下两者的交集上：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Performance</strong> – the ideas have the potential to “do well.” This is the measure of how much other people will care.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>传播表现（Performance）</strong>—— 这个观点有潜力引发共鸣，代表“别人有多在乎它”。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Excitement</strong> – the ideas give you a sense of excitement to write about them. This is the measure of how much you care.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>创作兴奋感（Excitement）</strong>—— 写这个观点让你自己感到兴奋，代表“你有多在乎它”。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Step 1) Build an idea museum:</strong> Keep a ruthless curation of notes, ideas, and sources of inspiration (Apple Notes, Notion, Eden, etc.). Whenever you find an idea that is useful, write it down immediately. The habit matters more than the format.</p></div>
+        <div class="col zh"><p><strong>第一步：建立一座“灵感博物馆”</strong>—— 像偏执的策展人一样随时收集笔记、灵感和素材（用苹果备忘录、Notion 或任何工具都行）。只要遇到触动你的想法就立刻记下来，习惯远比排版格式重要。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Step 2) Curate based on idea density:</strong> You need 3-5 sources of information that have high signal: old or little-known books (where timeless principles live), curated blogs/accounts (like Farnam Street or Navalism), and heavy-hitting social accounts.</p></div>
+        <div class="col zh"><p><strong>第二步：按“观点密度”筛选信源</strong>—— 寻找 3 到 5 个高信噪比的信息源：冷门或经久不衰的经典老书（永恒原则都在这里）、高质量策展博客与账号（如 Farnam Street），以及思想锋利的创作者账号。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“You become a curator of ideas that people wouldn’t even think to ask AI for, and that people would never come across organically.”</p></div>
+        <div class="col zh"><p>“你会成为这样一种思想策展人：别人甚至想不到去问 AI 这些问题，而且靠算法自然浏览也绝不可能刷到这些洞察。”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Step 3) Write 1 idea 1000 different ways:</strong> Becoming a good writer or speaker isn’t only about the idea, but how the idea is articulated. Break down 3 posts from your idea museum into their structure (using Claude to analyze why they work and what psychological tactics they use), then rewrite 1 new idea using those 3 structures. This is how you develop range and stop staring at blank screens.</p></div>
+        <div class="col zh"><p><strong>第三步：把 1 个观点写出 1000 种花样</strong>—— 好作者不仅靠想法本身，更靠表达结构。从你的灵感博物馆里挑 3 篇爆款帖子拆解结构（可以借助 Claude 分析它的句式节奏和心理钩子），再用这 3 种结构去重写你自己的新观点。这就是如何练出表达张力、彻底告别对着空白屏幕发呆的秘诀。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>Prompt: “Do a comprehensive analysis on this social post. The overall idea, how the sentences are structured, and choice of words. Analyze why people engage with it, why it works so well, what psychological tactics are being used, and how I can replicate this style step-by-step with my own ideas.”</p></div>
+        <div class="col zh"><p>推荐拆解提示词：“请全面分析这条社交帖子：它的核心观点、句式结构与用词选择。剖析为什么读者愿意互动、它为何如此有效、运用了哪些心理策略，以及我如何一步步用这种风格来表达我自己的观点。”</p></div>
+      </div>
+
+      <!-- Section VII -->
+      <div class="row heading-row">
+        <div class="col en"><h2>VII – Systems are the new product</h2></div>
+        <div class="col zh"><h2>七、你的个人“系统”，就是新一代的产品</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>At this point in time, we are in a systems economy. People don’t want a solution to their problems. They want <em>your</em> solution to their problems. There are tons of writing products out there, so what’s different about my 2 Hour Writer product, or Eden? They’re systems that I created by getting results for myself.</p></div>
+        <div class="col zh"><p>今天，我们已经进入了“系统经济”时代。人们要的不再是一个泛泛的解决方案，他们要的是“你的”解决方案。市面上的写作课程多如牛毛，为什么我的《2 Hour Writer》或软件 Eden 能脱颖而出？因为它们都是我为了解决自己的真实痛点、亲手跑通并拿到结果的个人系统。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>I had a few problems: I had trouble having an endless source of content ideas, and I didn’t want to waste a ton of time creating content for all different platforms. My goal for the system was clear: write all of the content I need to in under 2 hours a day. I created swipe files, templates, and mapped out 3 posts a day, 1 thread a week, and 1 newsletter a week. Then I cross-posted, turned newsletters into YouTube videos and blog posts, and linked them back.</p></div>
+        <div class="col zh"><p>当初我面临两个难题：难以源源不断产生灵感，以及不想把大把时间浪费在多平台重复发内容上。于是我定下目标：每天用不到 2 小时写完所有内容。我建了灵感库和模板，规划好每天 3 条短帖、每周 1 篇长推和 1 封邮件通讯；再跨平台分发，把长文改成视频和博客，互相导流。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>I realized that if everything I did was newsletter centric, that’s all I had to worry about for both growing my audience and promoting my products. That’s how you stand out in a world of copy paste products. Yes, it takes time and experience. But the end result is so worth it. That’s it for this letter. Thank you for reading.<br/>– Dan</p></div>
+        <div class="col zh"><p>后来我意识到，只要把邮件通讯作为核心枢纽，受众增长与产品变现就只需操心这一件事。在这个充斥着复制粘贴产品的世界里，这就是你脱颖而出的方式。是的，这需要时间和积累，但最终的回报绝对值得。这封信就写到这里，感谢阅读。<br/>—— Dan</p></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留全部 3 张原文配图 · 依据 Dan Koe 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

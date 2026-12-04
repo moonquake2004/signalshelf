@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如何用一天彻底重启你的人生 | How to fix your entire life in 1 day</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #d97706;
+      --accent-soft: #fffbeb;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+    .num-badge { flex-shrink: 0; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 3px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 信号书架</a>
+        <span class="brand-tag">中英对照全文</span>
+        <span>Dan Koe · X Article</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" title="切换深浅色主题">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="dankoe-fix-your-life-assets/2010751451002519553.jpg" alt="Cover Image" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：DAN KOE (@thedankoe)</span>
+          <span>发布时间：2026-01-12</span>
+          <a href="https://x.com/thedankoe/status/2010751592346030461" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>如何用一天彻底重启你的人生</h1>
+        <p class="title-en">How to fix your entire life in 1 day</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>If you're anything like me, you think new years resolutions are stupid. Because most people go about changing their lives in the completely wrong way. They create these resolutions because everyone else does – we create a superficial meaning out of status games – but they don’t meet the requirements for true change, which goes a lot deeper than convincing yourself you’re going to be more disciplined or productive this year.</p></div>
+        <div class="col zh"><p>如果你和我一样，大概也会觉得“新年决心”蠢透了。因为大多数人改变人生的方式从根本上就是错的。他们立下决心，只是因为别人都在这么做——我们从地位游戏中制造出一种肤浅的意义感——但这根本达不到真正改变所需的条件。真正的改变，远比“说服自己今年要更自律、更高效”深沉得多。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>If you're one of these people, I'm not here to talk down on you (I tend to be a bit harsh in my writing). I’ve quit 10x more goals than I’ve achieved. I think that should be the case for most people. But the fact that people try to change their lives and utterly fail almost every time holds true. However, as much as I think new years resolutions are stupid, it’s always wise to reflect on the life you hate so you can launch yourself toward something that much better, as we will discuss.</p></div>
+        <div class="col zh"><p>如果你也是其中一员，我并不是来居高临下地教训你的（我写东西向来比较直白锋利）。我自己放弃过的目标，比我实现的目标多出十倍，而且我觉得大多数人本该如此。但事实是，人们每次试图改变人生，几乎都会彻底失败。不过，尽管我觉得新年决心很蠢，但认真审视一下你讨厌的现状、好借此把自己推向更好的生活，永远是明智的——这正是我们接下来要聊的。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>So whether you want to start the business, transform your body, or take the risk toward a more meaningful life without quitting after 2 weeks, I want to share 7 ideas you probably haven’t heard before on behavior change, psychology, and productivity so you can do just that in 2026.</p></div>
+        <div class="col zh"><p>所以，无论你是想创业、重塑身材，还是想冒险去过一种更有意义的生活（并且不在两周后就半途而废），我都想分享 7 个关于行为改变、心理学和效率的观点——它们大概率是你以前没听过的，能帮你真正把 2026 年过成想要的样子。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>This will be comprehensive. This isn’t one of those letters that you read through and forget about. This is something you will want to bookmark, take notes on, and set aside time to think about. The protocol at the end (to dig deep into your psyche and uncover what you truly want in life) will take about a full day to complete, with effects that last far longer than that. Let’s begin.</p></div>
+        <div class="col zh"><p>这篇文章会非常全面。它不是那种读完就忘的快餐文字，而是值得你收藏、记笔记，并专门留出时间去深度思考的内容。文章最后附带的那套“深度挖掘潜意识、看清自己真正想要什么”的行动协议，大约需要一整天来完成，但它的影响会持续得久得多。我们开始吧。</p></div>
+      </div>
+
+      <!-- Section I -->
+      <div class="row heading-row">
+        <div class="col en"><h2>I – You aren’t where you want to be because you aren’t the person who would be there</h2></div>
+        <div class="col zh"><h2>一、你没能到达想去的地方，是因为你还不是“本来就会在那里”的人</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>When it comes to setting big goals, people tend to focus on one of the two requirements for success:</p></div>
+        <div class="col zh"><p>一提到设定大目标，人们往往只盯着实现成功所需的两个条件之一：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">1</span><p>Changing your actions to make progress toward the goal (least important, second order)</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">1</span><p>改变你的行动，好朝着目标推进（最次要，第二顺位）</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">2</span><p>Changing who you are so that your behavior naturally follows (most important, first order)</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">2</span><p>改变你是谁，让对应的行为自然流露（最重要，第一顺位）</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Most people set a surface-level goal, hype themselves up to remain disciplined for the first few weeks, then go back to their old ways without much struggle, because they were trying to build a great life on a rotting foundation.</p></div>
+        <div class="col zh"><p>大多数人定下一个浮于表面的目标，给自己打鸡血硬撑着自律几周，然后毫不费力地打回原形——因为他们一直试图在腐朽的地基上盖一座宏伟的大楼。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Think of somebody successful. It can be a bodybuilder with a great physique, a founder/CEO worth hundreds of millions, or a charismatic dude who can chat up a group without a shred of anxiety entering his mind. Do you think the bodybuilder has to “grind” to eat healthy? Does the CEO have to discipline themselves to show up and lead the team? To you, it may seem like that on the surface, but the truth is that they can’t see themselves living any other way. The bodybuilder has to grind to eat unhealthily. The CEO has to force themself to lie in bed past their alarm clock, and they hate every second of it.</p></div>
+        <div class="col zh"><p>想一个你眼中的成功者：可以是身材极佳的健美选手、身价数亿的创始人兼 CEO，或是能毫无焦虑地融入任何社交圈的魅力人士。你觉得健美选手需要“咬牙死磕”才能吃得健康吗？你觉得那位 CEO 需要靠意志力强迫自己每天按时出现并带领团队吗？表面上看或许如此，但真相是：他们根本无法想象自己换一种活法。对健美选手来说，反而是“乱吃垃圾食品”才需要咬牙硬吃；对 CEO 来说，闹钟响后继续赖在床上才是折磨，每一秒都让他浑身难受。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>To some people, my own lifestyle seems a bit extreme and disciplined. To me, it’s natural, and I don’t say that to contrast it with any other kind of lifestyle. I simply enjoy living this way. When my mom tells me that I should take a break, go out, and have some fun... I hold my tongue from telling her, “If I weren’t having fun, why would I be doing what I’m doing?”</p></div>
+        <div class="col zh"><p>在有些人眼里，我自己的生活方式显得有点极端和过于自律。但对我而言，它再自然不过——我这么说并不是为了贬低别的生活方式，我只是单纯享受这样活着。每当我妈劝我“别老工作，出去放松玩一玩”时，我都忍住没回她一句：“如果我觉得这不好玩，我干嘛每天都在做这件事？”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>This next sentence may sound simple, but it is baffling how many people don't get it: If you want a specific outcome in life, you must have the lifestyle that creates that outcome long before you reach it.</p></div>
+        <div class="col zh"><p>下面这句话听起来很简单，但令人惊讶的是，竟有那么多人始终没想明白：如果你想在人生中拿到某个特定结果，你必须在抵达那个结果之前很久，就先过上能自然产生这个结果的生活方式。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>If someone says they want to lose 30 pounds, I often don’t believe them. Not because I don’t think they are capable, but because there are too many times when that same person says, “I can’t wait until I'm done losing weight so I can start to enjoy life again.” I hate to break it to you, but if you don’t adopt the lifestyle that led to you losing the weight, for life, and find a reason with a higher gravitational pull than the one tying you to your previous ways, then you will go straight back to where you started, and you can unhappily say that you wasted the resource you will never get back: time.</p></div>
+        <div class="col zh"><p>如果有人说自己想减掉 30 磅，我通常不太相信。倒不是觉得他们没能力减下来，而是太多次听到同一批人说：“真等不及减完肥了，到时候我就能重新享受生活了。”很抱歉戳破幻想：如果你不打算把那个让你瘦下来的生活方式变成一辈子的日常，而且没有找到一个比旧习惯引力更强的核心理由，你最终一定会直直弹回原点，然后懊恼地发现自己白白浪费了这辈子最不可再生的资源：时间。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>When you truly change yourself, all of your habits that don’t move the needle toward your goal become disgusting, because you have a deep and profound awareness of what kind of life those actions compound into. You are okay with your current standards because you are not fully aware of what they are or what they lead to. You say you want to change. You say you want to “become financially free” and “get healthy,” but your actions show otherwise for a reason. And it goes a lot deeper than you think.</p></div>
+        <div class="col zh"><p>当你真正改变自己时，所有不能推动你接近目标的坏习惯都会让你感到生理性厌恶，因为你已经深刻地意识到这些日常行为长期复利下去会酿成什么样的人生。你之所以还能容忍自己现在的标准，只是因为你还没有真正看清它们是什么，以及它们会把你带向何方。你嘴上说想改变、想“财务自由”、想“变健康”，但你的行动却背道而驰——这背后一定有原因，而且比你以为的深得多。</p></div>
+      </div>
+
+      <!-- Section II -->
+      <div class="row heading-row">
+        <div class="col en"><h2>II – You aren’t where you want to be because you don’t want to be there</h2></div>
+        <div class="col zh"><h2>二、你没能到达想去的地方，是因为你潜意识里根本不想去那里</h2></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“Trust only movement. Life happens at the level of events, not of words. Trust movement.” – Alfred Adler</p></div>
+        <div class="col zh"><p>“只相信行动。生命发生在事件层面，而不是言语层面。只相信行动。” —— 阿尔弗雷德·阿德勒（Alfred Adler）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>If you want to change who you are, you must understand how the mind works so that you can start to reprogram it. The first step to understanding the mind is to understand that all behavior is goal-oriented. It's teleological. When you think about it, this is kinda obvious, but when we dig into it, most people don’t want to hear it.</p></div>
+        <div class="col zh"><p>如果你想改变你是谁，就必须先搞懂大脑是如何运作的，这样才能重新编程。理解大脑的第一步，是明白“所有行为都是目标导向的”，也就是具有目的论（Teleological）特征。细想之下这似乎显而易见，但真深挖下去，绝大多数人并不愿意听。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You take a step forward because you want to reach a certain location. You scratch your nose because you want to make the itch go away. Those ones are clear, but most of the time, your goals are unconscious. You may not realize that when you sit on the couch in the middle of the day, you are trying to burn time before your next responsibility, as one simple example.</p></div>
+        <div class="col zh"><p>你迈出一步，是因为你想去某个位置；你挠一下鼻子，是因为你想止痒。这些意图都很明显。但大多数时候，你的目标是潜意识的。比如大白天瘫在沙发上刷手机时，你可能并未察觉，自己其实是在逃避并消磨下一项责任到来前的这段时间。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>On an even more unconscious and complex level, you pursue goals that can harm you, but you justify your actions in a way that is socially acceptable and doesn’t make you seem like a loser. As an example, if you can’t stop procrastinating your work, you may justify it with the fact that you “lack discipline,” but in reality, you are attempting to achieve a goal like you always are. In this case, that goal could be to protect yourself from the judgment that comes from finishing and sharing your work.</p></div>
+        <div class="col zh"><p>在更隐蔽、更复杂的潜意识层面，你甚至会去追逐那些伤害自己的目标，但同时又会编造出一套社会可接受、且不至于让自己显得像个失败者的理由。举个例子：如果你工作总是拖延，你可能会用“我缺乏自律”来解释；但实际上，你和往常一样正在努力达成某个隐秘目标——在这个例子里，那个目标很可能是“保护自己免于因完成并展示作品而遭到的外界评判”。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>If you say you want to quit your dead-end job, but stay in it without any real reason, you may start to think you don’t have enough courage, or that you were never really a “risk taker,” but the truth is that you are pursuing the goal of safety, predictability, and an excuse to not look like a failure to everyone else in your life who sees working a dead-end job as a sign of success.</p></div>
+        <div class="col zh"><p>如果你嘴上总说想辞掉那份一眼望到头的死胡同工作，却毫无实质理由地一直留着，你可能会以为是自己缺乏勇气、天生不敢冒险。但真相是，你正在追求的是“安全感”、“可预测性”，以及一个完美的借口——好让那些把“有份稳定死工作”视为成功的人，不至于把你看成失败者。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The lesson here is that real change requires changing your goals. I don’t mean setting some surface-level goal because the act of doing that serves an unconscious goal that is actually harming you. I mean changing your point of view. Because that’s what a goal is. A goal is a projection into the future that acts as a lens of perception which allows you to notice information, ideas, and resources that aid in you achieving that goal.</p></div>
+        <div class="col zh"><p>这里的启示是：真正的改变，要求你改变自己的目标。我说的不是定个表面计划（因为“定计划”本身往往只是在服务那个伤害你的潜意识目标），而是彻底改变你的视角。因为目标的本质就是如此——它是投射到未来的一副感知透镜，决定着你在现实中能捕捉到哪些信息、创意和资源。</p></div>
+      </div>
+
+      <!-- Section III -->
+      <div class="row heading-row">
+        <div class="col en"><h2>III – You aren’t where you want to be because you’re afraid to be there</h2></div>
+        <div class="col zh"><h2>三、你没能到达想去的地方，是因为你害怕到达那里</h2></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“The important thing for you to remember is that it does not matter in the least how you got the idea or where it came from... if you have accepted an idea - from yourself, your teachers, your parents, friends, advertisements, from any other source - and further, if you are firmly convinced that idea is true, it has the same power over you as the hypnotist’s words have over the hypnotized subject.” – Maxwell Maltz</p></div>
+        <div class="col zh"><p>“你必须记住，一个观念从何而来、如何进入你的大脑，其实一点都不重要……只要你接受了它——无论来自你自己、老师、父母、朋友、广告还是任何渠道——并且深信不疑，它对你产生的支配力，就和催眠师的指令对被催眠者一样强大。” —— 麦克斯韦·马尔茨（Maxwell Maltz）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Here’s how you’ve become who you are today, and how you will become who you will be tomorrow. This is the anatomy of identity:</p></div>
+        <div class="col zh"><p>你之所以成为今天的你，以及明天将变成什么样，全都是按以下这套“身份认同解剖学”运转的：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">1</span><p>You want to achieve a goal</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">1</span><p>你想达成某个目标</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">2</span><p>You perceive reality through the lens of that goal</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">2</span><p>你透过这个目标的滤镜去感知现实</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">3</span><p>You only notice “important” information and ideas that allows you to achieve that goal (learning)</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">3</span><p>你只会注意到那些有助于实现该目标的“重要”信息和想法（学习）</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">4</span><p>You act toward that goal and receive feedback that you are progressing toward it</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">4</span><p>你朝目标行动，并收到自己正在推进的反馈</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">5</span><p>You repeat that behavior until it becomes automatic and unconscious (conditioning)</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">5</span><p>你不断重复该行为，直到它变得自动化、潜意识化（条件反射）</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">6</span><p>That behavior becomes a part of who you think you are (”I am the type of person who...”)</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">6</span><p>这种行为内化为“你以为的自己”（“我就是那种……的人”）</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">7</span><p>You defend your identity to maintain psychological consistency</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">7</span><p>为了维持心理一致性，你会本能地捍卫这个身份认同</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">8</span><p>Your identity shapes new goals, restarting the cycle, and if that identity is disadvantageous toward a good life, this gets bad very quick</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">8</span><p>你的身份认同会继续塑造新目标，重启循环——一旦这个身份不利于你过上好日子，情况就会急转直下</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The unfortunate reality is that you must break the cycle between steps 6 and 7, but this process starts when you are a child. You have the goal of survival. You are dependent on your parents to teach you how to survive. You had to conform. And since the way most people teach is through reward and punishment, unless you adopt their beliefs and values, you will be punished. You don’t actually think for yourself until you see through this.</p></div>
+        <div class="col zh"><p>残酷的现实是，你必须在第 6 步和第 7 步之间打破循环，但这个循环打从你还是个孩子时就已经启动了。那时候你的目标是生存，你必须依赖父母教你如何活下去，不得不选择顺从。由于大多数人的教育方式无非是赏罚机制，只要你不采纳他们的信念与价值观，就会受到惩罚。在看透这一点之前，你其实从未真正独立思考过。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>But your parents have also gone through this process throughout their entire lives. That’s where it can get dangerous. Your parents, unless they broke the pattern themselves, were conditioned by the culturally accepted ideas of success from the Industrial age. They also carry the best and worst conditioning from their parents and their parents’ parents.</p></div>
+        <div class="col zh"><p>更危险的是，你的父母自己一辈子也是这么过来的。除非他们亲手打破过这个循环，否则他们同样是被工业时代主流“成功观”驯化出来的产物，身上还背负着祖辈、曾祖辈留下来的最好与最糟的思维烙印。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>To take it a layer deeper, once you fulfill your physical survival needs (which is quite easy to do in today’s world, you’re practically born into safety), you start to survive on the conceptual or ideological level. You may not try to protect and reproduce your body, but you absolutely protect and reproduce your mind. When your body feels threatened, you go into fight or flight. When your identity feels threatened, the same thing happens.</p></div>
+        <div class="col zh"><p>再往深挖一层：一旦生理生存需求得到满足（在今天的世界里这很容易，你几乎生来就处于安全之中），你就会转而在“观念与意识形态层面”求生存。你或许不用拼命保护肉体，但你一定会拼命保护并复制自己的认知体系。身体感到威胁时，你会进入“战或逃”反应；当你的“身份认同”受到威胁时，完全相同的机制也会被触发。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>If you are heavily identified with a political ideology, you will feel threatened when someone challenges your beliefs. You literally feel the stress. Since most people don’t analyze their emotions for truth, you tend to get stuck in echo chambers and double down on claims that harm yourself and others. If you were raised in a religious household, and did not think for yourself, you will fight and attack others who threaten your psychological safety within that little bubble. The same thing happens when you unconsciously see yourself as a lawyer, a gamer, or somebody else who would not take the actions to achieve a better life.</p></div>
+        <div class="col zh"><p>如果你深度认同某种政治立场，一旦有人质疑你的观点，你就会觉得受到了攻击，甚至产生物理层面的应激反应，仿佛被人当众扇了一耳光；由于大多数人不会去剖析情绪背后的真相，结果就是被困在信息茧房里，不断加码那些既伤害自己又伤害别人的执念。同样，当你潜意识里把自己死死定义成“一名律师”、“一个游戏玩家”或任何“绝不会去采取行动改变生活的人”时，也会发生一模一样的自我防御。</p></div>
+      </div>
+
+      <!-- Section IV -->
+      <div class="row heading-row">
+        <div class="col en"><h2>IV – The life you want lies within a specific level of mind</h2></div>
+        <div class="col zh"><h2>四、你想要的人生，只存在于特定的心智层级之中</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The mind evolves through predictable stages over time. When you’re born, you’re like a little survival sponge that absorbs whatever beliefs you can (which are heavily dictated by your culture) so that you can feel safe and secure. And if you don’t be careful, your mind may crystalize and it may make it difficult to live a meaningful life. Here’s the 80/20 of the 9 stages of ego development as a refresher:</p></div>
+        <div class="col zh"><p>心智会随着时间按可预测的阶段不断演化。刚出生时，你就像一块求生海绵，拼命吸收周围文化灌输的信念以换取安全感；如果不加留意，你的心智就会过早固化，让你很难活出真正有意义的人生。下面用二八法则快速回顾“自我发展九阶段”的核心脉络：</p></div>
+      </div>
+
+      <div class="media-block">
+        <img src="dankoe-fix-your-life-assets/2010746308500631553.jpg" alt="9 stages of ego development" />
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">1</span><p><strong>Impulsive</strong> — No separation between impulse and action. Black and white thinking. I.e. A toddler hits when angry because the feeling and the behavior are the same thing.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">1</span><p><strong>冲动期（Impulsive）</strong>—— 冲动与行动毫无区隔，黑白二元思维。比如幼儿生气时直接打人，因为情绪和行为对他们而言是同一件事。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">2</span><p><strong>Self-Protective</strong> — The world is dangerous and you learn to look out for yourself. I.e. A kid learns to hide report cards, lie about chores, and figure out what adults want to hear.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">2</span><p><strong>自我保护期（Self-Protective）</strong>—— 觉得世界很危险，学会趋利避害。比如孩子学会藏起成绩单、撒谎逃避家务、揣摩大人爱听的话。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">3</span><p><strong>Conformist</strong> — You are your group and its rules feel like reality itself. I.e. Someone who genuinely cannot fathom why anyone would vote differently than their family or group.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">3</span><p><strong>从众期（Conformist）</strong>—— 你就是你所属的群体，群体的规则就是绝对现实。比如真心无法理解为什么会有人做出和自己家族或圈子不同的选择。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">4</span><p><strong>Self-Aware</strong> — You notice you have an inner life that doesn’t match the exterior. I.e. Sitting in church and realizing you’re not sure you believe what everyone around you seems to believe, but not knowing what to do with that feeling yet.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">4</span><p><strong>自我觉察期（Self-Aware）</strong>—— 你察觉到自己的内心世界与外在表现并不一致。比如坐在人群中突然意识到自己其实并不确定是否相信周围人笃信的一切，但还不知道该拿这份怀疑怎么办。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">5</span><p><strong>Conscientious</strong> — You build your own system of principles and hold yourself accountable to them. I.e. Leaving your family’s religion after careful study and adopting a personal philosophy you can defend, or building a career plan with clear milestones because you believe the right effort yields the right results.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">5</span><p><strong>尽责期（Conscientious）</strong>—— 建立起属于自己的原则体系并自我负责。比如经过深思熟虑后脱离原生观念、确立自己能自圆其说的人生哲学，或制定里程碑清晰的职业规划，相信正确的努力会带来相应的回报。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">6</span><p><strong>Individualist</strong> — You see that your principles were shaped by context and start holding them more loosely. I.e. Realizing your political views have more to do with where you grew up than objective truth, or noticing that your ambitious career goals were really about earning your father’s approval.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">6</span><p><strong>个体主义期（Individualist）</strong>—— 看清自己的原则其实深受成长环境塑造，于是开始不再死抓不放。比如意识到自己的立场更多取决于出生在哪里而非客观真理，或看穿自己野心勃勃的事业目标其实只是为了赢得父亲的认可。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">7</span><p><strong>Strategist</strong> — You work with systems while aware of your own involvement in them. I.e. Leading an organization while actively questioning your own blind spots, or engaging in politics knowing your perspective is partial and shaped by bias you can’t fully see.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">7</span><p><strong>战略家期（Strategist）</strong>—— 能在系统中游刃有余地运作，同时清醒意识到自己也是系统的一部分。比如带领一个组织的同时主动审视自身盲区，深知自己的视角永远是局部且带有偏见的。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">8</span><p><strong>Construct-Aware</strong> — You see all frameworks, including your identity, as useful fictions. I.e. Holding your spiritual beliefs metaphorically not literally, knowing the map is not the territory, or watching yourself play the role of “founder” or “thought leader” with a kind of gentle amusement.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">8</span><p><strong>建构觉知期（Construct-Aware）</strong>—— 看透所有框架（包括自己的“身份认同”）都只是好用的虚构工具。明白“地图不是疆域”，带着温和的旁观心态看着自己扮演“创始人”或“意见领袖”的角色。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">9</span><p><strong>Unitive</strong> — Separation between self and life dissolves. I.e. Work, rest, and play feel like the same thing. There’s no one left who needs to become something, just presence responding to what arises.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">9</span><p><strong>合一期（Unitive）</strong>—— 自我与生活的界限彻底消融。工作、休息和玩乐融为一体，不再有“我必须变成什么样”的执念，只有当下的临在与自然回应。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>For most people reading this, I would assume you hover between 4 and 8, which is a huge gap. Those closer to 4 are really looking for a change. You feel like you are meant for more, but you can’t make sense of everything yet. The good thing is, it doesn’t really matter what stage you are in, because moving through any of them follows a pattern.</p></div>
+        <div class="col zh"><p>我猜大多数读者目前都处于第 4 到第 8 阶段之间——这跨度相当大。靠近第 4 阶段的人正迫切渴望改变，隐约觉得自己生来不止于此，却还没理清头绪。好消息是，你现在处于哪个阶段其实没那么重要，因为跨越任何阶段的底层规律都是相通的。</p></div>
+      </div>
+
+      <!-- Section V -->
+      <div class="row heading-row">
+        <div class="col en"><h2>V – Intelligence is the ability to get what you want out of life</h2></div>
+        <div class="col zh"><h2>五、所谓智慧，就是从生活中拿到你想要结果的能力</h2></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“The only real test of intelligence is if you get what you want out of life.” – Naval Ravikant</p></div>
+        <div class="col zh"><p>“检验智慧的唯一真正标准，是你能否从人生中得到你想要的东西。” —— 纳瓦尔·拉维坎特（Naval Ravikant）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>There is a formula for success. One ingredient is agency. One ingredient is opportunity (which many people like to mistake as “privilege”). The last ingredient is intelligence. If you have high agency but low opportunity, it doesn’t matter how likely you are to act toward a goal, because it isn’t a goal that will bear much fruit. If you have opportunity and agency but low intelligence, then you will never be fully able to benefit from that opportunity.</p></div>
+        <div class="col zh"><p>成功其实有一个公式：第一味原料是主宰力（Agency），第二味原料是机会（很多人喜欢把它误称为“特权”），最后一味原料是智慧（Intelligence）。主宰力极强但机会匮乏，行动再多也难结硕果；机会和主宰力都有却缺乏智慧，你同样无法真正接住并放大那些机会。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>With that said, I want to focus on what intelligence is in the context of these two other ingredients. For that, we look to cybernetics. Cybernetics comes from the greek word kybernetikos which means “to steer” or “good at steering.” It’s also known as “the art of getting what you want.” Cybernetics illustrates the properties of intelligent systems:</p></div>
+        <div class="col zh"><p>接下来我想结合另外两个要素，重新定义什么是智慧。这里要借用“控制论”（Cybernetics）。控制论源自希腊语 kybernetikos，意为“掌舵”或“善于掌舵”，也被称为“得到你想要之物的艺术”。控制论揭示了智能系统的五个核心特征：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>To have a goal.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>拥有一个明确的目标。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Act toward that goal.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>朝着目标采取行动。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Sense where you are.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>感知自己当前所处的位置。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Compare it to the goal.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>将现状与目标进行对比。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>And act again based on that feedback.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>根据反馈再次调整并行动。</p></div></div>
+      </div>
+
+      <div class="media-block">
+        <img src="dankoe-fix-your-life-assets/2010747174431428608.jpg" alt="Cybernetics feedback loop" />
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You can judge intelligence based on the system’s ability to iterate and persist with trial and error. A ship blown off course that corrects toward its destination. A thermostat sensing a change in heat and turning on. High intelligence is the ability to iterate, persist, and understand the big picture. The mark of low intelligence is the inability to learn from your mistakes.</p></div>
+        <div class="col zh"><p>你可以直接根据一个系统“通过试错持续迭代与坚持的能力”来判断它的智慧程度——就像被吹偏航线却不断修正方向的船只，或是感知温度变化自动启停的恒温器。高智慧，就是迭代、坚持并看清全局的能力；而低智慧的标志，就是无法从错误中吸取教训。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Low-intelligence people get stuck on problems rather than solving them. They hit a roadblock and quit. High intelligence is realizing any problem can be solved on a large enough timescale. The reality is that you can achieve any goal you set your mind to. Intelligence is realizing that there is a series of choices you can make which lead to achieving the goal you want.</p></div>
+        <div class="col zh"><p>低智慧的人会被问题卡死，一撞南墙就放弃；高智慧的人明白，只要拉长足够的时间尺度，任何问题都能被解决。真相是，只要你下定决心，几乎没有达不成的目标——智慧的本质，就是看清一定存在一连串能够带你抵达终点的正确选择。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Your mind is the operating system for reality. That system is composed of goals. For most people, those goals are assigned to them. Programmed like lines of code in your psyche. Go to school. Get the job. Get offended. Play victim. Retire at 65. A known path that doesn’t work. To become more intelligent, you must:</p></div>
+        <div class="col zh"><p>你的大脑就是现实世界的操作系统，而这套系统是由一个个“目标”构成的。对大多数人而言，这些目标都是外界硬塞进来的，像一行行代码一样写进了潜意识：上学、找工作、动辄玻璃心、扮演受害者、65 岁退休。这是一条早被证明行不通的既定轨道。想要变得更有智慧，你必须：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Reject the known path · Dive into the unknown · Set new, higher goals to expand your mind · Embrace the chaos and allow for growth · Study the generalized principles of nature · Become a deep generalist</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>拒绝既定轨道 · 纵身跃入未知 · 设定更高维的新目标来拓展心智 · 拥抱混沌并允许成长发生 · 研习自然界的普适规律 · 成为一名有深度的通才</p></div></div>
+      </div>
+
+      <!-- Section VI -->
+      <div class="row heading-row">
+        <div class="col en"><h2>VI – How to launch into a completely new life (in 1 day)</h2></div>
+        <div class="col zh"><h2>六、如何在一天之内开启全新的人生（完整协议）</h2></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“The best periods of my life always came after a period of getting absolutely fed up with the lack of progress I was making.”</p></div>
+        <div class="col zh"><p>“我人生中最辉煌的阶段，总是紧随在我对自己毫无寸进的状态彻底忍无可忍之后到来。”</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>How do you dig into your mind? How do you become aware of your conditioning? How do you reach profound insights and truths that change the trajectory of your life? Through the simple, but often painful act of questioning. Questioning is thinking, and very few people do it. I want to give you a comprehensive protocol that you can use every year to reset your life and launch into a season of intense progress. This will require one full day to complete. You will need a pen, paper, and an open mind.</p></div>
+        <div class="col zh"><p>你该如何深挖自己的大脑、觉察被植入的思维惯性、触及足以改变人生轨迹的深刻洞察？靠的是一种简单却往往令人刺痛的动作：自我提问。提问本身就是思考，而很少有人真正这么做。下面我为你提供一套每年都可以用来“一键重置人生”的完整协议。它需要你留出完整的一天，准备一支笔、几张纸和一颗敞开的心。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>When I observe patterns in people who successfully flip their identity, it happens fast after a build up of tension. Specifically, I’ve noticed 3 phases that people tend to go through:</p></div>
+        <div class="col zh"><p>观察那些成功扭转自我身份的人，你会发现转变往往在张力累积到顶点后迅速发生，通常会经历三个阶段：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">1</span><p><strong>Dissonance</strong> – They feel like they don’t belong in their current life, and become sufficiently fed up with their lack of progress.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">1</span><p><strong>失调期（Dissonance）</strong>—— 觉得自己根本不属于当下的生活，对停滞不前感到极度厌倦。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">2</span><p><strong>Uncertainty</strong> – They don’t know what comes next, so they either experiment or get lost and feel worse.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">2</span><p><strong>迷茫期（Uncertainty）</strong>—— 不知道下一步该怎么走，要么开始勇敢实验，要么迷失其中、感觉更糟。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">3</span><p><strong>Discovery</strong> – They discover what they want to pursue and make 6 years of progress in 6 months.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">3</span><p><strong>发现期（Discovery）</strong>—— 终于看清自己真正想追寻的东西，并在六个月内走完过去六年才能走完的路。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Part 1) Morning – Psychological Excavation – Vision &amp; Anti-Vision</strong><br/>Set aside 15-30 minutes to think about and answer these questions. Do not attempt to outsource this contemplation to AI.</p></div>
+        <div class="col zh"><p><strong>第一阶段：清晨 · 心理挖掘（愿景与反愿景）</strong><br/>留出 15 到 30 分钟认真思考并写下以下问题的答案。切记，千万不要把这场自我审视外包给 AI：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">1</span><p>What is the dull and persistent dissatisfaction you’ve learned to live with? Not the deep suffering but what you’ve learned to tolerate. (If you don’t hate it, you will tolerate it)</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">1</span><p>你已经习惯并学会忍受的、那种日复一日沉闷的不满是什么？不是撕心裂肺的痛苦，而是你一直在姑息凑合的日常。（只要你不痛恨它，你就会一直忍耐它。）</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">2</span><p>What do you complain about repeatedly but never actually change? Write down the three complaints you’ve voiced most often in the past year.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">2</span><p>有哪些事你反复抱怨却从未真正去改？写下过去一年里你挂在嘴边最多的三句抱怨。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">3</span><p>For each complaint: What would someone who watched your behavior (not your words) conclude that you actually want?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">3</span><p>针对每一条抱怨：如果一个旁观者只看你的实际行为、不听你的嘴上说辞，他会得出你“其实真正想要什么”的结论？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">4</span><p>What truth about your current life would be unbearable to admit to someone you deeply respect?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">4</span><p>关于你现在的生活，哪一个真相是你无论如何也难以启齿、不敢向自己最敬重的人坦白的？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">5</span><p>If absolutely nothing changes for the next five years, describe an average Tuesday. Where do you wake up? What does your body feel like? What do you do between 9am and 6pm? How do you feel at 10pm?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">5</span><p>如果未来五年什么都没有改变，描述一下五年后一个普通周二的生活：你在哪里醒来？身体感觉如何？早上 9 点到下午 6 点在干什么？晚上 10 点又是什么感受？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">6</span><p>Now do it but for ten years. What have you missed? What opportunities closed? Who gave up on you? What do people say about you when you’re not in the room?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">6</span><p>现在把时间拉长到十年后：你错过了什么？哪些机会的大门已经永久关上？谁对你彻底失望了？当你不在场时，别人会怎么评价你？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">7</span><p>You’re at the end of your life. You lived the safe version. You never broke the pattern. What was the cost? What did you never let yourself feel, try, or become?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">7</span><p>假设你已走到生命尽头，这一生一直活在安全保守的版本里，从未打破过旧循环。代价是什么？有哪些东西你这辈子从未允许自己去感受、尝试或成为？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">8</span><p>Who in your life is already living the future you just described? Someone five, ten, twenty years ahead on the same trajectory? What do you feel when you think about becoming them?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">8</span><p>在你身边，谁已经活成了你刚才描述的那个未来？那个比你早走五到二十年的人是谁？一想到自己会变成他那样，你心里是什么滋味？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">9</span><p>What identity would you have to give up to actually change? (”I am the type of person who...”) What would it cost you socially to no longer be that person?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">9</span><p>为了真正改变，你必须放弃哪一个旧身份（“我就是那种……的人”）？不再做那种人会让你付出什么社交代价？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">10</span><p>What is the most embarrassing reason you haven’t changed? The one that makes you sound weak, scared, or lazy rather than reasonable?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">10</span><p>你迟迟没有改变的最丢脸、最不想承认的真实原因是什么？那个让你显得软弱、胆怯或懒惰、而不是“很合理”的原因。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">11</span><p>If your current behavior is a form of self-protection, what exactly are you protecting? And what is that protection costing you?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">11</span><p>如果说你现在的行为是一种自我保护，你到底在拼命保护什么？而这份保护又正在让你付出怎样的代价？</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Now, we need to orient that energy in a positive direction. We need to create a minimum viable vision:</p></div>
+        <div class="col zh"><p>现在，我们要把刚刚积聚起来的负面张力扭转到正向方向，打造一个“最小可行愿景”（Minimum Viable Vision）：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">12</span><p>Forget practicality for a minute. If you could snap your fingers and be living a different life in three years, not what’s realistic, what you actually want? What does an average Tuesday look like?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">12</span><p>暂时忘掉“现不现实”。如果打个响指就能在三年后过上另一种人生——不是你觉得“稳妥可行”的，而是你发自内心真正想要的——那时候一个普通的周二会是什么样？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">13</span><p>What would you have to believe about yourself for that life to feel natural rather than forced? Write the identity statement: “I am the type of person who...”</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">13</span><p>你必须对自己抱有怎样的信念，那种生活才会显得自然顺畅、而不是咬牙硬撑？写下这句身份宣言：“我就是那种……的人。”</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">14</span><p>What is one thing you would do this week if you were already that person?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">14</span><p>如果你现在就已经是那样的人，这周你会立刻去做哪一件事？</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Part 2) Throughout The Day – Interrupting Autopilot – Breaking Unconscious Patterns</strong><br/>Create random reminders or calendar events in your phone with these questions so you break out of autopilot:</p></div>
+        <div class="col zh"><p><strong>第二阶段：白天 · 打断自动驾驶模式（打破潜意识惯性）</strong><br/>立刻在手机里设置随机定时提醒，把下面这些问题写进日程，强迫自己跳出日常麻木的惯性：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>11:00am:</strong> What am I avoiding right now by doing what I’m doing?<br/><strong>1:30pm:</strong> If someone filmed the last two hours, what would they conclude I want from my life?<br/><strong>3:15pm:</strong> Am I moving toward the life I hate or the life I want?<br/><strong>5:00pm:</strong> What’s the most important thing I’m pretending isn’t important?<br/><strong>7:30pm:</strong> What did I do today out of identity protection rather than genuine desire?<br/><strong>9:00pm:</strong> When did I feel most alive today? When did I feel most dead?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>11:00：</strong>我现在手里正在做的事，其实是在逃避什么？<br/><strong>13:30：</strong>如果有人把过去两小时拍成录像，他会觉得我这一生到底想要什么？<br/><strong>15:15：</strong>我此刻是在走向我讨厌的人生，还是我想要的人生？<br/><strong>17:00：</strong>哪件最重要的事，我正假装它没那么重要？<br/><strong>19:30：</strong>今天做的事情里，有多少只是为了维护面子和旧身份，而不是出于真心渴望？<br/><strong>21:00：</strong>今天哪个瞬间我感觉最有生命力？哪个瞬间感觉像行尸走肉？</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Commute / Walking prompts:</strong> What would change if I stopped needing people to see me as [that old identity]? · Where in my life am I trading aliveness for safety? · What’s the smallest version of the person I want to become that I could be tomorrow?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>通勤与散步时追问：</strong>如果我不再需要别人把我当成[那个旧身份]，生活会有什么改变？· 我在生活的哪些地方，正在用“鲜活的生命力”去换取“安全感”？· 明天我就能做到的、理想中自己的“最小可行版本”是什么？</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>Part 3) Evening – Synthesizing Insight – Entering A Season Of Progress</strong><br/>Synthesize your insights and set three lenses of goals:</p></div>
+        <div class="col zh"><p><strong>第三阶段：夜晚 · 沉淀洞察（步入高速进化的新周期）</strong><br/>在晚上把一天的思考收敛成行动锚点，回答以下问题并设定三层目标透镜：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">1</span><p>After today, what feels most true about why you’ve been stuck?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">1</span><p>经过今天一天的审视，关于你为什么一直停滞不前，最真实的原因是什么？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">2</span><p>What is the actual enemy? Name it clearly. Not circumstances. Not other people. The internal pattern or belief that has been running the show.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">2</span><p>真正的敌人是谁？清晰地给它命名——不是外部环境，也不是别人，而是那个一直在幕后操纵你的内在模式或执念。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">3</span><p>Write a single sentence that captures what you refuse to let your life become. This is your anti-vision compressed.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">3</span><p>用一句话写下你绝对拒绝让自己沦落成什么样——这就是高度浓缩的“反愿景”，读到时应该让你心里一震。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">4</span><p>Write a single sentence that captures what you’re building toward, knowing it will evolve. This is your vision MVP.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">4</span><p>用一句话写下你正在努力构建的未来方向（知道它会随成长不断演化）——这就是你的“最小可行愿景”。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">5</span><p><strong>One-year lens:</strong> What would have to be true in one year for you to know you’ve broken the old pattern? One concrete thing.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">5</span><p><strong>一年透镜：</strong>一年后哪一件具体的事情成真了，就能证明你已经彻底打破了旧循环？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">6</span><p><strong>One-month lens:</strong> What would have to be true in one month for the one-year lens to remain possible?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">6</span><p><strong>一月透镜：</strong>为了让一年后的目标保持可能性，一个月后必须达成什么？</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">7</span><p><strong>Daily lens:</strong> What are 2-3 actions you can timeblock tomorrow that the person you’re becoming would simply do?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">7</span><p><strong>每日透镜：</strong>明天你能划出专属时间块去做的 2 到 3 件小事是什么——那些“未来的你”每天都会理所当然去做的事？</p></div></div>
+      </div>
+
+      <!-- Section VII -->
+      <div class="row heading-row">
+        <div class="col en"><h2>VII – Turn Your Life Into A Video Game</h2></div>
+        <div class="col zh"><h2>七、把你的人生变成一场电子游戏</h2></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“The optimal state of inner experience is one in which there is order in consciousness. This happens when psychic energy—or attention—is invested in realistic goals, and when skills match the opportunities for action.” – Mihaly Csikszentmihalyi</p></div>
+        <div class="col zh"><p>“最优的内在体验状态，是意识处于高度有序之中。当心理能量（注意力）投入到切实可行的目标，且个人技能与行动机会相匹配时，这种状态便会产生。” —— 米哈里·契克森米哈赖（Mihaly Csikszentmihalyi）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You now have all of the components that lead to a good life. Pull out a new page and write down these 6 components:</p></div>
+        <div class="col zh"><p>现在，通往理想人生的所有组件你都已集齐。拿出一张新纸，写下这六个要素：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>Anti-vision</strong> – What is the bane of my existence, or the life I never want to experience again?<br/><strong>Vision</strong> – What is the ideal life that I think I want and can improve as I work toward it?<br/><strong>1 year goal</strong> – What will my life look like in 1 year time, and is that closer to the life I want?<br/><strong>1 month project</strong> – What do I need to learn? What skills do I need to acquire? What can I build that will move me closer to the one year goal?<br/><strong>Daily levers</strong> – What are the priority, needle-moving tasks that bring my project closer to completion?<br/><strong>Constraints</strong> – What am I not willing to sacrifice to achieve my vision from the ground up?</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>反愿景（Anti-vision）</strong>—— 我最厌恶、绝不想重蹈覆辙的人生是什么？<br/><strong>愿景（Vision）</strong>—— 我理想中想要、并能在前行中不断打磨的生活是什么？<br/><strong>一年目标（1 year goal）</strong>—— 一年后我的生活会是什么样，它是否离理想更近了？<br/><strong>一月项目（1 month project）</strong>—— 我需要学什么、掌握什么技能、做出什么成果来逼近一年目标？<br/><strong>每日杠杆（Daily levers）</strong>—— 每天最优先、真正能推动项目落地的核心任务是什么？<br/><strong>约束边界（Constraints）</strong>—— 为了实现愿景，有哪些底线和原则是我绝不愿牺牲的？</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Why is this so powerful? Because these components literally create your own little world. You turn your life into a video game. Because games are the poster child for obsession, enjoyment, and flow states. They have all the components that lead to focus and clarity, so if we reverse engineer what those components are, we can live in a state of deeper enjoyment, less distractions, and more success.</p></div>
+        <div class="col zh"><p>为什么这套系统威力巨大？因为这六个要素字面意义上为你搭建了一个专属的“小世界”，把你的人生变成了一场电子游戏。游戏是让人全神贯注、乐在其中、进入心流状态的最佳范本；只要我们逆向拆解游戏的构成要素并套用到现实中，就能活在更深的乐趣、更少的干扰和更大的成功之中。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Your vision is how you win. At least until the game evolves.<br/>Your anti-vision is what’s at stake. What happens if you lose or give up.<br/>Your 1 year goal is the mission. This is your sole priority in life.<br/>Your 1 month project is the boss fight. How you gain XP and acquire loot.<br/>Your daily levers are the quests. The daily process that unlocks new opportunities.<br/>Your constraints are the rules. The limitations that encourage creativity.</p></div>
+        <div class="col zh"><p>你的<strong>愿景</strong>就是通关条件（至少在游戏升级之前）；<br/>你的<strong>反愿景</strong>就是赌注与惩罚（一旦输掉或放弃就会面临的结局）；<br/>你的<strong>一年目标</strong>就是主线任务（眼下人生中唯一的头等大事）；<br/>你的<strong>一月项目</strong>就是 Boss 战（你获取经验值、掉落装备的方式）；<br/>你的<strong>每日杠杆</strong>就是日常副本（每天解锁新机会的稳定流程）；<br/>你的<strong>约束边界</strong>就是游戏规则（恰恰激发创造力的限制条件）。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>All of these act as a concentric set of circles, like a forcefield, that guard your mind from distractions and shiny objects. The more you play the game, the stronger this force becomes, and soon enough it becomes who you are, and you wouldn’t have it any other way.<br/>– Dan</p></div>
+        <div class="col zh"><p>所有这些要素共同构成了一圈圈同心圆，就像一道能量力场，死死护住你的心智，替你挡掉所有分心与华而不实的诱惑。这场游戏你玩得越深入，这道力场就越强大；很快，它就会内化成真正的你，而你再也不想换回别种活法。<br/>—— Dan</p></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留全部 3 张原文配图 · 依据 Dan Koe 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

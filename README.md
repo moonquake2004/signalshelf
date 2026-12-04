@@ -15,6 +15,7 @@
 
 | 标题 | 作者 | 发布日期 | 在线阅读 |
 | :--- | :--- | :--- | :--- |
+| 如何用一天彻底重启你的人生（How to fix your entire life in 1 day） | DAN KOE (`@thedankoe`) | 2026-01-12 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/dankoe-fix-your-life.html) |
 | 未来 10 年最值得学习的核心能力：主宰力（The most important skill to learn in the next 10 years） | DAN KOE (`@thedankoe`) | 2026-01-08 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/dankoe-most-important-skill.html) |
 | 超详细 Google Colab 教程｜8 种玩法、4 个实测，Google 会员费直接回本 | Leaf Yeah! (`@leaf_sanren`) | 2026-11-28 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/google-colab-guide.html) |
 | 你的野心，才是 Agent 的瓶颈（Your Ambition is your Agent's Bottleneck.） | Addy Osmani (`@addyosmani`) | 2026-12-02 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/addyosmani-ambition.html) |

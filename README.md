@@ -15,6 +15,7 @@
 
 | 标题 | 作者 | 发布日期 | 在线阅读 |
 | :--- | :--- | :--- | :--- |
+| 如何把 AI Agent 用到炉火纯青（How to get dangerously good with AI agents） | GREG ISENBERG (`@gregisenberg`) | 2026-12-03 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/gregisenberg-ai-agents.html) |
 | 聪明人如何在未来 10 年脱颖而出（How smart people will succeed in the next 10 years） | Hussain Ibarra (`@HussainIbarra`) | 2026-11-30 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/hussain-next-10-years.html) |
 | 如果你兴趣广泛，请别浪费接下来的两三年（If you have multiple interests, do not waste the next 2-3 years） | DAN KOE (`@thedankoe`) | 2026-01-10 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/dankoe-multiple-interests.html) |
 | 如何用一天彻底重启你的人生（How to fix your entire life in 1 day） | DAN KOE (`@thedankoe`) | 2026-01-12 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/dankoe-fix-your-life.html) |

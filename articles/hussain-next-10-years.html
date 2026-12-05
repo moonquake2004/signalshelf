@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聪明人如何在未来 10 年脱颖而出 | How smart people will succeed in the next 10 years</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.sub-heading-row {
+      background: transparent; border: none; border-left: 3px solid var(--accent);
+      border-radius: 0; padding: 6px 14px; margin-top: 6px;
+    }
+    .row.sub-heading-row h3 { margin: 0; font-size: 18px; line-height: 1.35; color: var(--accent); }
+    .row.sub-heading-row .en h3 { font-family: Georgia, "Times New Roman", serif; font-size: 17px; color: var(--text-muted); }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+    .num-badge { flex-shrink: 0; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 3px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 信号书架</a>
+        <span class="brand-tag">中英对照全文</span>
+        <span>Hussain Ibarra · X Article</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" title="切换深浅色主题">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="hussain-next-10-years-assets/2127087206724734976.jpg" alt="Cover Image" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Hussain Ibarra (@HussainIbarra)</span>
+          <span>发布时间：2026-11-30</span>
+          <a href="https://x.com/HussainIbarra/status/2127428280307646572" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>聪明人如何在未来 10 年脱颖而出（保持不可替代的行动指南）</h1>
+        <p class="title-en">How smart people will succeed in the next 10 years (do this to stay relevant)</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>Prediction: as AI takes over more jobs, more people will be pushed into entrepreneurship.</p></div>
+        <div class="col zh"><p>一个预测：随着 AI 接管越来越多工作，会有越来越多人被推向独立创业。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“AI will replace 50% of white-collar jobs in the next 2-5 years.” — Dario Amodei, CEO of Anthropic</p></div>
+        <div class="col zh"><p>“未来 2 到 5 年内，AI 将取代 50% 的白领工作。” —— 达里奥·阿莫代伊（Anthropic CEO）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Everyone is secretly anxious about AI. Nobody wants to admit it but it’s becoming a reality. AI has become so good that it can do most of the technical work. It can edit videos, create illustrations, write complex code, build software, do research, run financial audits. In my eyes, AI destroyed mid-sized companies (the 20-50-employee companies). Because now almost everything can be automated.</p></div>
+        <div class="col zh"><p>每个人其实都在暗自为 AI 感到焦虑。没人愿意承认，但它正在变成现实。AI 已经强到能包办绝大多数技术活：剪辑视频、绘制插画、编写复杂代码、开发软件、做行业研究、跑财务审计。在我看来，AI 已经摧毁了 20 到 50 人规模的中型公司，因为几乎所有环节现在都能被自动化。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>This is the most leverage the average person has ever had in history. I want to show you how you can use the leverage that you now have available at your fingertips to earn a living doing something you love, and how to thrive in the post-AI world. Let’s begin:</p></div>
+        <div class="col zh"><p>这是普通人在人类历史上第一次手握如此巨大的杠杆。我想向你展示如何动用触手可及的新杠杆，靠自己热爱的事谋生，并在后 AI 时代真正蓬勃发展。我们开始吧：</p></div>
+      </div>
+
+      <!-- Section I -->
+      <div class="row heading-row">
+        <div class="col en"><h2>I - AI is getting dangerously good at what it does</h2></div>
+        <div class="col zh"><h2>一、AI 的能力正以惊人的速度逼近极限</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The first time we got to use AI was back in 2022. ChatGPT just came out and it was mostly a gimmick. But in the world of AI, 4 years is ancient. Hell, even 6 months is ancient. To truly understand this, you need to understand how much progress we’ve made:</p></div>
+        <div class="col zh"><p>我们第一次真正用上 AI 还是在 2022 年，那时刚问世的 ChatGPT 更多只是个新鲜玩意。但在 AI 的世界里，四年已是远古时代，甚至六个月都算太久远。想看清这一点，先看看我们走过的进化曲线：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>2018:</strong> GPT-1 basic language tasks.<br/><strong>2020:</strong> GPT-3 high school level reasoning.<br/><strong>2023:</strong> GPT-4 90th percentile on SAT, LSAT, and medical exams.<br/><strong>2025:</strong> GPT-5 scored at IMO gold-medal level.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>2018 年：</strong>GPT-1，只能处理基础语言任务。<br/><strong>2020 年：</strong>GPT-3，达到高中生水平的推理能力。<br/><strong>2023 年：</strong>GPT-4，在 SAT、LSAT 和执业医师考试中超越 90% 的考生。<br/><strong>2025 年：</strong>GPT-5，在国际数学奥林匹克竞赛（IMO）中拿下金牌水准。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>AI commoditized intelligence. When most people hear “this person is smart”, they think that they must be good at math or science. Software engineers were the epitome of intelligence because they were writing in code, a language most people thought of as magic. But coding was the first thing AI replaced. In February 2026, OpenAI announced that their newest model at the time (ChatGPT 5.3 Codex) was created by an AI.</p></div>
+        <div class="col zh"><p>AI 把“智力”变成了大宗商品。过去人们夸一个人聪明，总觉得他一定擅长数理化；软件工程师曾是智慧的化身，因为他们敲着外人看来如同魔法的代码。但编程恰恰是最先被 AI 取代的技能。2026 年 2 月，OpenAI 宣布他们当时的最新模型（ChatGPT 5.3 Codex）本身就是由 AI 参与创造出来的。</p></div>
+      </div>
+
+      <div class="media-block">
+        <img src="hussain-next-10-years-assets/2127056110171697152.png" alt="GPT-5.3 Codex self-creation announcement" />
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Yes, you read that correctly. An AI model created a newer, faster, and better version of itself. This means that we’ve now entered an accelerated AI-advancement era.</p></div>
+        <div class="col zh"><p>没错，你没看错。一个 AI 模型亲自造出了更新、更快、更强的自己。这意味着我们已经正式进入 AI 加速自我进化的时代。</p></div>
+      </div>
+
+      <div class="media-block">
+        <img src="hussain-next-10-years-assets/2127056080345907200.jpg" alt="METR AI doubling every 7 months" />
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>According to METR (Model Evaluation and Threat Research), AI is getting twice as good every seven months. And as AI gets better, work that took a team of 20 can now be done by one person with a few AI agents. You should be excited about this...</p></div>
+        <div class="col zh"><p>根据模型评估与威胁研究机构（METR）的数据，AI 的能力每七个月就会翻一倍。随着 AI 越来越强，过去需要 20 人团队才能完成的工作，现在一个人带着几个 AI Agent 就能搞定。你本该为此感到兴奋才对……</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>AI just reduced the gap between idea and execution. Meaning, if the person who has never done anything with the knowledge they already had available at their fingertips (which is 99% of society), then it doesn’t matter if AI is getting smarter or not. The problem was never knowledge. It was the determination to build something that was the limiting factor. If you’re a person with high agency, you’re no longer limited by your skills, capital, or knowledge. You can handle the creative tasks and leave the execution to AI.</p></div>
+        <div class="col zh"><p>AI 只是把“想法”与“执行”之间的鸿沟大幅缩短了。对于社会上 99% 从未用触手可及的知识动过手的人来说，AI 变不变聪明其实毫无区别。瓶颈从来都不是知识，而是“真正动手做点什么”的决心。但如果你是一个高主宰力的人，你再也不受技能、资金或知识的束缚——你可以专注于创意、观点和方向，把执行统统交给 AI。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The Vibe Coding industry is now worth $7.06 billion and experts predict it will reach $15.52 billion in the next 5 years. You can go from idea to prototype to finished product in a few hours. I’ve seen people on Twitter vibe-code their apps to $20k/month, some even to $60k/month with nothing but their ideas, an unhealthy amount of white monster, and a $20 AI subscription.</p></div>
+        <div class="col zh"><p>如今“氛围编程”（Vibe Coding）产业规模已达 70.6 亿美元，预计未来 5 年将达到 155.2 亿美元。普通人不需要懂编程，几小时就能把一个想法变成原型再变成上线产品。我在 X 上亲眼见过不少人仅凭好点子、几罐魔爪饮料和一份 20 美元的 AI 订阅，就把自己做的应用做到了月入 2 万甚至 6 万美元。</p></div>
+      </div>
+
+      <div class="media-block">
+        <img src="hussain-next-10-years-assets/2127055502261796865.png" alt="Vibe Coding market growth" />
+      </div>
+
+      <!-- Section II -->
+      <div class="row heading-row">
+        <div class="col en"><h2>II - The future of work - Become a founder</h2></div>
+        <div class="col zh"><h2>二、工作的未来：成为自己的创始人</h2></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“When you truly work for yourself, you won’t have hobbies, you won’t have weekends, and you won’t have vacations, but you won’t have work either.” — Naval Ravikant</p></div>
+        <div class="col zh"><p>“当你真正为自己工作时，你将不再有业余爱好、不再有周末、不再有假期——但你也不再有‘上班’这回事。” —— 纳瓦尔·拉维坎特（Naval Ravikant）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Humans are entrepreneurial by nature. We’re designed to solve problems. Your mind literally cannot live without problems. The problem is most people don’t set their own goals. Instead of fixing their own lives, they doomscroll, play video games, watch Netflix all day, and numb their minds with cheap dopamine. Which is why when new technology comes around that makes them obsolete, they panic.</p></div>
+        <div class="col zh"><p>人类天生具有创业精神，我们生来就是为了解决问题的，大脑甚至离开问题就无法运转。可悲的是，大多数人从不自己设定目标，而是整天刷手机、打游戏、追剧，用廉价多巴胺麻痹自己，逃避现实。这正是为什么一旦新技术出现、让他们原有岗位变得过时，他们就会陷入恐慌。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>My friend, the only way to future-proof yourself is to become unemployable. Meaning, you need to create your own work. Agency is a mindset: your ability to identify problems, set your own goals, dive into the unknown, and keep going until the problem is solved. And the fastest way to become a founder? Start a personal brand.</p></div>
+        <div class="col zh"><p>朋友，唯一能让你在未来立于不败之地的方式，就是让自己变得“无法被雇佣”——也就是说，亲手创造属于自己的工作。主宰力是一种心态：发现问题、自定目标、跃入未知并死磕到底直到解决它。而成为创始人最快的路径是什么？打造个人品牌。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Your personal brand is your new resume. Employers don’t look at your resume anymore; they see your social media. Investors invest in people who can display competence. Brands are becoming more like creators because people don’t buy from brands, they buy from individuals they like. To build a personal brand, you need 3 things:</p></div>
+        <div class="col zh"><p>个人品牌就是你的新简历。雇主不再只看简历，他们会看你的社交主页；投资人投的是能展示出实力的人；大品牌也在学着像创作者一样发声，因为人们最终购买的不是冷冰冰的商标，而是他们喜欢的“个人”。打造个人品牌只需三样东西：</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><strong>A product</strong> — the problems you solve in your own life can be turned into digital products with zero replication cost.<br/><strong>Traffic source</strong> — use social media as permissionless leverage to build in public.<br/><strong>Artificial Intelligence</strong> — outsource technical work (copywriting, coding, design) to AI so you can focus on creativity.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p><strong>产品：</strong>把你在自己生活中解决过的痛点，做成零边际复制成本的数字产品。<br/><strong>流量源：</strong>把社交媒体当成无需批准的杠杆，公开构建并吸引关注。<br/><strong>人工智能：</strong>把文案、编程、设计等繁琐技术活外包给 AI，把时间留给创意与核心表达。</p></div></div>
+      </div>
+
+      <!-- Section III -->
+      <div class="row heading-row">
+        <div class="col en"><h2>III - How to build a top 1% personal brand</h2></div>
+        <div class="col zh"><h2>三、如何打造顶尖 1% 的个人品牌</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>2 groups of people that build a personal brand:<br/><strong>1) The influencer:</strong> They go viral every other day and build massive audiences, but they don’t know how to monetize or build a sustainable business.<br/><strong>2) The educator:</strong> Great at converting clients and building products, but their content gets no views and they run out of leads.</p></div>
+        <div class="col zh"><p>做个人品牌的通常有两类人：<br/><strong>1）网红型：</strong>隔三岔五出爆款、粉丝一大堆，却不知道如何把注意力变成可持续的生意。<br/><strong>2）导师型：</strong>极擅长转化客户、打磨产品，但内容没人看，流量枯竭只能靠冷启动私信硬推。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You don’t need to choose one or the other. You want to have a big audience AND turn a significant portion of your audience into customers. Imagine you’re one of my clients—here is the exact framework I’d tell you to follow:</p></div>
+        <div class="col zh"><p>你根本不需要二选一，你完全可以一边做大受众盘子，一边把相当比例的读者转化成付费客户。假设你是我的咨询客户，下面就是我会交给你的完整实操框架：</p></div>
+      </div>
+
+      <!-- Section iii.i -->
+      <div class="row heading-row">
+        <div class="col en"><h2>iii.i - How to build an audience in 2027</h2></div>
+        <div class="col zh"><h2>三之（一）：如何在 2027 年建立你的受众</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>We live in the attention economy. An audience gives you permissionless leverage. To grow an audience, you need two types of content: <strong>short-form content</strong> (TikTok, Twitter, Instagram) to capture attention and go viral, and <strong>long-form content</strong> (podcasts, blogs, books, newsletters) to build authority and trust.</p></div>
+        <div class="col zh"><p>我们活在注意力经济时代，拥有受众就拥有了无需任何人授权的杠杆。增长受众需要两种内容配合：用<strong>短内容</strong>（短视频、X 短帖）捕捉注意力、制造传播；用<strong>长内容</strong>（播客、长文博客、书籍、邮件通讯）建立权威感与深度信任。</p></div>
+      </div>
+
+      <div class="row sub-heading-row">
+        <div class="col en"><h3>1) Create a mission</h3></div>
+        <div class="col zh"><h3>1）确立一个宏大使命</h3></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>People follow leaders. To become a leader, create a mission that is bigger than you and the people following you. The best way to do this is to redefine what it means to live a good life. When you write about every topic through the lens of your mission, your brand immediately has depth and gravity.</p></div>
+        <div class="col zh"><p>人们追随的是引领者。想要引领他人，就需要确立一个超越你个人名利的宏大使命。最好的切入点，就是重新定义“什么才是美好的生活”。当你透过这个使命的棱镜去写每一个话题时，你的品牌立刻就有了深度与引力。</p></div>
+      </div>
+
+      <div class="row sub-heading-row">
+        <div class="col en"><h3>2) Use short-form as an idea testing ground</h3></div>
+        <div class="col zh"><h3>2）把短内容当成观点的试炼场</h3></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Social media is the new town square where people spend 2-3 hours a day. Because short-form posts have a short lifespan (on average 24 hours), they’re the perfect training ground to test ideas, gather feedback, and iterate:<br/>Post on social media → Turn your best posts into threads or newsletters → Turn your best newsletters into free resources → Turn your best resources into paid products → Turn your best product into software or a full business.</p></div>
+        <div class="col zh"><p>社交媒体就是当代的公共广场，人们平均每天在上面待两三小时。正因为短帖生命周期短（平均只有 24 小时），它反而是绝佳的低成本观点试炼场：<br/>发短帖测试想法 → 把数据最好的短帖扩展成长推或深度通讯 → 把最好的长文做成免费资料包 → 把最受欢迎的资料做成付费产品 → 再把王牌产品升级成软件或完整公司。</p></div>
+      </div>
+
+      <div class="row sub-heading-row">
+        <div class="col en"><h3>3) Educate your audience with your newsletters</h3></div>
+        <div class="col zh"><h3>3）用深度长文 / 通讯教育你的受众</h3></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Long-form content isn’t dead. People just have a low tolerance for bad content. With a newsletter, you build authority, trust, and display competence by giving value unconditionally—sharing your frameworks, systems, and experience. The moment I started taking my newsletter seriously, my business went from $5,000/month to $19,000+ in the first 14 days of November alone.</p></div>
+        <div class="col zh"><p>长内容根本没死，人们只是越来越无法忍受劣质内容。通过邮件通讯或长文章，你可以无条件地输出干货——分享你的方法论、系统和真实经验——借此树立权威与信任，把你自己和那些只会嘴炮的假大师区分开来。我认真做长文通讯的那一刻，业务直接起飞，从月入 5,000 美元飙升到仅 11 月前 14 天就进账超过 19,000 美元。</p></div>
+      </div>
+
+      <div class="row sub-heading-row">
+        <div class="col en"><h3>4) Exploit outliers</h3></div>
+        <div class="col zh"><h3>4）放大“异常爆款”的威力</h3></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Your growth won’t be linear. 90% of the time, growth looks flat, then bursts out of nowhere. I wrote close to 30,000 posts; only a handful brought in most of my 31,000+ followers. Most exponential growth comes from experimenting for 1-2 years until you find your outliers. When you find something that works, milk it from all angles until it stops working.</p></div>
+        <div class="col zh"><p>增长从来不是线性的。90% 的时间里数据毫无波澜，随后会突然迎来爆发。我写了将近 3 万条帖子，其中真正帮我带来绝大部分 3.1 万粉丝的，其实只有寥寥几条。指数级增长往往来自长达一两年的试错，直到你撞见那个“异常值”。一旦找到了被验证有效的话题，就从各个角度反复挖掘它，直到失效为止。</p></div>
+      </div>
+
+      <!-- Section iii.ii -->
+      <div class="row heading-row">
+        <div class="col en"><h2>iii.ii - How to earn a living in the AI age (3 steps)</h2></div>
+        <div class="col zh"><h2>三之（二）：AI 时代的变现三步法</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>You don’t want to rely on ad revenue (platforms can ban you overnight, forcing you to chase controversy), brand sponsorships (essentially selling your audience to the highest bidder), or donations (unpredictable). To have control over your life, you need control over your livelihood—by creating and selling your own products that genuinely solve people’s problems.</p></div>
+        <div class="col zh"><p>不要把生计寄托在平台广告分成（账号随时可能被封，逼着你靠制造争议博眼球）、品牌赞助（本质上是把粉丝卖给价高者）或打赏（完全不可预测）上。想掌控自己的人生，就必须先掌控自己的收入来源——打造并销售真正能帮别人解决问题的自有产品。</p></div>
+      </div>
+
+      <div class="row sub-heading-row">
+        <div class="col en"><h3>Step 1) Find your profitable niche</h3></div>
+        <div class="col zh"><h3>第一步：找到高利润的细分生态位</h3></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“The Internet allows you to scale any niche obsession.” — Naval Ravikant</p></div>
+        <div class="col zh"><p>“互联网允许你把任何小众执念无限放大。” —— 纳瓦尔·拉维坎特</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p><strong>A valuable skill + a topic you’re passionate about + an existing desire = your profitable niche.</strong><br/>You cannot create new desires; you can only tap into the 9 desires across the 3 eternal markets: Wealth (make, grow, or keep money), Health (look/feel better, get stronger, eliminate pain), and Relationships (start, improve, or leave a relationship).</p></div>
+        <div class="col zh"><p><strong>高价值技能 + 你热爱的话题 + 人类既有的渴望 = 你的高利润生态位。</strong><br/>记住：你无法凭空创造新欲望，只能切入人类永恒三大市场中的九大既有渴望——财富（赚钱、增值、守财）、健康（变美/感觉更好、变强壮、消除病痛）、人际关系（开启新关系、改善现有关系、离开糟糕关系）。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“Competition is for losers.” — Peter Thiel</p></div>
+        <div class="col zh"><p>“竞争是失败者才干的事。” —— 彼得·蒂尔（Peter Thiel）</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>In a perfect competition, profits get driven to zero. Your goal should be to create your own niche where you can set the prices, maintain high profit margins, and focus on long-term growth.</p></div>
+        <div class="col zh"><p>在完全竞争市场里，利润最终会跌到零。你的目标应该是把自己的技能、热爱与市场渴望组合起来，开辟一个属于自己的独特定位，从而掌握定价权并保持高利润率。</p></div>
+      </div>
+
+      <div class="row sub-heading-row">
+        <div class="col en"><h3>Step 2) Nail the 3 elements of a profitable personal brand</h3></div>
+        <div class="col zh"><h3>第二步：打通个人品牌变现的三大支柱</h3></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">1</span><p><strong>Coaching &amp; Consulting:</strong> Package your knowledge into a 4-8 week curriculum and teach high-agency clients one-on-one. As the world turns more artificial, human connection and tailored guidance become more valuable than ever. (I scaled my business to $12,000/month with coaching alone.)</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">1</span><p><strong>陪跑教练与咨询（Coaching &amp; Consulting）：</strong>把经验打包成 4 到 8 周的课程体系，一对一带高主宰力的客户落地。世界越是充满 AI 合成感，真人连接与针对个人情况的定制指导就越值钱（作者仅靠咨询就做到过月入 1.2 万美元）。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">2</span><p><strong>Digital Products:</strong> Coaching is limited by your time. Digital products are digital SOPs—turn your most-asked questions and frameworks into written or recorded lessons that scale infinitely and can also be bundled with consulting.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">2</span><p><strong>数字产品（Digital Products）：</strong>咨询受限于个人时间，而数字产品就是可无限复制的“数字标准作业程序（SOP）”。把客户最常问的问题和你的核心框架做成图文或录播课，既能独立售卖，也能作为咨询的赠品提升价值感。</p></div></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="num-badge">3</span><p><strong>Community:</strong> Taking on a new path feels lonely. Communities gather like-minded peers on the same journey—some slightly ahead, some behind—providing the accountability and support that prevents people from quitting 6 months in.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="num-badge">3</span><p><strong>同频社群（Community）：</strong>走一条新路最难熬的是孤独感。社群把走在相似道路上的同行者聚在一起，彼此督促与支持。作者坦言，当年如果不是加入了好社群，自己早在第六个月就放弃了。</p></div></div>
+      </div>
+
+      <div class="row sub-heading-row">
+        <div class="col en"><h3>Step 3) Shamelessly promote your work</h3></div>
+        <div class="col zh"><h3>第三步：坦荡且不知疲倦地推广你的作品</h3></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>If you don’t learn how to sell, you’ll work for someone else who will do the selling for you. If you genuinely believe in what you’re building, then promoting your product becomes an act of service to mankind. Promote yourself on social media. Promote your newsletter in your posts. Promote your products in your newsletters. The mouth that doesn’t speak doesn’t get fed.<br/>Thank you for reading. Enjoy the rest of your day.<br/>– Hussain</p></div>
+        <div class="col zh"><p>如果你不学会销售，就只能替那些懂得销售的人打工。只要你真心相信自己造出来的东西能帮到人，推广它就是在为别人提供服务。在社交媒体的帖子下推广你的长文通讯，在通讯里推广你的产品，日复一日地持续发声——不张嘴的孩子是吃不到奶的。<br/>感谢阅读，祝你今天愉快。<br/>—— Hussain</p></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留全部 4 张原文配图 · 依据 Hussain Ibarra 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

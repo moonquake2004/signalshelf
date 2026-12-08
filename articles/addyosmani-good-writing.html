@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>好文章是如何写出来的（无论用不用 Agent） | Good writing, with or without an agent</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 信号书架</a>
+        <span class="brand-tag">中英对照全文</span>
+        <span>Addy Osmani · X Article</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" title="切换深浅色主题">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="addyosmani-good-writing-assets/2130198739109449729.jpg" alt="Cover Image" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Addy Osmani (@addyosmani)</span>
+          <span>发布时间：2026-12-08</span>
+          <a href="https://x.com/addyosmani/status/2130198795678015606" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>好文章是如何写出来的（无论用不用 Agent）</h1>
+        <p class="title-en">Good writing, with or without an agent</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>Good writing is something only you can write: your perspective, your experiences, your passion for something. If you don't have these, no amount of polish from agents will save it. Writing is fundamentally a human endeavor.</p></div>
+        <div class="col zh"><p>好文章是只有你才能写出来的东西：你的视角、你的经历、你对某件事的热爱。如果没有这些内核，再怎么让 Agent 润色也救不回来。写作归根结底是一项属于人类的事业。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>We can use tools and AI agents to help, but the important parts are always yours. When I started using agents for my own writing, I leaned on them heavily for ideation and outlining. Then I used them as an adversarial editor, to tell me where a draft could improve, and as a technical reviewer. Later, when the models got better, I tried them for full generation. It was okay. But unless you have something unique to actually say, agents won't help.</p></div>
+        <div class="col zh"><p>我们可以借助工具和 AI Agent，但最关键的部分永远属于你自己。最开始用 Agent 辅助写作时，我主要靠它做头脑风暴和列大纲；后来把它当成“唱反调的编辑”来挑刺，以及担任技术审校；再后来模型更强了，我也试过让它全篇生成——效果还行，但如果你自己本来就没有独特的东西想说，Agent 也无能为力。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>If you had an empty afternoon, you could ask Claude to write an essay on what makes good writing, and you would get a clean, grammatically correct response. Someone else who asks the same question would get much the same response. If all you contribute is the prompt, your content is no different than anyone else's. A compelling article is something only you can write.</p></div>
+        <div class="col zh"><p>假如你有一个空闲的下午，让 Claude 写一篇关于“什么是好写作”的文章，你会得到一篇行文流畅、语法完美的答卷。但换另一个人问同样的问题，得到的回答也大同小异。如果你贡献的只有那句提示词，你的内容就和别人毫无区别。真正打动人的文章，必须是只有你才能写出来的。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>I think full generation in a way that really feels human is still a way off. The models keep improving and so does their writing (as you've seen with Opus 5.5 and friends), but you still see AI patterns in it today. A human reader can still pick up certain words or sentence constructions that don't quite land the way they ought to.</p></div>
+        <div class="col zh"><p>在我看来，让 AI 全程生成真正像人类手笔的文字，目前还有一段距离。模型和文笔确实在不断进化（从 Opus 5.5 等模型就能看出来），但你依然能在字里行间嗅出 AI 套路。人类读者还是能敏锐地察觉某些用词和句式落得不够自然。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>This year I've also spent a lot of my time trying to get agents to write better (whether it's with models/skills/context/prompts), and what surprised me is that the mechanical part of writing is the easiest. I can tell a model to "make a draft less formal", "rewrite it for someone who's a deeper expert", or "write in ASD-STE100 (Simplified Technical English)" and I'll have a decent version in a minute. The hard part is the stuff a model can't do: capture what your personal experience was, the numbers you measured, the things you messed up, the beliefs you're willing to defend in public. Without that, your sentences are well written but meaningless.</p></div>
+        <div class="col zh"><p>今年我也花了很多精力调教 Agent 写得更好（通过换模型、写 Skill、喂上下文和改提示词），令我惊讶的是：写作中“机械技法”的部分反而最容易。我可以告诉模型“把语气改得更随意”“重写给资深专家看”或者“用简化技术英语重写”，一分钟内就能拿到像样的版本。真正难的，是模型做不到的部分：捕捉你亲历的体验、你亲手测出来的数据、你搞砸过的事，以及你敢在公开场合捍卫的信念。缺少了这些，句子再漂亮也只是空洞的废话。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>I still use AI as a collaborator constantly. It helps me figure out what my perspective is, gather and synthesize research, refine a broad topic into something I can argue, and get started so I'm not looking at a blank page. But at the end of the day, you still need a human to shape the final clay. In the end, I think good writing is useful, clear, and yours, and only the last of those is out of reach for a model.</p></div>
+        <div class="col zh"><p>我至今依然高频把 AI 当作协作者：帮我理清观点、收集整合资料、把宽泛的话题收束成可论证的论点，以及帮我跨过面对空白页面的起步门槛。但归根结底，最后揉捏成型还得靠人。说到底，我认为好文章具备三个特质：<strong>有用（Useful）、清晰（Clear）、属于你（Yours）</strong>——而只有最后一点，是模型永远触及不到的。</p></div>
+      </div>
+
+      <!-- Section 1: Useful -->
+      <div class="row heading-row">
+        <div class="col en"><h2>Useful</h2></div>
+        <div class="col zh"><h2>一、有用（Useful）</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Write for one person you can picture. A piece written by you, to a specific audience: a specific set of people, at a specific point in their lives, in a specific set of roles. It might be the engineer who's been writing software for three years and now wonders if they're keeping up well enough with AI. It might be you, back when you thought that you'd never write well enough for others to take your words seriously.</p></div>
+        <div class="col zh"><p>为脑海中能具象勾勒出的“那一个人”去写：处于人生特定阶段、担任特定角色的某类人——比如写了三年代码、正焦虑自己有没有跟上 AI 节奏的工程师，又比如曾经觉得自己文笔太差、没人会认真读你文字的过去的你自己。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>All writing decisions get softer when you write to everyone. You end up helping someone at one end of the bell curve who needs clarity while frustrating someone at the other end who knows all that stuff already and is missing something subtler. Once you know who they are, work out what they bring. You're always answering two questions: what context does the reader already have, and, crucially, what context do they need? The piece lives in the gap between those.</p></div>
+        <div class="col zh"><p>如果你想写给“所有人”看，每一个写作决策都会变得软弱无力：最后既要迁就一头需要基础解释的读者，又会让另一头早已懂行、想看深层洞见的读者感到烦躁。明确读者是谁之后，推演他们脑中已有的认知——你永远在回答两个问题：读者已经知道了什么？以及他们还缺少什么？文章的价值，就诞生在两者之间的那道缝隙里。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Your piece should center on a single thing, stated in a sentence, ideally somewhere close to the beginning. And state it in a way someone could reasonably argue with. That's the difference between a subject and a claim. A subject lets you talk about everything you know, and you slowly drift. A claim makes you persuade.</p></div>
+        <div class="col zh"><p>整篇文章应该只围绕“一件事”，最好在开头附近就用一句话点破。而且要把它表述成一个“别人可以合理反驳”的论断。这就是“话题（Subject）”和“主张（Claim）”的区别：话题会让你把知道的一切全倒出来，写着写着就跑偏；而主张则逼着你去说服读者。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“Every successful piece of nonfiction should leave the reader with one provocative thought that he or she didn't have before. Not two thoughts, or five, just one.” — William Zinsser, On Writing Well</p></div>
+        <div class="col zh"><p>“每一篇成功的非虚构作品，都应该给读者留下一个他们此前未曾有过的锐利念头。不是两个，也不是五个，就这一个。” —— 威廉·津瑟（William Zinsser），《写作法宝》</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>The claim should be one only you could make. Ask yourself: "could I copy and paste this paragraph into someone else's article about the same topic?" If the answer is yes, no matter how well written, it's fluff. Trim it down to the unique, original, worth-reading parts: your measurement, your anecdote, your counterargument, your change of mind. Trim the fluff; you're better off writing a short, great piece than a long, boring one.</p></div>
+        <div class="col zh"><p>我有一个检验段落含金量的标准：问自己“我能不能把这一段直接复制粘贴到别人写同一话题的文章里？”如果答案是肯定的，那不管写得多漂亮，它都是注水废话。把它删掉，只留下独特、原创、值得一读的部分：你测的数据、你的亲身故事、你的反驳，或者你改变看法的瞬间。宁可写一篇短小精悍的好文章，也不要写一篇又臭又长的流水账。</p></div>
+      </div>
+
+      <!-- Section 2: Clear -->
+      <div class="row heading-row">
+        <div class="col en"><h2>Clear</h2></div>
+        <div class="col zh"><h2>二、清晰（Clear）</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Be specific. You might be wrong, but you can't be unverifiable.</p></div>
+        <div class="col zh"><p>务必具体。你的判断可以有错，但不能无法证伪。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“Prefer the specific to the general, the definite to the vague, the concrete to the abstract.” — Strunk &amp; White, The Elements of Style</p></div>
+        <div class="col zh"><p>“宁取具体，勿取笼统；宁取明确，勿取含糊；宁取具象，勿取抽象。” —— 斯特伦克与怀特（Strunk &amp; White），《风格的要素》</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Don't lean on "studies show" or "experts agree" either. Either be specific and cite a source or tell your reader it's what you think personally. Similarly, be specific about humans: "the release slipped" is something that happened; "I slipped the release because I underestimated how much time the migration would take" is a person with reasons and accountability.</p></div>
+        <div class="col zh"><p>别动不动拿“研究表明”或“专家一致认为”当拐杖——要么给出具体出处，要么坦诚说这就是你个人的看法。描述事件也要落实到具体的人：“版本延期了”只是无主句的陈述；“我让版本延期了，因为我低估了数据迁移的耗时”，才是一个有前因后果、有责任主体的话。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Use the plain word, and break the long sentence. Short words and single-idea sentences read more easily than long words and sentences that express more than one idea. A simple style is the result of thorough thinking. Ornate prose often indicates that the writer still doesn't have a clear picture of what they are trying to say.</p></div>
+        <div class="col zh"><p>用朴素的词，把长句拆短。简短的词汇和只承载单一意思的短句，远比塞满多个念头的长难句好读。朴素的文风源自彻底的思考；辞藻华丽往往说明作者自己还没想清楚到底要说什么。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“Never use a long word where a short one will do.” — George Orwell, Politics and the English Language</p></div>
+        <div class="col zh"><p>“凡是短词能讲明白的地方，绝不用长词。” —— 乔治·奥威尔（George Orwell），《政治与英语》</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Don't use fancy metaphor either ("the connective tissue of the system", "a load-bearing assumption"). "Crucial," "pivotal," and "transformative" are close to useless—they say "this thing is important" rather than saying what happens. Let the reader decide how important it is. When editing, flag every passage you suspect might be superfluous; if the piece still works without it, remove it.</p></div>
+        <div class="col zh"><p>也别滥用花哨的比喻（比如“系统的结缔组织”“承重墙式假设”），更少用“至关重要”“颠覆性”这类空洞形容词——它们只是在替读者喊“这很重要”，却没说出到底发生了什么。把判断重要与否的权利留给读者。修改时标出所有你怀疑多余的段落：如果删掉它文章依然成立，那就果断删掉。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Watch out for two incomplete sentences sitting next to each other, e.g. "The benchmark is saturated. The model still fails in production." Try to wedge a word between them: "because," "although," "so." If it doesn't work without making up the relationship, there isn't a relationship. You'll see the same fake reasoning in AI-written text—"It's not X, it's Y", lists of three, and overly generic claims—which is one of the first things that catches a reader's eye when an agent wrote something a human didn't even edit.</p></div>
+        <div class="col zh"><p>警惕两句缺乏逻辑关联的话硬凑在一起，例如：“基准测试已经饱和了。模型在生产环境还是会翻车。”试着在中间塞进“因为”“尽管”“所以”——如果必须靠脑补才能连上，说明它们之间本来就没建立起逻辑。这种“伪推理”在 AI 文本里比比皆是（比如“这不是 X，而是 Y”、永远的三段式排比、放之四海而皆准的空话），读者一眼就能认出这是人类连改都懒得改的 AI 产成品。</p></div>
+      </div>
+
+      <!-- Section 3: Yours -->
+      <div class="row heading-row">
+        <div class="col en"><h2>Yours</h2></div>
+        <div class="col zh"><h2>三、属于你（Yours）</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>People want to read opinions, especially well informed ones. Take a stance. If you play both sides your audience is going to see through that and shy away. Tell them what your position is, point out any bias or doubts you have, and look for the best counter-argument.</p></div>
+        <div class="col zh"><p>读者想看的是鲜明且有依据的观点。请明确站队。如果你总想两头讨好、各打五十大板，读者一眼就会看穿并失去兴趣。亮出你的立场，坦然承认自己的偏见或尚未想透的疑问，然后再去正面回应最强的反驳论点。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Write like you speak. Read your writing aloud. If you wouldn't say it to your peer over lunch, don't write it. Don't perform, either—no affectation of false erudition, false humility, roughness, or studiedness.</p></div>
+        <div class="col zh"><p>像平时说话那样去写。把文章大声念出来：如果这句话你吃午饭时不会当面对同事说，那就别写进文章里。也不要刻意端着架子去“表演”——不要装博学，不要假谦虚，也不要故作深沉。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“Never say anything in writing that you wouldn't comfortably say in conversation.” — William Zinsser, On Writing Well</p></div>
+        <div class="col zh"><p>“在文字里绝不要写出你在日常交谈中说不出口的话。” —— 威廉·津瑟，《写作法宝》</p></div>
+      </div>
+
+      <!-- Section 4: Making it -->
+      <div class="row heading-row">
+        <div class="col en"><h2>Making it</h2></div>
+        <div class="col zh"><h2>四、打磨成篇（Making it）</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Use the first sentence to invite the second. Effective openings are often a startling fact, a scene-setting description, a number, a provocative claim, or a leading question. From there, each paragraph must justify the next. If all your structure is driven by your headings, you've written a list, not an essay.</p></div>
+        <div class="col zh"><p>用第一句话去勾出第二句话。好开头往往是一个令人意外的事实、一个具象的场景、一个精准的数字、一个挑衅性的论断或一个引人深思的问题。接着，每一段都必须为下一段铺路——如果整篇文章全靠小标题硬撑着推进，那你写的只是一份清单，而不是一篇文章。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>End when the thought is complete. Good endings often have the author returning to a concrete point from the article, pointing out what remains relevant, and stopping—better than vague, corny optimism or a laundry-list summary.</p></div>
+        <div class="col zh"><p>想表达的念头讲完了就收尾。好结尾往往是回到文中的一个具体细节，点出它为何依然重要，然后干脆利落地停下来——这比硬凑一段鸡汤式乐观展望或把前文再总结一遍强得多。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Rewriting is reorganizing, not smoothing. Rewriting is moving the third paragraph to the first, deleting the most prideful part of your first draft, and finding the real sentence buried in your written one. Smoothing—polishing away the rough, interesting part into a boring sentence—is not rewriting. After you cut, put back the life, the quip, or the picture you might have trimmed. And read your writing aloud before you post: your ear catches what your eye skips over.</p></div>
+        <div class="col zh"><p>重写是结构重组，而不是磨平棱角。真正的重写，是把第三段挪到第一段、狠心删掉初稿里你最得意却跑题的那段、从臃肿的句子里挖出真正想说的那句大白话；而把粗糙但鲜活的句子磨成无聊的标准腔，不叫重写。删减完之后，别忘了把原本鲜活的调侃或画面感补回来。发之前一定大声读一遍——耳朵会帮你揪出眼睛自动跳过的所有别扭之处。</p></div>
+      </div>
+
+      <div class="row quote-row">
+        <div class="col en"><p>“Rewriting is the essence of writing well: it's where the game is won or lost.” — William Zinsser, On Writing Well</p></div>
+        <div class="col zh"><p>“重写才是写好文章的精髓：胜负正是在这里决定的。” —— 威廉·津瑟，《写作法宝》</p></div>
+      </div>
+
+      <!-- Section 5: Getting it on the page -->
+      <div class="row heading-row">
+        <div class="col en"><h2>Getting it on the page</h2></div>
+        <div class="col zh"><h2>五、落笔成文（Getting it on the page）</h2></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Once you know what you want to say, it's often better to just write it yourself—you'll spend less time than asking a model for a draft and then pulling the AI patterns back out of it. I'm also a big fan of voice dictation: talking out loud through a piece preserves your own voice and style, and you can have an agent help clean it up afterward.</p></div>
+        <div class="col zh"><p>一旦想清楚要说什么，自己直接动手写往往更省时间——比先让模型生成初稿、再花精力把 AI 腔一条条剔除掉快得多。我个人也非常喜欢用语音口述：把想法大声讲出来能天然保留你的口吻和风格，之后再让 Agent 帮忙整理顺畅即可。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>If you do have an agent write a full draft, spend some time with Pangram. Take Pangram as a guide, not the end goal. What I've seen is that it does pretty well at rewarding a unique perspective and personal stories. I have a version of a book where I didn't use Pangram and one where I did, and the one that does well on Pangram happens to have a lot more personal stories in it. That was exactly what the first version was missing.</p></div>
+        <div class="col zh"><p>如果你确实让 Agent 写了全稿，不妨用 Pangram 这类工具做个检测参考（把它当成指南而非终极目标）。我发现 Pangram 很擅长奖励独特视角和个人真实故事。我对比过自己同一本书的两个版本：在 Pangram 上表现更好的一版，恰恰是因为里面加入了大量亲身经历——而这正是初版最欠缺的。</p></div>
+      </div>
+
+      <div class="row">
+        <div class="col en"><p>Human writing still has a lot of value, and we need to keep it. You don't want a reader a few paragraphs into your article to realize it's heavily AI-generated and think, "Wait, is this person asking me to read slop? Why are they asking me to read slop?" AI models will keep getting better at constructing sentences, and you can use them to help craft those. The rest of whatever you write will still improve the same way my book did: by adding more of you. After all, only you were there.<br/>Good writing is useful, clear, and yours.</p></div>
+        <div class="col zh"><p>人类亲手书写的文字依然拥有巨大价值，我们必须守住它。你绝不希望读者才看几段就察觉浓浓的 AI 味，心里嘀咕：“等等，这人是在让我读 AI 垃圾吗？”AI 模型造句会越来越厉害，你可以用它打磨词句，但文章其余的灵魂部分，永远只能靠“往里面注入更多真实的你”来提升。毕竟，当时在场经历这一切的，只有你一个人。<br/>好文章，永远是有用的、清晰的、属于你的。</p></div>
+      </div>
+
+      <div class="media-block">
+        <img src="addyosmani-good-writing-assets/2130127463061868544.png" alt="Good writing summary visual" />
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留全部 2 张原文配图 · 依据 Addy Osmani 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

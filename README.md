@@ -15,6 +15,7 @@
 
 | 标题 | 作者 | 发布日期 | 在线阅读 |
 | :--- | :--- | :--- | :--- |
+| 我 30 岁了：如果你在 20 多岁感到迷茫，请读这封信（I'm 30. If you feel lost in your 20s, read this） | DAN KOE (`@thedankoe`) | 2026-12-13 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/dankoe-30-lessons.html) |
 | 好文章是如何写出来的（Good writing, with or without an agent） | Addy Osmani (`@addyosmani`) | 2026-12-08 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/addyosmani-good-writing.html) |
 | 如何把 AI Agent 用到炉火纯青（How to get dangerously good with AI agents） | GREG ISENBERG (`@gregisenberg`) | 2026-12-03 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/gregisenberg-ai-agents.html) |
 | 聪明人如何在未来 10 年脱颖而出（How smart people will succeed in the next 10 years） | Hussain Ibarra (`@HussainIbarra`) | 2026-11-30 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/hussain-next-10-years.html) |

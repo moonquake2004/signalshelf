@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如何用 AI Agent 打造一人 8000 万美元 iOS 应用公司 | How to build a 1 person $80M iOS app company with AI agents (Claude, Gemini, ChatGPT etc)</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 返回信号书架</a>
+        <span class="brand-tag">中英对照</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="gregisenberg-80m-ios-app-assets/cover.jpg" alt="Cover illustration" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Greg Isenberg (@gregisenberg)</span>
+          <span>发布时间：2026-12-19</span>
+          <a href="https://x.com/gregisenberg/status/2134031580272238781" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>如何用 AI Agent 打造一人 8000 万美元 iOS 应用公司</h1>
+        <p class="title-en">How to build a 1 person $80M iOS app company with AI agents (Claude, Gemini, ChatGPT etc)</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>There are already tiny teams making $1M to $80M a year from a SINGLE mobile app powered by AI agents (and the $80M one is 3 people), so I think the 1 person version is HERE.</p></div>
+        <div class="col zh"><p>已经有一些微型团队靠单一一款由 AI Agent 驱动的移动应用，每年赚取 100 万到 8000 万美元（其中年入 8000 万美元的那家只有 3 个人）——所以我认为“一人公司”版本已经到来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>This is the guide I&#x27;d want if I were doing it alone, starting from 0. What&#x27;s in it:</p></div>
+        <div class="col zh"><p>如果我从零开始单枪匹马做这件事，这就是我最想拥有的一份实战指南。内容包括：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>The fleet: 6 agents, 1 folder, and which model gets which job</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>Agent 舰队：6 个 Agent、1 个文件夹，以及哪个模型负责哪项工作</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>The MCPs and skills to install first</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>首先需要安装的 MCP 与技能（Skills）</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>How to find an app people already pay for and complain about</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>如何找到用户已经在付费、但又不断吐槽的应用</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>How to turn their reviews into the 1 file that runs everything</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>如何把用户差评转化为驱动一切的“唯一核心文件”</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Building, testing and pricing it with agents</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>用 Agent 完成开发、测试与定价</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Distribution: content format fit, creators, the App Store page, paid</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>分发增长：内容形式契合度（CFF）、创作者矩阵、App Store 页面优化与付费投放</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Running it after launch with agent departments</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>上线后用“Agent 部门”自动运营</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every part has the tools and prompts I&#x27;d use, and it works with Claude, Grok, ChatGPT or Gemini. </p></div>
+        <div class="col zh"><p>每一部分都附带我亲自会用的工具和提示词，适用于 Claude、Grok、ChatGPT 或 Gemini。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The $80M example is heyyyy. Kenshi Arasaki walked me through his whole setup <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">on the pod</a>, and the last section is his agent departments, distilled. </p></div>
+        <div class="col zh"><p>那个年入 8000 万美元的案例是 heyyyy。Kenshi Arasaki 在播客里向我拆解了他的整套架构，文章最后一部分就是他那套 Agent 部门的浓缩精华。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If you&#x27;re interested in building apps powered by AI agents and tiny teams, this is the long guide for you. </p></div>
+        <div class="col zh"><p>如果你对用 AI Agent 和微型团队打造 App 感兴趣，这篇长指南就是为你准备的。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>At the very least, you&#x27;ll learn how to build with AI agents, which I think is probably the most valuable skill to have in 2027. It works with Claude, ChatGPT, Grok or Gemini. </p></div>
+        <div class="col zh"><p>退一步讲，你至少能学会如何用 AI Agent 造产品——我认为这很可能是 2027 年最值钱的技能。Claude、ChatGPT、Grok 或 Gemini 全都适用。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Let&#x27;s go!</p></div>
+        <div class="col zh"><p>我们开始吧！</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>The agent fleet</h2></div>
+        <div class="col zh"><h2>Agent 舰队总览</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The fleet is 1 folder on your Mac with a short brief for each job.</p></div>
+        <div class="col zh"><p>整个舰队其实就是你 Mac 上的 1 个文件夹，里面为每个岗位放了一封简短的任务说明书（brief）。</p></div>
+      </div>
+      <div class="media-block"><img src="gregisenberg-80m-ios-app-assets/2134004555641720832.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="media-block"><img src="gregisenberg-80m-ios-app-assets/2134003794178449408.png" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>Each brief says what that agent is for, which files it reads, which files it writes, and what it has to ask you before doing. You start a session by telling the agent which one it is, like “You’re the researcher. Read agents/researcher.md and start.”</p></div>
+        <div class="col zh"><p>每份说明书都会写清楚：这个 Agent 负责什么、读取哪些文件、写入哪些文件，以及在动手前必须向你请示什么。你开启一个会话时，只需告诉它扮演哪个角色，比如：“你是研究员，读取 agents/researcher.md 并开始工作。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The agents hand work to each other through the files. The researcher writes complaints.md. The builder reads it, the tester checks the app against it, and growth turns it into hooks. That’s why I keep coming back to that 1 file in every part.</p></div>
+        <div class="col zh"><p>Agent 之间通过文件交接工作：研究员写出 complaints.md；开发者读取它；测试员对照它检查应用；增长官再把它变成短视频钩子。这就是为什么我在每一部分都会反复提到这 1 份文件。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You can run this with any of the 3. Codex reads AGENTS.md on its own. Claude Code looks for a file called CLAUDE.md and Gemini looks for GEMINI.md, so add those with 1 line that says “read AGENTS.md.”</p></div>
+        <div class="col zh"><p>三大主流工具你任选其一都能跑通：Codex 会自动读取 AGENTS.md；Claude Code 会找 CLAUDE.md；Gemini 会找 GEMINI.md。你只需要后两个文件里写上一行“请读取 AGENTS.md”即可。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>On which model gets which job, I wouldn’t overthink it. For the builder I’d use Claude Code or Codex, because both connect straight to Xcode. For the tester, I’d use a different model from the one that built the app, since models go easy on their own work. For the jobs that are mostly writing, like hooks and store copy, try 2 and keep the one whose writing you like. Some teams pick a different model for every job and use Gemini for the writing heavy ones.</p></div>
+        <div class="col zh"><p>至于哪个模型负责哪项工作，不用过度纠结。开发者我首选 Claude Code 或 Codex，因为它们都能直接连进 Xcode。测试员我会换一个与开发不同的模型，因为模型对自己写的东西往往手下留情。至于偏文案的工作（如短视频钩子和商店文案），可以试两个模型，留下文风你最喜欢的那一个。有些团队会为每个岗位配不同模型，文案重的环节则交给 Gemini。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Your job is to approve anything that spends money, gets published, or gets submitted to Apple.</p></div>
+        <div class="col zh"><p>而你的核心职责，就是审批所有涉及花钱、公开发布或提交给苹果审核的操作。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>What you need before you start</h2></div>
+        <div class="col zh"><h2>开工前你需要准备什么</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The basics are short. You need a Mac, because Xcode only runs on a Mac. Xcode itself is free. And you need the Apple Developer Program, which is $99 a year and is what lets you use TestFlight and publish to the App Store.</p></div>
+        <div class="col zh"><p>基础条件很简单：你需要一台 Mac（因为 Xcode 只能在 Mac 上运行，Xcode 本身免费），以及每年 99 美元的 Apple Developer Program 会员资格，这样才能使用 TestFlight 并上架 App Store。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then you connect your agent to Xcode. There are a few ways to do it, and I’d set up more than 1.</p></div>
+        <div class="col zh"><p>接着把你的 Agent 连接到 Xcode。有几种接法，我建议多配几种。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Xcode has its own bridge that any agent can plug into. Open Xcode, go to Settings, then Intelligence, and turn on the switch that lets outside agents use Xcode’s tools. Then run 1 line.</p></div>
+        <div class="col zh"><p>Xcode 自带桥接器，任何 Agent 都能接入。打开 Xcode，进入 Settings -&gt; Intelligence，打开允许外部 Agent 使用 Xcode 工具的开关，然后运行下面这行命令：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>claude mcp add --transport stdio xcode -- xcrun mcpbridge<br/>codex mcp add xcode -- xcrun mcpbridge</p></div>
+        <div class="col zh"><p>claude mcp add --transport stdio xcode -- xcrun mcpbridge<br/>codex mcp add xcode -- xcrun mcpbridge</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That gives the agent about 20 of Xcode’s own tools. It can read build errors, render a preview of a screen and search Apple’s documentation. Cursor connects the same way, and so does anything else that speaks MCP.</p></div>
+        <div class="col zh"><p>这能让 Agent 获得约 20 个 Xcode 原生工具：读取编译报错、渲染界面预览、检索苹果官方文档。Cursor 也是同样接法，任何支持 MCP 的工具都适用。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If you use Claude Code, Apple also made its own plugin, which does the same job with Apple’s skills for SwiftUI and Siri bundled in.</p></div>
+        <div class="col zh"><p>如果你用的是 Claude Code，苹果官方也出了自己的插件，效果一样，还打包了 SwiftUI 和 Siri 的官方技能。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>/plugin install xcode@claude-plugins-official</p></div>
+        <div class="col zh"><p>/plugin install xcode@claude-plugins-official</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The bridge only works while Xcode is open. For everything else there’s XcodeBuildMCP, which is open source and lets the agent build the app, boot the simulator, tap around and read the logs with Xcode closed.</p></div>
+        <div class="col zh"><p>官方桥接器只在 Xcode 打开时有效。其余场景可以用开源的 XcodeBuildMCP，哪怕 Xcode 关着，Agent 也能编译应用、启动模拟器、点按界面并读取日志。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>npx -y xcodebuildmcp@latest init</p></div>
+        <div class="col zh"><p>npx -y xcodebuildmcp@latest init</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Next, install a few skills.</p></div>
+        <div class="col zh"><p>接下来，安装几个技能（Skills）。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A skill is a small instruction file that teaches your agent how to do 1 thing well. The models learned Swift from years of old code, so left alone they write apps the way people did in 2021. A few people who really know iOS have written skills that fix that, and they’re free.</p></div>
+        <div class="col zh"><p>技能是一份小巧的指令文件，用来教 Agent 把某一件具体的事做好。大模型是从多年积累的旧代码里学的 Swift，如果不加引导，它们写出来的 App 会像 2021 年的产物。几位真正懂 iOS 的开发者写了免费技能来修正这个问题。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Paul Hudson, who has taught a lot of people Swift, made one called SwiftUI Pro. It’s 1 line to install, and it works in Claude Code, Codex, Gemini and Cursor.</p></div>
+        <div class="col zh"><p>教过无数人写 Swift 的 Paul Hudson 做了一个叫 SwiftUI Pro 的技能，只需一行命令即可安装，支持 Claude Code、Codex、Gemini 和 Cursor。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>npx skills add https://github.com/twostraws/swiftui-agent-skill --skill swiftui-pro</p></div>
+        <div class="col zh"><p>npx skills add https://github.com/twostraws/swiftui-agent-skill --skill swiftui-pro</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>He also keeps a directory on GitHub called Swift Agent Skills that links to the good ones from other people. And there’s a pack called swift-ios-skills with close to 100 small skills covering the current version of iOS. I’d install SwiftUI Pro on day 1 and add others when the agent keeps getting the same thing wrong.</p></div>
+        <div class="col zh"><p>他还在 GitHub 上维护着一个叫 Swift Agent Skills 的导航库，收录了其他高手写的优质技能；另外还有一套叫 swift-ios-skills 的合集，包含近 100 个覆盖最新版 iOS 的小技能。我会在第一天先装好 SwiftUI Pro，之后遇到 Agent 反复犯同一个错时再按需加装。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The other tool worth setting up early is the App Store Connect CLI, which people call asc. It lets your agent upload builds to TestFlight and update your App Store text and screenshots from the terminal, so you’re not clicking around Apple’s website for an hour every release. It comes with its own skills too. I’d let the agent prepare everything and keep the final submit button for myself.</p></div>
+        <div class="col zh"><p>另一个值得尽早装上的工具是 App Store Connect CLI（简称 asc）。它能让 Agent 直接在终端里把构建版本上传到 TestFlight、更新商店文案和截图，省得你每次发版都要在苹果后台点上一小时。它也自带技能。我会让 Agent 把一切准备好，只把最后的“提交”按钮留给自己。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Put all of it in 1 folder with a file called AGENTS.md at the top. That file is where your rules go, like “build and run the app after every change” and “never tell me something works until you’ve seen it in the simulator.”</p></div>
+        <div class="col zh"><p>把所有东西都放进同一个文件夹，并在根目录放一份 AGENTS.md。你的铁律都写在这里，比如“每次改动后都必须编译并运行应用”，以及“在模拟器里亲眼看到之前，不准告诉我某个功能已经可用”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And on day 1, enroll in Apple’s Small Business Program. If you make under 1,000,000 dollars a year, Apple’s cut drops from 30 percent to 15. It also gets you something useful in part 3.</p></div>
+        <div class="col zh"><p>第一天就去注册苹果的小型企业计划（Small Business Program）。只要年收入低于 100 万美元，苹果抽成就会从 30% 降到 15%。而且它在第 3 步还能帮你解锁一项超实用的权益。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>1. The scout: find it</h2></div>
+        <div class="col zh"><h2>1. 侦察兵：找到机会</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I wouldn’t start with an idea. I’d start by looking for a place where people are already paying for something they don’t like.</p></div>
+        <div class="col zh"><p>我不会从“拍脑袋想点子”开始，而是先去寻找人们已经在掏钱、却又用得极不爽的地方。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There’s a number that explains why. Apps that launched before 2020 still bring in 69 percent of all subscription revenue. Most of the money on the App Store is sitting in old apps, and a lot of them haven’t been touched in years.</p></div>
+        <div class="col zh"><p>有一个数据能解释原因：2020 年以前上线的应用，至今仍贡献着全网 69% 的订阅收入。App Store 里大部分钱都躺在老应用里，其中许多已经好几年没人维护了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Open Appfigures or Sensor Tower, pick a category like Utilities, and sort by revenue. Then look for 3 things in the same app.</p></div>
+        <div class="col zh"><p>打开 Appfigures 或 Sensor Tower，选一个分类（比如效率工具 Utilities），按收入排序，然后寻找同时满足以下 3 个条件的应用：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The first is real revenue, because that’s proof people want this. The second is a rating under 3.5, which tells you those people are unhappy and paying anyway. The third is no update in 6 months or more, which usually means the owner has stopped paying attention and won’t react when you show up.</p></div>
+        <div class="col zh"><p>第一，有真实收入，证明用户确实愿意为此买单；第二，评分低于 3.5 分，说明用户很不满意但仍在硬着头皮付费；第三，超过 6 个月没有更新，通常意味着原开发者已经放任不管，你入局时对方也不会激烈反扑。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When all 3 line up, people are paying for something nobody is looking after anymore.</p></div>
+        <div class="col zh"><p>当这 3 条同时成立时，说明有一群人正在为一个无人照料的刚需付钱。</p></div>
+      </div>
+      <div class="media-block"><img src="gregisenberg-80m-ios-app-assets/2134004979232813056.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>Next I’d check the keywords that app ranks for. Appfigures shows you how hard each keyword is to rank for and how much traffic it gets. A keyword that’s easy to rank for in a category that makes money is what you want, because it means people can find you in search before you’ve spent anything on ads.</p></div>
+        <div class="col zh"><p>接着查看这款应用排名前列的关键词。Appfigures 会显示每个关键词的竞争难度和搜索流量。你要找的，是在吸金品类里“容易排上去”的词——这样你在还没花一分钱投广告时，就能靠自然搜索被用户找到。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then scroll down to the “You Might Also Like” row on that app’s page. Every app in that row is another small market, so open each one and run the same 3 checks. 30 minutes of this gives you a list of 20 candidates.</p></div>
+        <div class="col zh"><p>然后向下滚动到该应用详情页的“你可能还喜欢（You Might Also Like）”一栏。里面的每一款应用都是另一个细分小市场，逐个点开并做同样的 3 项检查。花 30 分钟，你就能攒出 20 个候选标的。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That’s the route where you start from an app that exists. The other route is to start from a problem that doesn’t have a good app yet.</p></div>
+        <div class="col zh"><p>这是从“现有应用”切入的路线；另一条路线是从“还没有好应用解决的痛点”出发。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I’m biased here because we built it, but this is literally what <a href="https://ideabrowser.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">ideabrowser.com</a> is for. It looks at what people are complaining about and asking for online and turns that into startup ideas, and there’s a free Idea of the Day. When I’m browsing it for an iPhone app, I look for problems people run into when they’re away from a desk. If someone feels the pain in a truck, a kitchen, a gym or a waiting room, it probably belongs on a phone.</p></div>
+        <div class="col zh"><p>虽然有点王婆卖瓜（这是我们自己做的），但 ideabrowser.com 干的就是这件事：它会扫描全网用户正在吐槽和求助的内容，转化为创业点子，每天还提供免费的“每日创意（Idea of the Day）”。我在上面挑 iPhone 应用方向时，专找人们“离开电脑桌时”遇到的痛点——如果一个人在卡车里、厨房里、健身房里或候诊室里感到痛苦，那它多半适合做成手机应用。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then I’d do the same check in reverse. Search the App Store for that problem. If nothing good comes up, or what comes up is old and badly rated, you might have found one.</p></div>
+        <div class="col zh"><p>然后反向做一次同样的检查：去 App Store 搜这个痛点。如果没有像样的产品，或者搜出来的都是又老又差的应用，你可能就挖到宝了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Whichever route you take, think about who the app is for before you think about what it does. A lot of app builders make things for people like themselves, so some big audiences get almost nothing made for them. The app from the intro, heyyyy, is a good example. It’s a chat story app, and its main customer is a mom in her early thirties who has 30 minutes to herself after the kids are in bed.</p></div>
+        <div class="col zh"><p>无论走哪条路，在思考“产品做什么功能”之前，先想清楚“产品是给谁用的”。很多开发者只做给自己这种人用的东西，导致一些庞大的群体几乎没人服务。开头提到的 heyyyy 就是绝佳例子：它是一款聊天体小说应用，核心用户是三十出头、晚上哄睡孩子后终于有 30 分钟独处时间的妈妈。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I’ve said this before about older adults. Hardly anyone builds for them, and when someone does, they make it look like a product for old people, which is exactly what older adults don’t want. If you build for an audience like that, you might be up against 2 or 3 apps and not 50.</p></div>
+        <div class="col zh"><p>我以前也讲过银发族市场：几乎没人在为老年人做应用，而就算有人做了，也总是把界面设计得像“老人专用保健品”，这恰恰是老年人最讨厌的。如果你切入这类人群，面对的竞争对手可能只有两三家，而不是五十家。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I’d also look for apps where the user does a lot of typing, sorting or reading. Those are jobs a model on the phone can do for them, and most apps that are a few years old haven’t added it.</p></div>
+        <div class="col zh"><p>我还会特别留意那些需要用户大量打字、分类或阅读的应用——这些工作完全可以交给手机本地大模型代劳，而绝大多数老应用至今还没加上这类能力。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Once you have an export of a category, an agent can do the first pass for you.</p></div>
+        <div class="col zh"><p>一旦导出了某个分类的数据，Agent 就能帮你完成第一轮筛选。</p></div>
+      </div>
+      <div class="media-block"><img src="gregisenberg-80m-ios-app-assets/2134005110099398656.png" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>Keep in mind that the revenue numbers in these tools are estimates. I’d use them to compare apps with each other, and I wouldn’t treat any single number as exact.</p></div>
+        <div class="col zh"><p>记住，这些第三方工具里的收入数字只是估算值，用来横向对比不同应用很管用，但别把单个数字当成精确账本。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>2 more things I’d do before picking one.</p></div>
+        <div class="col zh"><p>在最终拍板前，我还会多做两件事。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>First, look up the top apps in your niche in the Meta Ad Library. It’s free and it shows you the ads a company is running right now. If a company has been running the same ad for months, it’s probably making money, and you can see which angle is getting people to tap. Save the good ones in a folder. You’ll want them in part 6.</p></div>
+        <div class="col zh"><p>第一，去 Meta Ad Library（广告资料库）搜一下你所在细分赛道里的头部应用。它是免费的，能看到一家公司正在投什么广告。如果一条广告连续跑了好几个月，说明它大概率在赚钱，你能一眼看出是哪个切入点让用户忍不住点击。把好广告存进一个文件夹，第 6 步会用到。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Second, I’d add 1 line to the end of that prompt.</p></div>
+        <div class="col zh"><p>第二，在上面那段提示词的末尾加上这一句：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“At the end, tell me which of these looks tempting but is probably a trap, and why.”</p></div>
+        <div class="col zh"><p>“最后告诉我，这些选项里哪一个看起来很诱人但很可能是个陷阱，为什么。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Agents like to agree with you. Asking for the trap makes it go look for the bad news, like Apple already shipping a free version of the same thing.</p></div>
+        <div class="col zh"><p>Agent 天性喜欢顺着你说话。主动让它找陷阱，它才会去挖坏消息——比如苹果自己早就内置了免费的同类功能。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>2. The researcher: validate it</h2></div>
+        <div class="col zh"><h2>2. 研究员：验证需求</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now you have a candidate. Before writing any code, I’d find out exactly why people are unhappy with what exists, in their own words.</p></div>
+        <div class="col zh"><p>现在你手里有了候选目标。在写一行代码之前，我一定要先弄明白：用户到底为什么对现有产品不满，而且要用他们自己的原话。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The App Store already has that written down for you. It’s in the reviews.</p></div>
+        <div class="col zh"><p>App Store 早就把这些话替你记下来了，全在评论区里。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There’s a free open source tool called app-store-scraper that pulls reviews for any app. You don’t need to know how to use it. Tell your agent to.</p></div>
+        <div class="col zh"><p>有一个叫 app-store-scraper 的免费开源工具，能抓取任意应用的评论。你不用自己学怎么用，直接让 Agent 去跑：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“Use the app-store-scraper npm package to pull as many reviews as it will give you for these 20 apps: [list].<br/>Save them to reviews.csv with the app name, rating, date, title and text.<br/>Then take only the 1 and 2 star reviews and cluster them into the top 5 complaints.<br/>For each complaint, tell me how many reviews mention it and quote 5 users word for word.<br/>Save the result to complaints.md.”</p></div>
+        <div class="col zh"><p>“使用 app-store-scraper 这个 npm 包，把以下 20 款应用能抓到的评论尽量全抓下来：[应用列表]。<br/>保存为 reviews.csv，包含应用名称、评分、日期、标题和正文。<br/>然后只提取 1 星和 2 星差评，将它们聚类总结为前 5 大核心吐槽。<br/>针对每条吐槽，告诉我共有多少条评论提及，并逐字引用 5 条真实用户原话。<br/>将结果保存为 complaints.md。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Apple only hands out the most recent few hundred reviews per app in each country, so you won’t get every review ever written. Have the agent pull from the US, UK, Canada and Australia and remove the duplicates, and you’ll have more than enough.</p></div>
+        <div class="col zh"><p>苹果在每个国家区只开放最近几百条评论，拿不到历史全部评论。让 Agent 分别抓取美区、英区、加区和澳区并去重，样本量就绰绰有余了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I’d also have it read the 3 star reviews separately. The 1 star ones are often someone who forgot to cancel a trial and is yelling about it. The 3 star ones are calm people telling you the 2 things that are missing.</p></div>
+        <div class="col zh"><p>我还会让它单独阅读 3 星评论。1 星评论很多是用户忘了取消免费试用而在暴怒发泄；3 星评论往往是冷静的用户，在认真告诉你“还差哪两个功能”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Everything after this uses that file, complaints.md. It tells the agent what to build, it becomes your test list, it becomes your App Store screenshots, and it becomes the first line of your videos.</p></div>
+        <div class="col zh"><p>之后的所有环节都要围绕这份 complaints.md 展开：它告诉 Agent 要造什么、变成你的测试清单、变成你的 App Store 截图文案，还会变成你短视频的第一句钩子。</p></div>
+      </div>
+      <div class="media-block"><img src="gregisenberg-80m-ios-app-assets/2134006362937982977.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>When you read the complaints, sort them into 3 kinds.</p></div>
+        <div class="col zh"><p>读这些吐槽时，把它们分成 3 类。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Complaints about price are good news as long as people are still paying. Someone who writes “this is a ripoff” and renews anyway is telling you the demand is strong. I just wouldn’t build the whole app around being cheaper, because that’s a hard way to make a living.</p></div>
+        <div class="col zh"><p>关于“价格”的吐槽其实是好消息——只要用户还在付钱。一个一边骂“太坑了”一边继续续费的人，正在向你证明需求有多刚性。不过我不会把“更便宜”作为整款产品的核心卖点，靠低价打天下很难长久。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Complaints about bugs are an opening. If the app crashes, loses people’s data or broke after an iOS update and nobody fixed it, you can win by making the same thing and having it work.</p></div>
+        <div class="col zh"><p>关于“Bug”的吐槽是送上门的缺口。如果老应用动不动闪退、丢数据，或者 iOS 系统一更新就坏掉却没人修，你只要做一个功能相同但稳定可用的版本就能赢。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Complaints about the product are the best kind. Too many steps, ads in the middle of a task, a subscription that’s hard to cancel, a feature everyone asks for that never shows up. Pick the complaints that are about the product, because those are the ones you can answer with a design decision.</p></div>
+        <div class="col zh"><p>关于“产品设计”的吐槽是最香的一类：步骤太繁琐、任务做到一半弹出广告、取消订阅藏得极深、所有人都在求一个功能却迟迟不做。专门挑产品层面的吐槽下手，因为这些痛点都能靠设计决策直接解决。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I’d also have the agent read the 4 and 5 star reviews once. Those tell you what people love about the current app, which is the list of things you can’t get wrong.</p></div>
+        <div class="col zh"><p>我还会让 Agent 通读一遍 4 星和 5 星好评。那里写着用户最喜欢老应用的哪些点——这就是你绝对不能做砸的底线清单。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then go to Reddit and search “alternative to [app name]”. If people are asking that question, you have a second source saying the same thing. Save every thread. Those people are your first testers in part 4.</p></div>
+        <div class="col zh"><p>接着去 Reddit 搜“alternative to [竞品名称]”（某应用的替代品）。如果真有人在发帖求替代，你就拿到了第二重交叉验证。把这些帖子全存下来，第 4 步找首批内测用户全靠他们。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Before you move on, have a reason to stop. If the reviews are mostly happy, or the only complaint is price, I’d go back to the list from part 1 and pick the next one. Dropping an idea costs you an afternoon at this point, and later it costs you a month.</p></div>
+        <div class="col zh"><p>继续往下走之前，先给自己定好“止损线”。如果评论区整体都很满意，或者唯一的吐槽只是贵，那就回到第 1 步的清单换下一个。此时放弃一个点子只损失一个下午，拖到后面就会浪费整整一个月。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There’s 1 more test I’d run before building. Post about the app before it exists and see if anyone cares.</p></div>
+        <div class="col zh"><p>在写代码前，我还会做最后一次测试：在应用还没造出来时先发内容，看看有没有人在乎。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Make 5 slideshows for TikTok. 3 slides each. The first slide is the problem in the customer’s own words, straight from complaints.md. The second is a rough mockup of your fix, which your agent can draw in a few minutes. The third is the result. Post them on a new account over a couple of days.</p></div>
+        <div class="col zh"><p>在 TikTok 上做 5 条图文轮播（每条 3 页）。第 1 页直接用 complaints.md 里的用户原话抛出痛点；第 2 页放一个你解决方案的粗糙原型图（Agent 几分钟就能画出来）；第 3 页展示解决后的效果。用新号分几天发出去。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Ignore the views and read the comments. If strangers start asking “what app is this?” or “where do I get it?”, people want it, and you’ve already found 1 way of talking about it that works. Put a simple waitlist link in the bio so the interest has somewhere to go.</p></div>
+        <div class="col zh"><p>别管播放量，直接看评论区。如果有陌生人开始问“这是什么 App？”或“哪里能下载？”，说明需求是真的，而且你顺带跑通了一种有效的表达方式。在主页简介放一个简单的候补名单（waitlist）链接，把这些兴趣接住。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The team behind an app called Scratch AI says they got 5,000 people on a waitlist this way before they launched, posting slideshows by hand.</p></div>
+        <div class="col zh"><p>Scratch AI 的团队就靠手动发这种图文轮播，在产品上线前攒到了 5000 个候补用户。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If 5 slideshows get nothing, try 5 more with different first slides. If those get nothing either, I’d take that seriously. It cost you 2 evenings and no code.</p></div>
+        <div class="col zh"><p>如果发了 5 条毫无水花，就换 5 种不同的第 1 页钩子再试一轮。如果还是没人理，我劝你认真对待这个信号——你只花了个把晚上，而且一行代码都还没写。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>3. The builder: build it</h2></div>
+        <div class="col zh"><h2>3. 开发者：动手打造</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Building used to take a team, and now it’s the quickest part of this whole thing.</p></div>
+        <div class="col zh"><p>过去开发需要一整个团队，如今却是整个流程里最快的一环。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Start by giving the agent the complaints. Put complaints.md in the project folder and turn it into a skill or a rules file, so every decision the agent makes gets checked against it.</p></div>
+        <div class="col zh"><p>先把吐槽清单交给 Agent。把 complaints.md 放进项目目录，并转成技能或规则文件，让 Agent 的每一个决策都对照它来检查。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“Read complaints.md. This is why people are unhappy with the apps we&#x27;re replacing.<br/>Before you build any screen, tell me which complaint it answers.<br/>If a screen or feature doesn&#x27;t answer 1 of the 5, ask me before building it.<br/>Build in SwiftUI. After every change, build the app, run it in the simulator, take a screenshot and check it yourself before telling me it works.”</p></div>
+        <div class="col zh"><p>“读取 complaints.md，这就是用户对我们要替代的那些应用不满的原因。<br/>在构建任何界面之前，先告诉我它解决的是哪一条吐槽。<br/>如果某个页面或功能无法回应这 5 条吐槽中的任何一条，在动手前先来问我。<br/>使用 SwiftUI 开发。每次改动后，编译应用、在模拟器中运行、截图并亲自检查，确认无误后再告诉我可用。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Keep that last line. Agents got good at iOS this year because they can now see the app running, so make yours look every time. With Apple’s plugin or XcodeBuildMCP it can build, launch the simulator, tap through the screens and read the logs. If you want a second tool just for driving the simulator, ios-simulator-mcp does that.</p></div>
+        <div class="col zh"><p>保留最后那一句！今年 Agent 在 iOS 开发上突飞猛进，核心原因就是它们现在能“亲眼看到”运行中的界面，所以务必让它每次改动都自己看一眼。配合苹果官方插件或 XcodeBuildMCP，它能完成编译、启动模拟器、点击各个页面并读取日志。如果想再配一个专职操控模拟器的工具，可以用 ios-simulator-mcp。</p></div>
+      </div>
+      <div class="media-block"><img src="gregisenberg-80m-ios-app-assets/2134006446526283776.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>A few rules in your AGENTS.md file will save you from most of the weird problems agents cause on iOS. You don’t have to understand every line. Paste it in.</p></div>
+        <div class="col zh"><p>在你的 AGENTS.md 里加上几条规矩，能帮你避开 Agent 写 iOS 代码时绝大多数奇葩坑。你不需要看懂每一行，直接粘进去就行：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“Before any task, read this file and complaints.md. For any screen, look at the taste/ folder first.<br/><br/>• Build in SwiftUI with Apple&#x27;s standard controls. No custom tab bars or made up buttons.<br/>• Give every button, field and screen an accessibility identifier so tests can find it by name.<br/>• Add a demo mode that fills the app with 12 realistic items, so previews and screenshots are never empty.<br/>• Never edit the Xcode project file by hand.<br/>• Build 1 screen at a time. After each one, ask yourself how to make it simpler, then do that.<br/>• Ask me before deleting files, changing prices or submitting anything to Apple.”</p></div>
+        <div class="col zh"><p>“在执行任何任务前，先读取本文件和 complaints.md。设计任何页面前，先查看 taste/ 文件夹。<br/><br/>• 使用 SwiftUI 和苹果标准原生控件开发，不要自定义底部栏或生造奇怪按钮。<br/>• 为每个按钮、输入框和页面设置 accessibility identifier，方便测试按名称定位。<br/>• 添加一个演示模式（demo mode），预先填充 12 条逼真的示例数据，保证预览和截图永不空白。<br/>• 绝不手动修改 Xcode 工程文件。<br/>• 每次只构建 1 个页面。每完成一个页面，先自问如何能做得更简洁，然后动手简化。<br/>• 删除文件、修改定价或向苹果提交任何内容前，必须先征求我的同意。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The “make it simpler” line is there because models love to overcomplicate things. Saying “okay, now make it simpler and better” a few times in a row sounds kinda dumb, and it tends to work.</p></div>
+        <div class="col zh"><p>专门加上“让它更简洁”那一条，是因为大模型特别喜欢把简单事情复杂化。连续对它说几次“好，现在把它改得更简洁、更好用”，听起来有点傻，但往往奇效惊人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then there’s how the app looks. You can usually tell an app was built with AI within a couple of seconds of opening it. Purple gradients, cards inside cards, everything a little too rounded.</p></div>
+        <div class="col zh"><p>接下来是颜值问题。大多数 AI 味十足的 App，你打开两秒就能认出来：紫色渐变、卡片套卡片、所有圆角都圆得过头。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A few things fix most of it.</p></div>
+        <div class="col zh"><p>做好下面几件事，能解决绝大部分审美问题：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Make a folder called taste and drop in 4 or 5 screenshots of apps you love using, with 1 line each on why. Agents are much better at matching a reference than at following the word “clean.”</p></div>
+        <div class="col zh"><p>建一个叫 taste 的文件夹，往里面丢 4 到 5 张你最喜欢用的 App 截图，每张附上一句话说明“为什么好看”。相比于跟 Agent 说“要简洁”，给它看具体参考图管用得多。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Stick to Apple’s own controls. They already look right, they already work with every screen size, and they get Apple’s new design for free.</p></div>
+        <div class="col zh"><p>老老实实用苹果原生控件。它们天生就好看、自动适配所有屏幕尺寸，还能白嫖苹果最新的系统视觉语言。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And install Unslop. It’s a free skill for Claude Code, Codex and Antigravity. You point it at your app and it lists everything that looks AI made, then fixes it.</p></div>
+        <div class="col zh"><p>装上 Unslop。这是一个支持 Claude Code、Codex 和 Antigravity 的免费技能。你把它指向你的项目，它会自动列出所有看起来“像 AI 糊出来的”地方，然后动手修掉。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>claude plugin install unslop --marketplace heydamir/unslop</p></div>
+        <div class="col zh"><p>claude plugin install unslop --marketplace heydamir/unslop</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Also, if Claude built the screen, hand the screenshot to Gemini and ask what looks off, or the other way around. Models go easy on their own work.</p></div>
+        <div class="col zh"><p>另外，如果界面是 Claude 写的，就把截图丢给 Gemini 挑刺，反之亦然——模型对自己的作品总是格外宽容。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There are 3 things I’d add that older apps in your category probably don’t have.</p></div>
+        <div class="col zh"><p>还有 3 个功能，你所在的赛道里那些老应用多半还没有，我强烈建议加上：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The first is AI that runs on the phone. Apple’s Foundation Models framework gives your app the same on device model that powers Apple Intelligence. It works offline, nothing the user types leaves their phone, and you don’t pay for inference. Normally an AI feature means every user costs you money every time they tap it. Here it costs you nothing.</p></div>
+        <div class="col zh"><p>第一，在手机本地运行的 AI。苹果的 Foundation Models 框架能让你直接调用驱动 Apple Intelligence 的端侧模型。它可以离线工作，用户输入的数据不会离开手机，而且你不用付任何推理 API 费用。通常给应用加 AI 功能意味着用户每点一次你都要烧钱，而在这里成本为零。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It’s a small model, so use it for small jobs. It’s good at summarizing, tagging, pulling details out of messy text and turning what someone types into structured data. It isn’t a chatbot that knows everything. It also only runs on phones that support Apple Intelligence, so have the agent build a version of the feature that still works without it.</p></div>
+        <div class="col zh"><p>它是个小模型，所以用来干轻量活最合适：总结、打标签、从杂乱文本里提取关键信息、把用户输入转成结构化数据，别指望它当成无所不知的聊天机器人。而且它只支持配备 Apple Intelligence 的机型，所以要让 Agent 为老机型准备一个无 AI 时的降级可用方案。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The model on the phone can only hold about 4,000 tokens at once, which is a receipt or a short voice note, not a 40 page PDF. When you need more than that, Apple has a bigger model running on its own private cloud. It holds about 8 times as much and it can reason through harder problems.</p></div>
+        <div class="col zh"><p>端侧模型单次只能处理约 4000 个 token，大概是一张小票或一段短语音笔记，塞不进 40 页的 PDF。需要处理更大任务时，苹果在自家私有云上还跑着一个更大的模型，容量约为端侧的 8 倍，能处理更复杂的推理。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And Apple lets small developers use it with no API bill. You need to be in the Small Business Program, have under 2,000,000 first time downloads across your apps, and request access from Apple. There’s a daily limit per user, so design for the moment someone hits it.</p></div>
+        <div class="col zh"><p>而且苹果对小开发者免费开放，不收 API 账单——前提是你加入了小型企业计划、名下应用累计首次下载量低于 200 万次，并向苹果申请开通权限。每位用户有每日调用上限，设计交互时要提前处理好触达上限后的提示。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>So for a small app, the small jobs run on the phone for free and the big jobs run on Apple’s cloud for free. You only start paying once the app is big enough to afford it.</p></div>
+        <div class="col zh"><p>这样一来，小任务在手机本地免费跑，大任务在苹果私有云免费跑——直到你的应用大到足以负担成本时，才需要开始付费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The second is App Intents. That’s how your app tells the phone what it can do. Once you add them, Siri, Shortcuts and Spotlight can use your app without the person opening it. I’d add these even though nothing forces you to. More and more, people are going to ask an assistant to do something, and the assistant is going to pick an app that it’s able to operate. Apple’s plugin ships with its own skills for this, so you can ask the agent to add intents for the 3 things people do most in your app.</p></div>
+        <div class="col zh"><p>第二，App Intents（应用意图）。这是你的 App 告诉手机“我能干什么”的接口。加上之后，Siri、快捷指令和聚焦搜索无需打开你的 App 就能直接调用它的能力。哪怕没人强迫你，我也建议加上。越来越多用户会直接让 AI 助手去办事，而助手只会挑那些“自己能操作”的 App。苹果官方插件自带这套技能，让 Agent 为你应用里最常用的 3 个动作加上 Intent 即可。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The third is an import button. The biggest reason people stay in an app they don’t like is that their stuff is in it. So build “Import from [the app they’re leaving]” and put it on the first screen. If the old app has an export, your agent can write the importer in an afternoon.</p></div>
+        <div class="col zh"><p>第三，一键导入按钮。很多人宁愿忍着难用的老应用不肯走，最大原因就是“我的数据全在里面”。所以在首屏就放一个“从 [竞品名称] 导入”。只要老应用支持导出，Agent 一个下午就能帮你写好导入器。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>1 warning, since this guide starts from other people’s apps. Apple rejects copycats, so use your own name, your own design and your own screenshots, and keep the other app’s name out of your title, your keywords and your store page.</p></div>
+        <div class="col zh"><p>最后提醒一句（因为这套打法是从别人的应用切入的）：苹果会直接拒审山寨应用，所以务必使用自己的名字、自己的设计和自己的截图，标题、关键词和商店页面里绝不要出现竞品的名字。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>4. The tester: test it</h2></div>
+        <div class="col zh"><h2>4. 测试员：严格测试</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>An agent will tell you the app works. Testing is how you find out if that’s true, and it’s also where you make sure the 5 complaints are really fixed.</p></div>
+        <div class="col zh"><p>Agent 嘴上总会告诉你“应用没问题了”。测试才是验证真伪的手段，也是确保那 5 条核心吐槽被真正解决的唯一方法。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I’d use Maestro for this. It’s an open source testing tool where a test is a short file that reads almost like instructions: open the app, tap this, type that, check that this text shows up. It also plugs into your agent, so the agent can write the test, run it on the simulator and fix what fails.</p></div>
+        <div class="col zh"><p>测试我推荐 Maestro。它是一款开源测试工具，测试用例读起来就像白话指令：打开 App、点这里、输入这些、检查屏幕上是否出现这段字。它也能直接接入你的 Agent，让 Agent 自己写测试、在模拟器里跑、失败了就自己修。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Write 1 test for each complaint. If people said the old app loses their data, the test adds something, closes the app, opens it again and checks it’s still there. If they said canceling was impossible, the test finds the cancel button in under 3 taps.</p></div>
+        <div class="col zh"><p>针对每条吐槽写 1 个测试。如果用户说老应用会丢数据，测试就写入一条记录、杀掉 App、重新打开并验证数据还在；如果用户说取消订阅难如登天，测试就验证能否在 3 次点击内找到取消按钮。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“Read complaints.md. For each of the 5 complaints, write a Maestro flow that would fail if our app had the same problem.<br/>Run all 5 on the simulator and fix the app until they pass.<br/>Then run them on the smallest iPhone, the largest iPhone and an iPad, and show me a screenshot of every screen on each.<br/>From now on, run these before every build.”</p></div>
+        <div class="col zh"><p>“读取 complaints.md，针对这 5 条吐槽，分别写一个 Maestro 测试流程——如果我们的 App 犯了同样的错，测试就会失败。<br/>在模拟器上跑通全部 5 个测试，修复应用直到全部通过。<br/>然后分别在最小尺寸 iPhone、最大尺寸 iPhone 和 iPad 上跑一遍，把每一台设备上每一个界面的截图发给我看。<br/>从现在起，每次构建前都必须跑一遍这些测试。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The screen size check catches a lot. A button that’s hidden behind the keyboard on a small phone is the kind of thing that earns a 1 star review.</p></div>
+        <div class="col zh"><p>检查不同屏幕尺寸能抓出海量问题。比如小屏手机上某个按钮被键盘挡住，这种细节最容易招来 1 星差评。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then count taps. Open the other app, go through the flow people complain about most and count how many taps it takes. If it’s 6, get yours to 2 and make that a test too. Later this is something you can show in a video in 10 seconds.</p></div>
+        <div class="col zh"><p>接着数点击次数。打开竞品 App，走一遍用户吐槽最多的流程，数清楚要点击几次。如果它要点 6 下，就把你的做到 2 下以内，并把这也写成一条自动化测试。日后这还是一个能放进 10 秒短视频里的绝佳演示卖点。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Before real people touch it, add crash reporting and analytics. Sentry tells you when the app crashes and why. TelemetryDeck tells you which screens people reach and where they stop, without collecting personal data. You want both in place before your first tester, because the first 20 people teach you the most.</p></div>
+        <div class="col zh"><p>在交给真实用户之前，先接上崩溃监控和数据分析。Sentry 告诉你应用何时崩溃以及原因；TelemetryDeck 在不收集个人隐私的前提下告诉你用户滑到了哪一屏、在哪里流失。这两样必须在第一批测试员进来前装好，因为前 20 个真实用户教给你的东西最多。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now go back to the Reddit threads you saved in part 2. TestFlight lets you share a public link, and Apple allows up to 10,000 outside testers, though your first build has to pass Apple’s beta review before the link works. You only need 20.</p></div>
+        <div class="col zh"><p>现在回到你在第 2 步保存下来的那些 Reddit 帖子。TestFlight 支持生成公开测试链接，苹果允许最多 10000 名外部测试员（不过首个版本需先通过苹果的 Beta 审核链接才会生效）。你其实只需要 20 个人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Reply in those threads and be upfront about it. Say you read the thread, you built something because of it, and you’d like them to try it free and tell you what’s wrong. Those people asked for an alternative, so you’re answering a question they already asked.</p></div>
+        <div class="col zh"><p>去那些帖子里坦诚回复：告诉他们你看到了讨论，专门为此做了个新产品，想请他们免费试用并狠狠挑刺。那些人本来就在求替代品，你只是在回答一个他们早就提出的问题。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When they send feedback, add it to complaints.md. That file should keep growing.</p></div>
+        <div class="col zh"><p>他们发来反馈后，马上补充进 complaints.md。这份文件要持续长大。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>One last check before you submit to Apple. A lot of first apps get rejected for the same handful of boring reasons, and an agent can catch all of them in a minute.</p></div>
+        <div class="col zh"><p>提交苹果审核前的最后一道关卡：很多新应用都会因为那几个无聊的常见原因被拒，让 Agent 花一分钟就能全部排查一遍。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“Audit this project before I submit it to App Review. Give me PASS or FAIL for each, with the file:<br/><br/>• No placeholder text, dead buttons or leftover test screens.<br/>• Every permission request explains what the user gets out of it.<br/>• The paywall has a Restore Purchases button, working Privacy Policy and Terms links, and shows the real price and how it renews.<br/>• Nobody is forced to make an account before the main feature works. If there are accounts, there&#x27;s a way to delete one inside the app.<br/>• No other company&#x27;s name or logo anywhere in the app or the store listing.<br/>• The AI features still work, or fail politely, on a phone without Apple Intelligence.<br/><br/>Then write a short note for the reviewer explaining what the app does and how to test it.”</p></div>
+        <div class="col zh"><p>“在我提交 App Review 之前，全面审计这个项目。逐项给出 PASS 或 FAIL，并附上对应文件名：<br/><br/>• 没有占位符文本、死按钮或遗留的测试页面。<br/>• 每一次权限请求都清楚说明用户能从中获得什么。<br/>• 付费墙上必须有“恢复购买（Restore Purchases）”按钮、可正常打开的隐私政策和服务条款链接，并清楚标明真实价格和续费方式。<br/>• 在核心功能可用前，不强制用户注册账号；如果应用包含账号体系，应用内必须提供注销/删除账号的入口。<br/>• 应用内及商店页面任何地方都不出现其他公司的名称或 Logo。<br/>• 在不支持 Apple Intelligence 的手机上，AI 功能依然可用或能优雅降级提示。<br/><br/>最后写一段给审核员的简短说明，解释这款应用是做什么的以及如何测试。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Write that note carefully. The person reviewing your app has a few minutes and a long queue. Tell them exactly where to tap.</p></div>
+        <div class="col zh"><p>给审核员的备注要用心写。审核你应用的人每天面对长长的队列，只给你几分钟时间——直接告诉他点哪里、怎么测。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>5. The pricing agent: monetize it</h2></div>
+        <div class="col zh"><h2>5. 定价官：设计变现</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Set this up before launch. If you ship first and add payments later, your best days of traffic happen with no way to pay.</p></div>
+        <div class="col zh"><p>在上线前就把支付体系搭好。如果你先上线、后接支付，流量最高的那几天用户根本没法付钱。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>2 tools cover it. RevenueCat handles the subscription itself, so you don’t have to write the code that talks to Apple about who has paid. Superwall lets you design and change the paywall from a dashboard and test 1 version against another without shipping an app update. Your first paywall will probably be wrong, and with Superwall you can fix it the same afternoon.</p></div>
+        <div class="col zh"><p>两款工具搞定一切：RevenueCat 负责订阅后端本身，省得你自己写代码跟苹果对账谁付了钱；Superwall 让你在后台随时设计和修改付费墙，无需发版就能做 A/B 测试。你的第一版付费墙大概率是错的，用 Superwall 当天下午就能改好。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Show the paywall right after the first win, and never on launch. The first win is the moment the app does the thing they came for. They scanned the document, they got the summary, they finished the first workout. Get them there in under a minute, and then ask.</p></div>
+        <div class="col zh"><p>在用户获得“第一次胜利（first win）”后立刻弹出付费墙，绝不要一打开 App 就弹。“第一次胜利”就是产品兑现核心价值的那一刻——扫描完文档、生成了摘要、完成了第一次训练。让他们在 1 分钟内爽到，然后再开口收钱。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That doesn’t mean the paywall should be easy to skip. RevenueCat’s 2026 report covers more than 115,000 apps, and apps with a hard paywall converted about 5 times better than freemium apps by day 35, roughly 10.7 percent against 2.1. A year later, the 2 groups kept subscribers at almost the same rate. So I’d let people get 1 win for free and then put a real paywall in front of the second.</p></div>
+        <div class="col zh"><p>但这并不意味着付费墙应该让人轻易跳过。RevenueCat 的 2026 年度报告统计了超过 11.5 万款应用：采用硬付费墙（hard paywall）的应用到第 35 天的转化率约为免费增值（freemium）的 5 倍（约 10.7% 对 2.1%）；一年之后，两者的订阅留存率几乎持平。所以我建议让用户免费体验 1 次成功，在第二次使用前立起真正的付费墙。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Make the annual plan the default. In the same report, annual plans renewed at about 83 percent, monthly plans at about 39 and weekly plans at about 19. I’d still show a weekly plan next to it, mostly so the annual price looks like the obvious choice.</p></div>
+        <div class="col zh"><p>把“年度订阅”设为默认选项。同一份报告显示，年付方案的续订率约 83%，月付约 39%，周付只有约 19%。我依然会在旁边摆一个周付选项，主要是为了衬托年付价格显得极其划算。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Start with a 3 day trial and test a longer one early. Almost 50 percent of apps now use a trial shorter than 4 days. But the longest trials, 17 days or more, turned into paid subscriptions about 42 percent of the time, against about 25 percent for the short ones. Your app might be different, which is why you want Superwall there to test it.</p></div>
+        <div class="col zh"><p>先从 3 天免费试用开始，并尽早测试更长的试用期。如今近 50% 的应用采用短于 4 天的试用，但 17 天以上的长试用期最终转化为付费订阅的比例高达约 42%，而短试用只有约 25%。你的应用情况可能不同，这正是你需要用 Superwall 持续测试的原因。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Whatever length you pick, show people the timeline right above the button. Today you get everything. On day 2 we’ll remind you. On day 3 the plan starts unless you cancel. Then send that reminder.</p></div>
+        <div class="col zh"><p>不管选几天试用，都要在按钮正上方把时间线写得明明白白：今天解锁全部功能；第 2 天我们会提醒你；第 3 天起正式扣费，随时可取消。并且到时候真的发那条提醒。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It can feel like you’re talking people out of paying. But most of us have started a free trial and then opened settings 30 seconds later to cancel it so we wouldn’t forget. The timeline takes that fear away, and it saves you from the angriest kind of 1 star review, the “they charged me without warning” one.</p></div>
+        <div class="col zh"><p>听起来好像在劝退用户付费，但其实我们自己都干过这种事：刚点下免费试用，30 秒后就跑去系统设置里取消订阅，生怕忘记被扣钱。把时间线摆在明面上能消除这种恐惧，也能帮你避开最愤怒的一类 1 星差评——“毫无预警就扣了我钱”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Watch the first month of every annual subscriber. About 1/3 of annual cancellations happen in month one, and 95 percent of the people who cancel an annual plan never come back. So the first few weeks after someone pays are when the app has to prove itself. That’s a good place for a reminder, a new feature or a quick “here’s what you’ve done so far.”</p></div>
+        <div class="col zh"><p>紧盯每位年付用户订阅后的第一个月。大约三分之一的年付退订都发生在首月，而一旦退订年付，95% 的人再也不会回来。所以用户付钱后的前几周，正是应用证明自己价值的黄金窗口——很适合适时推送一条提醒、一个新功能或一份“你目前已完成……”的成就回顾。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For the ones who do leave, turn on win back offers in App Store Connect. Apple will show a discount to people who used to subscribe, on your App Store page and inside your app, and you set it up once.</p></div>
+        <div class="col zh"><p>对于已经流失的用户，在 App Store Connect 里开启“赢回优惠（Win-back offers）”。苹果会在你的商店页面和 App 内向曾订阅过的老用户展示专属折扣，只需配置一次即可自动生效。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And keep as much of the AI on the phone as you can. Those features cost you nothing to run, which helps a small app make money from its first subscriber.</p></div>
+        <div class="col zh"><p>同时尽可能把 AI 能力留在手机本地运行。这些功能零推理成本，能让一款小应用从第一个订阅用户开始就真正赚钱。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>6. The growth agent: grow it</h2></div>
+        <div class="col zh"><h2>6. 增长官：放大规模</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A year after launch, the typical new subscription app makes about $72 a month. This part is the difference between that and a real business. I can’t tell you which channel will work for yours, because it’s different for every app. I can show you how I’d find it.</p></div>
+        <div class="col zh"><p>上线一年后，一款普通的新订阅制应用平均每月只赚大约 72 美元。这一步，就是决定你是月入 72 美元还是一门真生意的分水岭。我没法直接告诉你哪个渠道一定适合你的产品，因为每款 App 都不同，但我可以展示我是怎么把它找出来的。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Find content format fit</p></div>
+        <div class="col zh"><p>寻找“内容形式契合度（Content Format Fit）”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You’ve heard of product market fit. I think consumer apps need a second kind, and I’d call it content format fit.</p></div>
+        <div class="col zh"><p>你一定听过产品市场契合度（PMF）。我认为消费级应用还需要第二种契合度，我称之为内容形式契合度（CFF）。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It means you’ve found 1 way of showing your app that works again and again. The test is whether you can hand it to someone else, they make their own version, and that works too.</p></div>
+        <div class="col zh"><p>它的意思是：你找到了一种能够反复奏效的展示方式。检验标准很简单——你把这套模版交给另一个人，他照着拍一个自己的版本，依然能跑出流量。</p></div>
+      </div>
+      <div class="media-block"><img src="gregisenberg-80m-ios-app-assets/2134006507557588992.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>Victor Guo (@victorgu0) runs the creator program at Composio, has gotten 2 billion views and explained this on the @startupideaspod better than I can. </p></div>
+        <div class="col zh"><p>Composio 的创作者项目负责人 Victor Guo（@victorgu0）曾拿下 20 亿次播放，他在 @startupideaspod 播客里把这件事讲得比我透彻得多。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Embedded X Post: <a href="https://x.com/i/status/2130059439503724777" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2130059439503724777 ↗</a></p></div>
+        <div class="col zh"><p>引用 X 推文：<a href="https://x.com/i/status/2130059439503724777" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2130059439503724777 ↗</a></p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>He thinks of social media as supply and demand. Your niche is the industry and the format is the market. So your real competition is every other video in the same format, like every other “3 apps I can’t live without” slideshow. So the opening is a format people clearly want to watch that not many accounts are making yet.</p></div>
+        <div class="col zh"><p>他用供需关系来看待社交媒体：你的细分赛道是“行业”，而视频表现形式才是“市场”。你真正的竞争对手，是所有采用同一种形式的视频（比如所有“离了它我活不了的 3 个 App”图文轮播）。所以突破口在于：找到一种用户明显爱看、但还没多少账号在做的视频形式。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The way you spot one is outliers. A video with 1,000,000 views from an account with 10,000,000 followers tells you nothing. 1,000,000 views from an account with 1,000 followers tells you the format did the work.</p></div>
+        <div class="col zh"><p>发现这种形式的方法就是找“异常值（outliers）”。一个拥有 1000 万粉丝的大号发了条 100 万播放的视频，说明不了任何问题；但一个只有 1000 粉丝的小号发了条 100 万播放的视频，说明是“形式本身”立了大功。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>So every Monday, pull the top videos in your niche. Apify has a TikTok scraper, and it has an MCP server now, so your agent can run it for you. f</p></div>
+        <div class="col zh"><p>所以每周一，把你所在赛道的热门视频全拉下来。Apify 有现成的 TikTok 爬虫，而且现在也提供了 MCP 服务，直接让你的 Agent 定时跑就行。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The prompt:</p></div>
+        <div class="col zh"><p>提示词如下：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Use Apify&#x27;s TikTok scraper to collect about 100 videos for [niche keywords] posted in the last 7 days. Check each post date yourself, because the search filter isn&#x27;t always applied.<br/>For each video get the views, likes, saves, shares and caption, plus the account&#x27;s follower count. Look up the profile if the follower count is missing.<br/>Find the outliers, meaning videos with far more views than the account has followers.<br/>Group them by format and tell me which formats show up more than once from small accounts.<br/>For each format, describe the first frame, the first 3 seconds and why you think it held people.<br/>Then write 10 hooks for our app in those formats, each built on 1 complaint from complaints.md.<br/>Write them the way a person texts a friend.</p></div>
+        <div class="col zh"><p>使用 Apify 的 TikTok 爬虫，抓取最近 7 天内包含 [赛道关键词] 的约 100 条视频。务必亲自核对每条视频的发布日期，因为平台的搜索时间筛选并不总是准确。<br/>获取每条视频的播放量、点赞、收藏、转发、文案，以及发布账号的粉丝数（如果缺失就去查主页补全）。<br/>找出异常值，也就是播放量远高于账号粉丝数的视频。<br/>按视频形式分组，告诉我哪些形式在多个小账号上反复奏效。<br/>针对每种有效形式，拆解它的首帧画面、前 3 秒钩子，以及你认为它能留住观众的原因。<br/>然后套用这些形式，为我们的 App 写 10 个开场钩子，每个钩子都必须基于 complaints.md 里的一条真实吐槽。<br/>用“给朋友发微信”的口吻来写，别像广告。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then test the formats it finds, and there are plenty to try. The 3 slide slideshow from part 2 is the cheapest. You can also do a screen recording with your voice over it, a person on camera reacting to the problem, or a side by side where the old way takes 6 taps and yours takes 2. Reading real complaints out loud and then showing the fix works for some apps, and so does the plain &quot;I built this because I was annoyed&quot; story. I&#x27;d try all of them before deciding what kind of account you are.</p></div>
+        <div class="col zh"><p>接下来把挖出来的形式挨个测试，可试的套路很多：第 2 步提到的 3 页图文轮播成本最低；也可以录屏加真人口播、真人出镜吐槽痛点、或者左右分屏对比（老方法点 6 下 vs 你的只要点 2 下）。直接把真实差评大声念出来再亮出解决方案，或者朴实地讲一个“我因为实在受不了才自己做了这个”的故事，对很多 App 都非常管用。在确定自己适合哪种风格之前，先全部试一遍。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I like the 80/20 rule here. About 80 percent of what you post should be formats that are already working for someone in your niche, and 20 percent should be your own experiments. If you try to be original on every post, it takes much longer to find out what works.</p></div>
+        <div class="col zh"><p>这里我推崇 80/20 法则：大约 80% 的内容直接套用赛道里已被验证有效 Form，20% 留给自己做原创实验。如果你每条视频都想憋大招搞原创，找到有效套路的速度会慢得多。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Post 3 a day if you can. The Scratch AI team was posting 10 to 20 slideshows a day across a couple of accounts, by hand. Most of yours will go nowhere, which is normal.</p></div>
+        <div class="col zh"><p>条件允许的话每天发 3 条。Scratch AI 团队当年用几个账号纯手动每天发 10 到 20 条图文轮播。你发的大多数内容石沉大海很正常。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Here’s how I’d know I had fit. The same format works 3 times in a row. People in the comments ask what the app is. And trial starts move on the days those videos go out. If the views are there and the trials aren’t, you found something entertaining that doesn’t sell your app, and you keep looking.</p></div>
+        <div class="col zh"><p>我判断跑通“内容形式契合度”的标准有三条：同一种形式连续奏效 3 次；评论区有人追问这是什么 App；视频发出的当天试用转化明显抬头。如果只有播放量没有试用，说明你拍出了好玩的娱乐视频，但它卖不动你的产品，继续换方向找。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Keep score in a file. I’d call it formats.md and have the agent update it every day with the hook, the format, the views, the saves and the installs. After a month you’ll have a record of what works for your app specifically, which no course can give you.</p></div>
+        <div class="col zh"><p>用一个文件记分。我把它叫 formats.md，让 Agent 每天更新每条视频的钩子、形式、播放量、收藏数和安装量。一个月后，你手里就有了一份专属于你这款 App 的实战数据资产——这是任何课程都教不了你的。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Also keep your app’s name and logo out of the first second. Show the problem or the result first. If people want it, they’ll ask.</p></div>
+        <div class="col zh"><p>另外，前 1 秒千万别露出 App 名字和 Logo。先把痛点或结果甩在脸上，人们如果想要，自然会在评论区问。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Hand the format to creators</p></div>
+        <div class="col zh"><p>把跑通的形式交给创作者矩阵</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Once a format works, I’d stop making every video myself and get other people to make that exact video.</p></div>
+        <div class="col zh"><p>一旦某个形式跑通，我就会停掉自己一条条拍，转而找别人来批量复刻这个完全相同的套路。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Find 10 small creators who already post in your niche. Pay each one a small monthly base plus a bonus for every 100,000 views, and have each of them start a fresh account that only posts about your app.</p></div>
+        <div class="col zh"><p>找 10 个已经在你这个细分领域发视频的小创作者。给每人一笔小额月度底薪，加上每 10 万播放的阶梯奖金，并让他们每人专门新开一个只发你家 App 内容的新号。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I know the fresh account part sounds odd. Victor’s team at Composio got over 350,000,000 views in 6 months this way, from more than 100 creators posting over 20,000 videos, at around a dollar per 1,000 views. Their creators post 1 to 3 times a day on brand new accounts and get paid from $30 a video up to $2,500 when one takes off.</p></div>
+        <div class="col zh"><p>我知道“开新号”听起来有点反直觉。但 Victor 在 Composio 的团队就是靠这招，用 100 多位创作者在 6 个月内发了 2 万多条视频，拿下了超过 3.5 亿次播放，千次播放成本只有约 1 美元。他们的创作者每天在新号上发 1 到 3 条，单条报酬从 30 美元到爆款后的 2500 美元不等。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>He explained it like this. Most creators miss most of the time. If each one hits on 1 video in 10, 100 of them still give you 10 hits on the same format.</p></div>
+        <div class="col zh"><p>他的解释一针见血：大多数创作者大多数时候都会失手。但如果每人 10 条里能爆 1 条，100 个创作者就能在同一个形式下给你产出 10 个大爆款。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You don’t need famous people for this. Coconote, an AI note taking app, reportedly got to 1,000,000 dollars a year in 4 months with about 30 regular people posting for them and no paid ads.</p></div>
+        <div class="col zh"><p>做这件事不需要找大网红。AI 笔记应用 Coconote 据称只靠大约 30 个普通人帮他们发视频、零付费广告，就在 4 个月内做到了 100 万美元年经常性收入（ARR）。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Before anyone films, I’d put a few things in the agreement. Bonuses are tied to views you can verify with a screenshot of their analytics. There’s a monthly cap, so one freak video doesn’t empty your account before any of those viewers have paid you. And you get permission up front to run their posts as ads, which you’ll need in a minute.</p></div>
+        <div class="col zh"><p>开拍前，我会在协议里写清楚几条：奖金必须凭后台数据截图核验播放量；设置每月奖金上限，免得一条意外爆款在观众还没付费前就把你的账户掏空；并且提前拿到素材授权，允许你把他们的帖子直接拿来投广告——等下马上用得上。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>To keep creators from burning out, have them film 1 clean 15 second body that shows the app, and 6 or 8 different 3 second openings to put in front of it. That’s 8 videos from 1 shoot, and the opening is the part you’re testing anyway.</p></div>
+        <div class="col zh"><p>为了防止创作者拍到精疲力竭，让他们每次只拍 1 段干净的 15 秒核心演示视频，再搭配拍 6 到 8 个不同的 3 秒开头钩子拼在前面。拍一次就能剪出 8 条视频，而开头本来就是你唯一需要测试的变量。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>AI actors come last. Arcads and HeyGen can turn a winning script into 50 versions in other faces and other languages, and that works well once a real person has proven the hook. I wouldn’t start with them, because you’d be multiplying a script nobody has proven yet. Postiz will schedule all of it across accounts.</p></div>
+        <div class="col zh"><p>AI 数字人放在最后一步。Arcads 和 HeyGen 可以把一条已经被真人验证跑通的脚本，批量换成 50 张不同面孔、不同语言的版本——一旦真人先验证了钩子，这招威力巨大。但别一上来就用 AI 数字人，否则你只是在批量放大一条根本没被验证过的脚本。全平台定时分发可以用 Postiz 统一调度。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Label realistic AI video, because TikTok requires it, and have creators mark paid posts as paid. An account that gets taken down takes every video with it.</p></div>
+        <div class="col zh"><p>如果用了逼真的 AI 视频，务必按 TikTok 规则打上 AI 标注，同时让创作者按要求标注商业合作。一个账号一旦被封，它名下的所有视频都会跟着清零。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Get the App Store page ready for them</p></div>
+        <div class="col zh"><p>把 App Store 页面准备好接住流量</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every one of those videos sends people to the same place. They see the app, open the App Store and type the name, or something close to it. Some people never see a video and just search for what they need.</p></div>
+        <div class="col zh"><p>所有短视频最后都把人引向同一个地方：他们看到 App，打开 App Store，输入名字或相近的词；还有一部分人根本没刷到视频，只是直接搜索自己的需求。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>So your store page has 2 jobs. It has to show up when someone searches, and then it has to make them tap Get.</p></div>
+        <div class="col zh"><p>因此你的商店页面只有两个任务：第一，用户搜的时候能出现；第二，出现后能让他们点击“获取（Get）”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Showing up goes back to part 1. You already found keywords that are easy to rank for in a category that makes money. Put the best one in your title and the next best in your subtitle, and use the keyword field for the rest. Don’t put another app’s name in any of them. Apple treats that as copying, and it can get the app rejected.</p></div>
+        <div class="col zh"><p>“搜得到”要回到第 1 步。你已经找好了吸金品类里容易排上去的关键词：把最好的词放进主标题，次优的放进副标题，剩下的塞进关键词栏。绝不要在任何地方放竞品名字，苹果会直接判定山寨拒审。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Getting the tap comes down to screenshots. People decide from the first 2 or 3, usually without reading the description.</p></div>
+        <div class="col zh"><p>“点下载”全靠应用截图。绝大多数人看前 2 到 3 张截图就做决定了，根本不会去读长篇大论的文字介绍。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Use complaints.md again here. Each screenshot answers 1 complaint, in a few words, in big type.</p></div>
+        <div class="col zh"><p>这里再次请出 complaints.md：每一张截图用特大号字体、寥寥几个字，精准回应一条用户吐槽：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>“No ads.”</p></div>
+        <div class="col zh"><p>“无任何广告。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>“Works offline.”</p></div>
+        <div class="col zh"><p>“支持完全离线。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>“Cancel anytime.”</p></div>
+        <div class="col zh"><p>“随时一键取消。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The person looking at your page probably just came from the app they’re unhappy with. They read 3 screenshots and every one of them is the thing they were annoyed about. You don’t have to mention the other app at all.</p></div>
+        <div class="col zh"><p>点进你页面的人，很可能刚从那个让他们抓狂的老应用退出来。他扫一眼前 3 张截图，每一张都戳中他刚才最烦的点——你甚至根本不需要提竞品的名字。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You don’t have to make these by hand either. fastlane has a tool called snapshot that opens your app on every device size and takes the screenshots for you, and another called frameit that puts them in a device frame with a headline on top. Have your agent set both up once, and after that new screenshots are 1 command.</p></div>
+        <div class="col zh"><p>这些截图也不用手动一张张截。fastlane 旗下有个叫 snapshot 的工具能自动在所有设备尺寸上启动你的 App 并截图，另一个叫 frameit 的工具能自动给截图套上手机壳并加上顶部大标题。让 Agent 一次性配好，以后每次更新截图只需要一行命令：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“Set up fastlane snapshot and frameit for this project.<br/>Take screenshots of these 5 screens on every required device size.<br/>Use these headlines, 1 per screenshot, each answering a complaint from complaints.md: [list].<br/>Then translate the headlines, the subtitle, the description and the keywords into these 10 languages: [list].<br/>Flag any translation you&#x27;re unsure about so I can have a native speaker check it.”</p></div>
+        <div class="col zh"><p>“为本项目配置 fastlane snapshot 和 frameit。<br/>在所有必需的设备尺寸上截取以下 5 个界面的截图。<br/>每张截图使用以下大标题，各自精准回应 complaints.md 中的一条吐槽：[列表]。<br/>然后将大标题、副标题、应用描述和关键词翻译成以下 10 种语言：[列表]。<br/>标出任何你不确定的译文，以便我找母语者校对。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I’d localize early, into about 10 languages. That used to be a real project, and now it’s 1 prompt. Each language is another set of searches you can show up in where far fewer apps are competing.</p></div>
+        <div class="col zh"><p>我会尽早做多语言本地化，先覆盖约 10 种语言。以前这是个大工程，现在只需要一句提示词。每多一种语言，就多了一片竞争小得多的搜索流量池。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then test the page. Apple has a feature called product page optimization that shows different versions of your icon and screenshots to random visitors and tells you which one gets more downloads. Run 1 test at a time and start with the first screenshot.</p></div>
+        <div class="col zh"><p>接着测试页面转化。苹果自带“产品页优化（Product Page Optimization）”功能，可以向随机访客展示不同版本的图标和截图，并告诉你哪一版下载率更高。每次只测 1 个变量，先从第一张截图开始。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There are 2 App Store features I’d use here.</p></div>
+        <div class="col zh"><p>App Store 还有 2 个自带的流量杠杆一定要用好：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The US App Store reads keywords from 10 different language slots. On top of US English, it also looks at Spanish for Mexico, French, Brazilian Portuguese, Korean, Russian, Arabic, Vietnamese and both kinds of Chinese. Each one comes with its own title, subtitle and keyword field. So an app that fills those in has roughly 10 times the room to show up in US searches as an app that only filled in English.</p></div>
+        <div class="col zh"><p>第一，美区 App Store 实际上会索引 10 个不同语言栏位的关键词。除了美式英语外，它还会抓取墨西哥西班牙语、法语、巴西葡萄牙语、韩语、俄语、阿拉伯语、越南语以及简繁中文。每个语言槽都有独立的标题、副标题和关键词栏。把这 10 个槽位都填满的应用，在美区被搜到的曝光机会大约是只填英文应用的 10 倍。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>2 rules if you use it. Words don’t combine across slots, so keep the words of a phrase together in the same one. And someone in the US with their phone set to Spanish will see your Spanish page, so write the big languages properly and save the keyword stuffing for the ones few people in the US read.</p></div>
+        <div class="col zh"><p>用这一招有两条规矩：不同语言槽之间的词不会跨区组合，所以一个短语的词要放在同一个槽位里；另外，手机系统设为西班牙语的美国用户真的会看到你的西语页面，所以大语种要认真写人话，把“塞关键词”留给美区极少人使用的冷门语种槽。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The other one is custom product pages. Apple lets you make up to 70 extra versions of your store page, each with its own screenshots. People used them for ads. Since last year you can also attach keywords to each one, so that version is what shows up when someone searches those words.</p></div>
+        <div class="col zh"><p>第二，自定产品页（Custom Product Pages）。苹果允许你创建最多 70 个不同版本的商店页面，每个版本都有独立截图。过去大家主要拿它配广告用，从去年起苹果允许给每个自定页面单独绑定关键词——也就是说，用户搜什么词，就精准看到对应那一版页面。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Put that together with your complaints file. Someone searches “scanner no ads” and lands on a page where the first screenshot says “No ads.” Someone else searches “offline scanner” and lands on the one that says “Works offline.” It’s the same app, and each person sees the page that answers their own complaint.</p></div>
+        <div class="col zh"><p>把它和你的 complaints.md 结合起来：搜“无广告扫描仪”的人点进来，第一张大图写着“无任何广告”；搜“离线扫描仪”的人点进来，第一张大图写着“支持完全离线”。同一款 App，每个人都看到了精准回应自己痛点的专属页面。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Ratings are the last piece, and they matter for both jobs. Ask for a review right after a win, like you did with the paywall, and never after an error or in the middle of a task. Apple only shows the rating prompt to each person 3 times a year no matter how often you ask, so I’d save it for the moment they’re happiest.</p></div>
+        <div class="col zh"><p>最后一块拼图是评分，它同时影响搜索排名和点击转化。和弹付费墙一样，只在用户刚获得成功时邀请好评，绝不要在报错时或操作到一半时弹框。无论你怎么调用，苹果每年对同一位用户最多只展示 3 次系统评分弹窗，所以一定把机会留给用户最开心的那一刻。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Remember that the app you’re replacing has a rating under 3.5. If yours is sitting at 4.7 right next to it in search, a lot of people will pick yours for that reason alone.</p></div>
+        <div class="col zh"><p>别忘了，你要替代的那个老应用评分低于 3.5 分。在搜索结果里，当你的 4.7 分就紧挨着它的 3.2 分时，光这一项就足以让大量用户直接选你。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Put money behind what already worked</p></div>
+        <div class="col zh"><p>把钱投向已经跑赢的内容</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I wouldn’t spend on ads until a video has won on its own.</p></div>
+        <div class="col zh"><p>在一条视频靠自然流量跑赢之前，我一分钱广告费都不会花。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When one does, use TikTok Spark Ads. The creator gives you a code for that post, and you run their actual video as the ad, from their account, with all the likes and comments going to the original.</p></div>
+        <div class="col zh"><p>一旦某条自然爆了，就用 TikTok Spark Ads：创作者给你那条帖子的授权码，你直接用他的原视频、从他的账号投广告，所有的点赞和评论还会继续沉淀在原视频上。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Paid is also where a fleet helps the most. The top mobile game studios test 3,000 to 5,000 video ads a month and have whole buildings of people making them. The heyyyy team launches about 3,000 a month with 3 people, because an agent department writes, makes and tests them.</p></div>
+        <div class="col zh"><p>付费投放也是 Agent 舰队最能大显身手的环节。顶级手游大厂每月会测试 3000 到 5000 条视频广告，养着整栋楼的人来做素材；而 heyyyy 团队只用 3 个人每月就能上线约 3000 条广告，全靠一个 Agent 部门包办脚本撰写、素材制作与测试。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>To start, go back to the Meta Ad Library. Pull your competitors’ ads, and ads from categories next to yours, and give them to your agent.</p></div>
+        <div class="col zh"><p>起步时，回到第 1 步保存的 Meta Ad Library 竞品广告，把同赛道和相邻赛道的广告全丢给 Agent：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“Here are 40 ads from apps in and around our category, saved from the Meta Ad Library.<br/>Tell me why each one works: the first second, the promise, who it&#x27;s talking to.<br/>Then act as a panel of 5 judges who are our customer. Our customer is [describe 1 real person from complaints.md].<br/>Write 20 new ad ideas for our app, have the panel score each one, and give me the top 5 with the reasons.”</p></div>
+        <div class="col zh"><p>“这里有 40 条从 Meta Ad Library 存下来的同品类及相邻品类应用广告。<br/>告诉我每一条为什么有效：第 1 秒画面、核心承诺，以及它在对谁说话。<br/>接着扮演由 5 位目标用户组成的评审团。我们的目标用户是 [从 complaints.md 中描述 1 位真实用户]。<br/>为我们的 App 写出 20 个新广告创意，让评审团逐一打分，把排名前 5 的创意及理由交给我。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The first batch will be bad. You run them with a small budget, tell the agent which ones worked and why, and they get better.</p></div>
+        <div class="col zh"><p>第一批点子大概率很烂。用小预算跑一轮，告诉 Agent 哪些赢了、为什么赢，它就会越改越准。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A few more things I’d set up at this stage. Give every creator their own Apple offer code, so you can see who brings people who pay, which is often a different creator from the one with the most views. Run Apple Ads on searches for the app you’re replacing, in its own campaign with a small budget, and point that ad at the custom product page that answers that app’s biggest complaint. And once you’re spending real money every month, add AppsFlyer so you know which video an install came from.</p></div>
+        <div class="col zh"><p>这个阶段我还建议顺手配好三件事：给每位创作者发专属的苹果优惠码（Offer Code），这样你能看清到底谁带来了真正付钱的人（往往和播放量最高的人不是同一个）；针对竞品名字单独建一个小预算 Apple Ads 广告组，落地页直接指向回应它最大痛点的自定产品页；等每月广告费花到一定规模后，接入 AppsFlyer 归因，看清每一次安装究竟来自哪一条视频。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Build a way in from the web</p></div>
+        <div class="col zh"><p>从网页端建一条引流入口</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The last step is a quiz. Build a short one in Framer that asks 3 or 4 questions about the person’s problem, shows them a result, and offers the subscription right there on the web. Then send them to the app, already subscribed.</p></div>
+        <div class="col zh"><p>最后一步是一个评测问卷落地页（Quiz Funnel）。用 Framer 搭一个简短问卷，问用户 3 到 4 个关于痛点的问题，展示定制化结果，然后直接在网页上提供订阅购买，付完费再把已订阅的用户导进 App。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A quiz warms someone up in a way an App Store page can’t. And in the US, a subscription sold on your own site only costs you card processing fees, where Apple takes 15 to 30 percent of one sold in the app. The rules on this keep moving, so I’d treat the savings as a bonus, and I’d keep the same subscription available inside the app, because Apple generally expects that.</p></div>
+        <div class="col zh"><p>网页问卷对用户的心理铺垫效果，是冷冰冰的 App Store 页面比不了的。而且在美国，自有网页端成交的订阅只需支付银行卡通道费，而在 App 内成交苹果要抽走 15% 到 30%。相关规则一直在变动，所以我建议把省下的抽成当成额外红利，同时在 App 内依然保留同等订阅入口（毕竟苹果通常对此有要求）。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>After launch: turn the fleet into departments</h2></div>
+        <div class="col zh"><h2>上线之后：把舰队升级为“Agent 部门”</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Everything in part 6 is a lot of work for 1 person. Scraping videos every Monday, writing hooks every day, answering reviews, watching the numbers, updating screenshots. A lot of solo apps stall here because the founder runs out of energy.</p></div>
+        <div class="col zh"><p>第 6 步里的每一件事，让 1 个人全包都非常累：每周一爬视频、每天写钩子、回评论、盯数据、更新截图。很多独立开发者的产品都在这里熄火，因为创始人精力耗尽了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>This is the part I’d copy straight from Kenshi’s team. 3 people run heyyyy with 9 agent departments. Customer support is one. Another watches product numbers. One makes and tests about 3,000 ads a month. The others check product quality, run marketing campaigns, manage creators, handle SEO and App Store search, and watch what the AI models cost. The ninth has 1 job, which is building new departments. They all live in Slack, 1 channel each, and the team messages them the way you’d message a coworker. It costs them about $1,700 a day in models, and they figure that buys the work of close to 60 people.</p></div>
+        <div class="col zh"><p>这一部分我建议直接抄 Kenshi 团队的作业：heyyyy 用 3 个人管理着 9 个 Agent 部门——客服部、产品数据部、每月制作并测试约 3000 条广告的投放部，还有负责产品质检、营销活动、创作者管理、SEO/ASO 搜索优化、AI 模型成本监控的部门；第 9 个部门只有 1 个任务，就是负责创建新的 Agent 部门。它们全驻扎在 Slack 里，每个部门一个频道，团队像在群里找同事一样给它们派活。他们每天花在模型上的费用约 1700 美元，但换算下来相当于买了近 60 个全职员工的产出。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A department is 5 things. It has skills, which are written instructions for its jobs. It has memory. It has a way to get better from feedback. It has a model picked for the work, since some are better at writing and some at code. And it has a schedule, so it does things without being asked.</p></div>
+        <div class="col zh"><p>一个“Agent 部门”由 5 样东西组成：技能（完成工作的书面指南）、记忆（memory）、从反馈中进化的机制、为该工种挑选的模型（有的擅长写文案，有的擅长写代码），以及定时日程（schedule，不用你催就会按时干活）。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Memory is the one I’d spend the most time on, because a department can’t improve without it. Keep it as plain text files in 3 piles. Facts that get loaded every time. A logbook of what was already done. And lessons, meaning every time it got something wrong and what it learned. You don’t have to design this from scratch. Point your agent at gbrain, an open source memory project by Garry Tan, and ask what to take from it.</p></div>
+        <div class="col zh"><p>其中“记忆”是我最愿意花时间打磨的，因为没有记忆，部门就无法越做越好。用纯文本文件分 3 堆存放即可：每次启动必读的“事实库（facts）”、记录做过什么的“工作日志（logbook）”，以及每次犯错后总结出的“经验教训（lessons）”。你不用从零设计这套结构，直接让你的 Agent 去参考 Garry Tan 开源的记忆项目 gbrain，看看能借鉴什么。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Give the departments 1 shared memory and they can use each other’s work. The content department can read what support is hearing before it writes a hook. They’ll also disagree sometimes, because 2 of them were looking at different numbers, and you’ll have to say which source is the right one.</p></div>
+        <div class="col zh"><p>给所有部门配 1 份共享记忆，它们就能互相调用彼此的成果：内容部在写钩子前，能先读到客服部今天刚听到的用户原话。有时两个部门也会因为看的数据口径不同而打架，这时就需要你出面拍板以哪个数据源为准。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You don’t need 9. The scout, the researcher, the builder and the tester mostly go quiet after launch, so for a new app I’d keep 3 departments running.</p></div>
+        <div class="col zh"><p>你一开始不需要 9 个部门。侦察兵、研究员、开发者和测试员在上线后大多会进入静默期，所以对于一款新应用，我建议先常驻运行 3 个部门：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>One reads everything customers say. Every morning it pulls new App Store reviews, TestFlight feedback and crash reports, adds anything new to complaints.md, and drafts replies for you to approve.</p></div>
+        <div class="col zh"><p>第一个是“客户部”：每天早上自动拉取新的 App Store 评论、TestFlight 反馈和崩溃报告，把新问题追加进 complaints.md，并起草好回复等你审批。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>One handles content. It runs the Monday scrape, writes the day’s hooks, builds the slideshows, and updates formats.md with what happened to yesterday’s posts.</p></div>
+        <div class="col zh"><p>第二个是“内容部”：每周一自动跑热门视频抓取，每天写出当天的钩子、做好图文轮播，并用昨天帖子的数据更新 formats.md。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And one looks after the store. It watches where you rank for your keywords, suggests new screenshots and custom pages, and gets each release ready so all you do is press submit.</p></div>
+        <div class="col zh"><p>第三个是“商店运营部”：盯着你的关键词排名变化，提出新的截图和自定产品页建议，并把每个新版本打包准备好，你只需要点一下提交。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>This is the prompt I’d use to create each one. It interviews you first, because most of the time you don’t know exactly what you want until someone asks.</p></div>
+        <div class="col zh"><p>下面是我用来创建每个部门的提示词。它会先反过来采访你，因为大多数时候在别人发问前，你自己也说不清到底想要什么：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“I want to create a new agent department for my app. Interview me first, 1 question at a time, until you can write its spec. Cover:<br/><br/>1. Its mission, in 1 sentence.<br/>2. What it&#x27;s responsible for, and what it should leave alone.<br/>3. The specific tasks it does.<br/>4. Where its information comes from, and which source wins when 2 disagree.<br/>5. The tools it needs.<br/>6. How it makes decisions.<br/>7. Its guardrails: what it can do alone, and what has to be a draft for me.<br/>8. What it does on a schedule.<br/>9. How we&#x27;ll know it&#x27;s doing a good job, and how it learns from my feedback.<br/><br/>Then write the spec, create a memory folder with 3 files (facts, logbook, lessons), and run its first task as a draft.”</p></div>
+        <div class="col zh"><p>“我想为我的 App 创建一个新的 Agent 部门。请先采访我，每次只问 1 个问题，直到你掌握足够信息写出它的完整规范。采访需涵盖：<br/><br/>1. 一句话概括它的核心使命。<br/>2. 它负责什么，以及哪些事绝对不要插手。<br/>3. 它具体执行哪些日常任务。<br/>4. 它的信息来源是什么；当两个信源打架时以哪方为准。<br/>5. 它需要用到哪些工具。<br/>6. 它如何做决策。<br/>7. 它的安全护栏：哪些事可以自主完成，哪些事必须做成草稿等我审批。<br/>8. 它按什么日程定时运行。<br/>9. 我们如何判断它干得好不好，以及它如何从我的反馈中学习进化。<br/><br/>采访完成后写出规范文档，创建包含 3 个文件（facts、logbook、lessons）的记忆文件夹，并把它的第一项任务跑成草稿给我看。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Expect the work to be bad at the start. The fix is feedback that says why something is wrong and the principle behind it, the way you’d coach a person. On the heyyyy team it took about 6 rounds to get passable work, and about 20 before a department was better than they were at its narrow job.</p></div>
+        <div class="col zh"><p>做好心理准备，刚开始它们的产出一定很烂。修正方法就是像带新人一样，告诉它哪里错了以及背后的原则。heyyyy 团队大概磨合了 6 轮才拿到勉强能用的产出，磨合到第 20 轮左右，部门在各自细分任务上的表现就已经超过了人类自己。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Start with you checking every step, and remove the checks 1 at a time as a department earns trust. I’d always keep a check on anything that publishes or spends money.</p></div>
+        <div class="col zh"><p>起步时每一步都由你亲自把关，随着部门赢得信任，再逐个取消人工审核关卡。但任何涉及“公开发布”或“花钱”的动作，我永远会保留人工审批。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For 1 person, I think the day looks like this. You spend 20 minutes in the morning reading what the 3 departments drafted overnight. You approve some, correct some and tell them why. Then you spend the rest of your time on what they can’t do, which is talking to customers and deciding what the app should be.</p></div>
+        <div class="col zh"><p>对于 1 个人的日常，我理想中的一天是这样的：早上花 20 分钟看完 3 个部门连夜起草好的工作成果，批准一部分、批改一部分并告诉它们原因；剩下的整天时间，全用来做 Agent 替代不了的事——和真实用户聊天，以及决定这款 App 未来该长成什么样。</p></div>
+      </div>
+      <div class="media-block"><img src="gregisenberg-80m-ios-app-assets/2134006571982065664.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>You won’t be spending $1,700 a day obviously lol. Start on the subscription you already pay for.</p></div>
+        <div class="col zh"><p>当然了，你显然不用像他们那样每天烧 1700 美元（笑），直接用你已经在付钱的 AI 订阅起步就行。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The agents are an amplifier. They’re great at running the play and improving it a little every day, and they still need someone with taste and an opinion about where to win.</p></div>
+        <div class="col zh"><p>Agent 是放大器。它们极擅长把既定打法天天执行下去并每天微调优化，但背后依然需要一个有审美、有主见的人，来决定到底要在哪里打赢。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Starting</h2></div>
+        <div class="col zh"><h2>现在就开始</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If you want 1 place to start, paste this into Claude, ChatGPT or Gemini in an empty folder. It works best with this whole guide pasted in above it.</p></div>
+        <div class="col zh"><p>如果你想要一个最省事的起点，打开一个空文件夹，把下面这段话粘给 Claude、ChatGPT 或 Gemini（把整篇指南粘在它上面一起喂给它效果最佳）：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>“I want to find, build and grow an iOS app. I&#x27;m not an engineer. Act as my partner and take me through these steps 1 at a time. Don&#x27;t move to the next step until I say so.<br/><br/>0. Setup: check that Xcode&#x27;s MCP bridge, XcodeBuildMCP and Maestro are connected, and that the SwiftUI Pro skill is installed. Give me the exact command for anything missing. Create AGENTS.md and an agents/ folder with 1 brief per job: scout, researcher, builder, tester, pricing, growth.<br/><br/>1. Find: ask whether I&#x27;m starting from an idea (I&#x27;ll bring one from ideabrowser.com or a similar website) or from an existing app (tell me what to export from Appfigures or Sensor Tower). Shortlist options with real revenue, a rating under 3.5 and no update in 6 months. Tell me which one is probably a trap.<br/><br/>2. Validate: pull reviews for the top apps from the US, UK, Canada and Australia. Cluster the 1 and 2 star reviews into the top 5 complaints with real quotes, note what&#x27;s missing from the 3 star ones, and save it all to complaints.md. Then draft 5 3 slide TikTok slideshows so I can test the hook before we build. Tell me honestly if the idea is too weak.<br/><br/>3. Build: one screen at a time, in SwiftUI with Apple&#x27;s standard controls, each screen answering 1 complaint. Use Apple&#x27;s on device model where it helps, with a fallback for older phones. Add App Intents and an import from the app people are leaving. After every change, run it in the simulator, look at the screenshot, and ask how to make it simpler.<br/><br/>4. Test: one Maestro flow per complaint, on the smallest and largest iPhone. Audit the project for the usual App Review rejections. Help me invite 20 testers.<br/><br/>5. Monetize: annual plan as the default, a paywall right after the first win, and a trial timeline with a reminder the day before billing.<br/><br/>6. Grow: every Monday, find this week&#x27;s outlier videos in our niche and write 10 hooks from complaints.md. Track every post in formats.md until one format works three times in a row, then write the brief I&#x27;d give creators. Also write the App Store page with one screenshot per complaint, fill in the extra US language slots, and propose three custom product pages tied to our keywords.<br/><br/>7. After launch: interview me to set up three agent departments (customers, content, store), each with its own memory folder.<br/><br/>At every step, tell me what you did, what you&#x27;re unsure about, and what you need from me. Never use another app&#x27;s name, design or branding. Never delete files, spend money or submit anything to Apple without asking.<br/><br/>Start with step 0.”</p></div>
+        <div class="col zh"><p>“我想发现、打造并增长一款 iOS 应用。我不是工程师。请作为我的搭档，带我一步一步走完下面这些步骤。在我说继续之前，不要擅自跳到下一步。<br/><br/>0. 环境配置：检查 Xcode 的 MCP 桥接、XcodeBuildMCP 和 Maestro 是否已连接，以及 SwiftUI Pro 技能是否已安装。如有缺失，给我准确的终端安装命令。创建 AGENTS.md 和 agents/ 文件夹，并为每个岗位建一份说明书：scout、researcher、builder、tester、pricing、growth。<br/><br/>1. 找机会：问我是从某个创意出发（我会从 ideabrowser.com 或类似网站找），还是从现有应用出发（告诉我该从 Appfigures 或 Sensor Tower 导出什么数据）。帮我筛选出有真实收入、评分低于 3.5 且超过 6 个月未更新的候选标的，并告诉我哪个选项最可能是个陷阱。<br/><br/>2. 需求验证：抓取美区、英区、加区和澳区头部竞品的评论。将 1 星和 2 星差评聚类为前 5 大吐槽并附上真实原话，记录 3 星评论里提到的缺失功能，全部存入 complaints.md。接着起草 5 条 3 页式 TikTok 图文轮播，让我能在写代码前先测试钩子。如果这个点子太弱，请坦诚告诉我。<br/><br/>3. 构建开发：一次只做一个界面，使用 SwiftUI 和苹果标准原生控件，每个界面精准回应 1 条吐槽。在有帮助的地方接入苹果端侧模型，并为老机型做好降级兜底。加上 App Intents，并做一个从竞品一键导入的入口。每次改动后在模拟器里运行、查看截图，并自问如何能做得更简洁。<br/><br/>4. 测试审核：针对每条吐槽写一个 Maestro 测试流，在最小和最大尺寸的 iPhone 上运行。按 App Review 常见拒审原因全面审计项目，并帮我邀请 20 位测试用户。<br/><br/>5. 商业变现：将年度方案设为默认，在用户获得第一次胜利后立刻弹出付费墙，清晰展示试用时间线并在扣费前一天发送提醒。<br/><br/>6. 增长推广：每周一找出赛道本周的异常爆款视频，结合 complaints.md 写出 10 个钩子。在 formats.md 中持续追踪每条内容，直到某个形式连续奏效 3 次，然后写出交给创作者的拍摄说明书。同时撰写 App Store 页面文案（每张截图对应一条吐槽），填满美区额外的多语言关键词槽位，并结合关键词规划 3 个自定产品页。<br/><br/>7. 上线运营：逐一采访我，帮我搭建 3 个 Agent 部门（客户、内容、商店），每个部门配齐独立的记忆文件夹。<br/><br/>每走一步，都要告诉我你做了什么、对什么不确定、以及需要我做什么。绝不使用其他应用的名称、设计或品牌。未经我允许，绝不删除文件、花钱或向苹果提交任何内容。<br/><br/>现在从第 0 步开始。”</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Before you go</h2></div>
+        <div class="col zh"><h2>临别前的几句心里话</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I started this by saying the 1 person app company is here, and I believe it. I also want to be honest about what that means.</p></div>
+        <div class="col zh"><p>我在文章开头说“一人 App 公司时代已经到来”，我真心这么认为；但我也想诚实地聊聊这句话背后的真正含义。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Many of us probably won’t build an $80 million app.. The team that did it had spent more than a decade making mobile games, and the agents amplified what they already knew.</p></div>
+        <div class="col zh"><p>我们大多数人大概造不出年入 8000 万美元的应用。做到那个成绩的团队在手游行业摸爬滚打了十多年，AI Agent 只是把他们原本就具备的功力成倍放大了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I wrote this guide because I kept seeing numbers like that without the setup behind them. Now you’ve seen the setup, and it’s kinda ordinary. It’s a folder, six briefs and a file full of customer complaints.</p></div>
+        <div class="col zh"><p>我之所以写这篇指南，是因为我总看到各种惊人的收入数字，却很少有人把背后的真实工作流摊开来讲。现在你看到全貌了——其实挺朴实的：无非就是 1 个文件夹、6 份简短说明书，以及 1 份写满用户吐槽的文件。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What changed is how cheap it is to try. Not long ago, finding out an idea was bad cost you months and a developer. Now it costs a couple of weekends and a subscription you already pay for. You can be wrong five times in a year and still be around for the sixth.</p></div>
+        <div class="col zh"><p>真正改变游戏规则的，是“试错成本”暴跌了。不久之前，验证一个点子是否靠谱要花掉你几个月时间和一个工程师的薪水；现在，只需要一两个周末，加上你本来就在付钱的 AI 订阅。就算一年看走眼五次，第六次你依然还在牌桌上。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And a good outcome doesn’t have to be huge. Two thousand people paying fifty dollars a year is a hundred thousand dollars before Apple’s cut, from an app you run with a few agents and twenty minutes each morning. I think that’s a great business, and a lot more people can get there now.</p></div>
+        <div class="col zh"><p>而且一个好结果未必非得是天文数字。如果有 2000 个人每年付你 50 美元，扣除苹果抽成前就是 10 万美元年收入——而打理这样一款应用，你只需要几个 Agent 和每天早上的 20 分钟。我认为这是一门非常棒的生意，而现在有能力够到它的人比以往多得多。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The agents will read the reviews, write the code and post three videos a day. You still have to pick a problem you care about and show them what good looks like. I think that’s the fun part anyway.</p></div>
+        <div class="col zh"><p>Agent 会替你读评论、写代码、每天发三条视频；但你依然得亲自挑一个你在乎的问题，并示范给它们看什么叫“好作品”。说到底，我觉得这本来就是创业最好玩的部分。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Welcome to the golden age of iOS apps, because now anyone can build one.</p></div>
+        <div class="col zh"><p>欢迎来到 iOS 应用的黄金时代——因为现在，任何人都能亲手造出一款。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Call me crazy, but I&#x27;d say it&#x27;s a worthwhile thing to do on the holidays.</p></div>
+        <div class="col zh"><p>哪怕你觉得我疯了，我也觉得趁着假期干这件事非常值得。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Enjoy.</p></div>
+        <div class="col zh"><p>祝你玩得开心。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I&#x27;m rooting for you,</p></div>
+        <div class="col zh"><p>我为你加油，</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Greg Isenberg</p></div>
+        <div class="col zh"><p>Greg Isenberg</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Host of <a href="https://x.com/startupideaspod" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">@startupideaspod</a>. I write at <a href="https://gregisenberg.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">gregisenberg.com</a>.</p></div>
+        <div class="col zh"><p>@startupideaspod 播客主理人，我在 gregisenberg.com 写作。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If you want help with any of this:</p></div>
+        <div class="col zh"><p>如果你在其中任何一步需要帮手：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><a href="https://latecheckout.agency" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">LCA </a>- is the agency I co-founded. We build AI native products, agents, deploy agents at your company and build mobile apps that chart.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>LCA —— 我联合创立的机构。我们打造 AI 原生产品与 Agent，帮助企业部署 Agent，也打造能冲上榜单的移动应用。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><a href="https://boringmarketing.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">BoringMarketing.com</a> is forward deployed marketing, for when the app is built and you need distribution.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>BoringMarketing.com —— 前线嵌入式营销服务，专治“应用做好了、现在急需分发增长”。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p><a href="https://ideabrowser.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Ideabrowser.com</a> it’s free to get startup ideas idea a day there to get creative juices flowing.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>Ideabrowser.com —— 每天免费提供一个基于真实痛点的创业点子，帮你激发灵感。</p></div></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>If you&#x27;ve made it to the end, wow, that was long, and it tells me you&#x27;re one of the few who&#x27;s actually going to do this. Go build it!</h2></div>
+        <div class="col zh"><h2>如果你竟然读到了最后——哇，这真的超长，而这也说明你是极少数真正会动手去做的人之一。去造出来吧！</h2></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留全部 9 张原文配图 · 依据 Greg Isenberg 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
+

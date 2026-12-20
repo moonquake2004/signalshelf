@@ -15,6 +15,7 @@
 
 | 标题 | 作者 | 发布日期 | 在线阅读 |
 | :--- | :--- | :--- | :--- |
+| 2027 年，AI 将迎来 10 倍加速（AI 10X acceleration in 2027） | Elad Gil (`@eladgil`) | 2026-12-17 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/eladgil-ai-10x-2027.html) |
 | 如何用 AI Agent 打造一人 8000 万美元 iOS 应用公司（How to build a 1 person $80M iOS app company with AI agents） | GREG ISENBERG (`@gregisenberg`) | 2026-12-19 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/gregisenberg-80m-ios-app.html) |
 | 我 30 岁了：如果你在 20 多岁感到迷茫，请读这封信（I'm 30. If you feel lost in your 20s, read this） | DAN KOE (`@thedankoe`) | 2026-12-13 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/dankoe-30-lessons.html) |
 | 好文章是如何写出来的（Good writing, with or without an agent） | Addy Osmani (`@addyosmani`) | 2026-12-08 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/addyosmani-good-writing.html) |

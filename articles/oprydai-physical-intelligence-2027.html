@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 年，物理智能的加速到来 | the acceleration of physical intelligence in 2027</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 返回信号书架</a>
+        <span class="brand-tag">中英对照</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="oprydai-physical-intelligence-2027-assets/cover.jpg" alt="Cover illustration" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Mustafa. (@oprydai)</span>
+          <span>发布时间：2026-12-19</span>
+          <a href="https://x.com/oprydai/status/2134217159056425095" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>2027 年，物理智能的加速到来</h1>
+        <p class="title-en">the acceleration of physical intelligence in 2027</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>in 2027, two robotics teams with the same models, the same compute and equally good engineers could leave the lab on friday with the same problem.</p></div>
+        <div class="col zh"><p>2027 年，两支拥有相同模型、相同算力、同样出色工程师的机器人团队，可能会在周五带着同一个难题离开实验室。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>by monday morning, one team has a list of experiments to run. the other has the results.</p></div>
+        <div class="col zh"><p>到了周一早上，一支团队手里是一张待办实验清单，另一支团队手里已经是实验结果。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the difference might come down to who puts the cup back on the table at 2 am.</p></div>
+        <div class="col zh"><p>两者的差距，可能就在于谁能在凌晨两点把那个杯子重新放回桌子上。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i spent part of 2026 building software to generate experience for robots in simulation. i spent another part of it waiting for a 3d printer to arrive in pakistan.</p></div>
+        <div class="col zh"><p>2026 年我花了一部分时间开发在仿真环境里为机器人生成经验的软件，又花了另一部分时间苦苦等待一台寄往巴基斯坦的 3D 打印机到货。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i can change the mass of a robotic arm, move its center of gravity, change the friction at its joints and run the experiment again before i get a reply from the guy shipping me the printer.</p></div>
+        <div class="col zh"><p>在仿真里，我可以修改机械臂的质量、移动它的重心、改变关节摩擦力，并在发货小哥回复我之前就把实验再跑一遍。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>give an ai agent access to my computer and it can try more ideas in an evening than i could in a month.</p></div>
+        <div class="col zh"><p>给一个 AI Agent 接上我的电脑，它一晚上能试完的想法比我一个月还多。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>now give it the keys to a machine shop.</p></div>
+        <div class="col zh"><p>现在，把机加工车间的钥匙交给它。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>how many of those ideas can it prove wrong by morning?</p></div>
+        <div class="col zh"><p>到天亮之前，它能证伪其中多少个想法？</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>the most expensive line of code in robotics</h2></div>
+        <div class="col zh"><h2>机器人领域最昂贵的一行代码</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>env.reset()</p></div>
+        <div class="col zh"><p>env.reset()</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in simulation, this can put the cup back on the table, refill it with water, dry the floor and give you back the gripper you broke on the previous attempt.</p></div>
+        <div class="col zh"><p>在仿真里，这一行代码可以把杯子放回桌上、重新倒满水、擦干地板，还能把上一次尝试时捏碎的夹爪原样赔给你。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in a lab it can be somebody’s afternoon.</p></div>
+        <div class="col zh"><p>而在真实实验室里，这一行代码可能就是一个人的整个下午。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>suppose a robot takes ten seconds to attempt a task and a minute to get ready for another attempt. double the speed of the attempt and you go from about 51 attempts an hour to 55.</p></div>
+        <div class="col zh"><p>假设机器人尝试一次任务要 10 秒，准备下一次尝试（复位）要 1 分钟。把执行速度翻倍，你每小时也只能从约 51 次尝试提升到 55 次。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>leave the robot alone and get the reset down to five seconds. now you get 240.</p></div>
+        <div class="col zh"><p>别管机器人本身，只要把复位时间压缩到 5 秒，每小时就能跑 240 次。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134201314368471040.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>this changes what an engineer can afford to be curious about. give yourself an hour and a budget of 50 trials per idea. at the first bench you have to pick one idea. at the second you can try four and still have time to argue about the results.</p></div>
+        <div class="col zh"><p>这彻底改变了工程师“敢于对什么保持好奇”。给你一小时，每个想法要测 50 次：在第一个实验台上你只能赌一个想法；而在第二个实验台上，你可以测四个，还有时间停下来争论结果。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>one of my bets for 2027 is that some of the biggest gains in robot learning will come from people who are exceptionally good at designing test equipment.</p></div>
+        <div class="col zh"><p>我对 2027 年的赌注之一是：机器人学习领域最大的一部分突破，将来自那些极度擅长设计“测试设备”的人。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>what changed this year</h2></div>
+        <div class="col zh"><h2>这一年究竟发生了什么变化</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>two results from the last few weeks are worth looking at together.</p></div>
+        <div class="col zh"><p>过去几周的两项成果，值得放在一起看。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in november, <a href="https://research.nvidia.com/labs/gear/gr00t-2/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">nvidia reported</a> results on 50 tasks its model had seen humans or other robots perform. the training data contained no examples of the test robot itself doing those jobs.</p></div>
+        <div class="col zh"><p>11 月，英伟达公布了其模型在 50 项任务上的结果——模型之前只见过人类或其他机器人做过这些任务，训练数据里完全没有测试机型自己的示范。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>average success across trials with gr00t 2 went from 40% with no demonstrations on that robot, to 71% with one demonstration per task, to 95% with five.</p></div>
+        <div class="col zh"><p>使用 GR00T 2 时，平均成功率从“零示范”的 40%，跃升到“每任务 1 次示范”的 71%，再到“每任务 5 次示范”的 95%。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the first demonstration is doing an extraordinary amount of work there.</p></div>
+        <div class="col zh"><p>第一次示范在其中发挥了惊人的作用。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134200499507466241.png" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>in december, <a href="https://www.pi.website/download/pi1.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">physical intelligence reported</a> a jump in what it calls the physical task horizon. in eight months it went from 39 seconds for π₀.₇ to 6 minutes and 53 seconds for π₁.</p></div>
+        <div class="col zh"><p>12 月，Physical Intelligence 报告了所谓“物理任务时间跨度（physical task horizon）”的跃升：短短 8 个月内，从 π₀.₇ 的 39 秒提升到了 π₁ 的 6 分 53 秒。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the clock here belongs to an expert human remotely operating the robot. the team estimates the horizon from the point where its fitted task progress curve reaches 50%. a seven-minute horizon tells you very little about whether you can leave the machine alone for seven minutes.</p></div>
+        <div class="col zh"><p>这里的计时标准是专家级人类远程操作机器人完成任务的时间，团队在拟合出的任务进度曲线达到 50% 的位置估算该时间跨度。7 分钟的跨度并不意味着你可以放心地让机器独自干 7 分钟。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>still, consider what happens if both trends hold. a robot arrives knowing enough that you can show it a job a few times, and the amount of work it can carry out from that instruction keeps growing.</p></div>
+        <div class="col zh"><p>尽管如此，试想一下如果这两条趋势同时延续：一台机器人出厂时就已经懂足够多的东西，你只需示范几遍；而它基于这份示范所能连续执行的工作量又在不断拉长。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>at some point the person best equipped to teach the robot becomes the person who already does the job.</p></div>
+        <div class="col zh"><p>到某个时刻，最适合教机器人的那个人，就会变成原本就在干这份活的人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>that has some fairly uncomfortable implications for how we’re going about collecting training data.</p></div>
+        <div class="col zh"><p>这对我们当下收集训练数据的方式，有着相当令人坐立不安的启示。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>a lesson from sialkot</h2></div>
+        <div class="col zh"><h2>来自锡亚尔科特的一课</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>years ago, a group of economists developed a way to waste less material when cutting panels for footballs. they gave the technology to a randomly selected group of manufacturers in sialkot, pakistan.</p></div>
+        <div class="col zh"><p>多年前，一群经济学家发明了一种裁切足球皮块时更省料的方法，并把这项技术交给了巴基斯坦锡亚尔科特随机挑选的一批工厂。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134201211360550912.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>fifteen months later, <a href="https://business.columbia.edu/faculty/research/organizational-barriers-technology-adoption-evidence-soccer-ball-producers" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">adoption was still low</a>.</p></div>
+        <div class="col zh"><p>十五个月后，采用率依然很低。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the factory owner saved material. the cutter, paid by the piece, worked more slowly while learning the new method. the person whose cooperation mattered most stood to earn less.</p></div>
+        <div class="col zh"><p>工厂老板省了材料，但按件计酬的裁剪工在学习新方法期间干活变慢了。最需要他配合的那个人，反而可能赚得更少。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in a second experiment, the researchers offered key workers roughly a month’s pay to demonstrate that they could use the technique in front of the owner. adoption went up significantly.</p></div>
+        <div class="col zh"><p>在第二轮实验中，研究人员向核心工人提供了大约一个月工资的奖励，条件是他们能在老板面前演示自己掌握了这项技术——采用率随即大幅飙升。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>now consider a company asking its best technician to wear a camera for eight hours a day so a robot can learn his job.</p></div>
+        <div class="col zh"><p>现在想象一下，一家公司要求它最顶尖的技师每天戴着摄像头工作 8 小时，好让机器人学走他的手艺。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i think we’re going to rediscover quite a bit of labor economics over the next few years.</p></div>
+        <div class="col zh"><p>我觉得未来几年，我们将不得不重新发现一大堆劳动经济学的老规律。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’d be interested in a robotics company that paid technicians every time a skill they helped develop was successfully deployed at another site. the difficult part would be working out whose contribution made it work. the interesting part would be seeing what people volunteered to teach.</p></div>
+        <div class="col zh"><p>我会很看好这样一家机器人公司：每当一位技师协助教会的一项技能在另一家工厂成功部署，公司就给这位技师发一次分红。难点在于界定究竟是谁的贡献让技能跑通了；有趣的地方在于，到时候大家会争着主动教机器人。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>what a camera misses</h2></div>
+        <div class="col zh"><h2>摄像头漏掉了什么</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>watch somebody put a screw back into a plastic enclosure. they may turn it backwards until they feel a small drop, then start tightening it.</p></div>
+        <div class="col zh"><p>观察一下别人怎么把一颗螺丝拧回塑料外壳里：他们往往会先反转一下，直到指尖感觉到轻轻“落位”的一顿，然后再开始拧紧。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>if you’re learning from video, the most interesting thing in that sequence is almost invisible. the person turns the screw backwards to find out where the existing thread begins.</p></div>
+        <div class="col zh"><p>如果你只靠看视频学，这一连串动作里最关键的细节几乎是隐形的——那个人反转螺丝，是在用触觉探测原有螺纹从哪里开始。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>we do this constantly. give a cable a little tug after plugging it in. lift one corner of a box before committing both hands to it. rock a key in a lock.</p></div>
+        <div class="col zh"><p>我们每时每刻都在这样做：插上电源线后轻轻拽一下；双手搬起箱子前先掀开一角掂掂分量；把钥匙插进锁孔后晃一晃。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>some movements are questions.</p></div>
+        <div class="col zh"><p>有些动作，本质上是在“提问”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i suspect we’re underestimating how much of dexterity consists of knowing which question to ask next, how gently you can ask it and what the answer should feel like.</p></div>
+        <div class="col zh"><p>我怀疑我们严重低估了灵巧操作中有多大比例是关于：接下来该问什么问题、要用多轻的力道去问，以及答案摸起来应该是什么感觉。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>this is why i’m interested in <a href="https://arxiv.org/abs/2606.17055" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">work on robots that react to touch</a>. i want to see what new behaviors a machine discovers once it can deliberately use contact to resolve uncertainty.</p></div>
+        <div class="col zh"><p>这就是为什么我如此关注对触觉做出反应的机器人研究。我想看看，一旦机器学会主动通过接触来消除不确定性，它会发现什么全新的行为。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>the robot has several nervous systems</h2></div>
+        <div class="col zh"><h2>机器人拥有不止一套神经系统</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>when i was building an autonomous drone, i could give it a gps waypoint and spend the rest of my time thinking about where it should go next. the flight controller was busy keeping the thing in the air.</p></div>
+        <div class="col zh"><p>以前我做自主无人机时，我只需要给它一个 GPS 航点，剩下的时间都可以用来思考下一步该去哪儿；飞控系统会负责让它稳稳待在天上。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i find it strange that we’re comfortable with this division of labor in a drone and then spend so much time debating how large a model a humanoid needs to run in its head.</p></div>
+        <div class="col zh"><p>我觉得很奇怪：我们在无人机里如此心安理得地接受这种分工，到了人形机器人身上，却花这么多时间争论它脑袋里该跑一个多大的模型。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>if a glass starts slipping, i’d like the fingers to have some local authority over the matter.</p></div>
+        <div class="col zh"><p>如果一个玻璃杯开始滑落，我希望手指本身就能拥有一定的“现场自治权”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>there’s an interesting hardware business here. imagine buying a robotic hand that knows how to keep hold of an object, can tell you how confident it is in the grasp and has a well-defined way to hand control back to the arm.</p></div>
+        <div class="col zh"><p>这里藏着一门很有意思的硬件生意：想象一下买一只灵巧手，它自己就知道怎么抓稳物体、能告诉你它对当前抓握有多大把握，并且有一套清晰定义的方式把控制权交还给机械臂。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>what exactly should a hand know how to do when you buy it?</p></div>
+        <div class="col zh"><p>一只刚买回来的机械手，到底应该天生会干哪些事？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>how you answer that determines how much of the intelligence in a robot gets sold by the component supplier.</p></div>
+        <div class="col zh"><p>你怎么回答这个问题，决定了机器人里有多少“智能”会被零部件供应商卖掉。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>seven minutes into the demo</h2></div>
+        <div class="col zh"><h2>演示视频的第 7 分钟</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’ve been studying servo motors lately. it has made me a lot more interested in the second half of robotics videos.</p></div>
+        <div class="col zh"><p>最近我在研究伺服电机，这让我对机器人演示视频的“后半段”产生了大得多的兴趣。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in the normal operating range of a typical servo motor, twice the torque takes roughly twice the current. at the same winding resistance, the copper then generates heat at four times the rate.</p></div>
+        <div class="col zh"><p>在典型伺服电机的正常工作范围内，输出两倍扭矩大致需要两倍电流；在相同绕组电阻下，铜线发热功率却会暴涨到原来的四倍。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>a robot can spend a remarkable amount of energy holding perfectly still.</p></div>
+        <div class="col zh"><p>一台机器人光是“一动不动地站稳”，就能消耗掉惊人的能量。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in <a href="https://arxiv.org/abs/2603.01631" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">one experiment this year</a>, a unitree a1 carrying 3 kg hit thermal protection in about seven minutes. the researchers gave the controller information about motor temperatures and trained it to account for thermal limits. the same robot went over 27 minutes without a thermal interruption while following commands about as well.</p></div>
+        <div class="col zh"><p>今年的一项实验中，一台负重 3 公斤的宇树 A1 四足机器人在大约 7 分钟时触发了过热保护。随后研究人员给控制器输入了电机温度信息，训练它在控制时兼顾热极限——同一台机器人在指令跟踪表现几乎不变的情况下，连续跑了超过 27 分钟没有触发过热中断。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134201144092360704.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>that’s one experiment on one quadruped. i’d love to see the equivalent of a fuel economy test for humanoids. identical work, identical payload, an entire shift. count good parts, electricity, cooling time and wear.</p></div>
+        <div class="col zh"><p>那还只是一台四足机器人在单项实验里的表现。我特别想看到人形机器人版的“油耗测试”：相同工作、相同负载、跑完一整个班次，统计合格产出件数、耗电量、冷却停机时间和磨损情况。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i suspect we’d end up with some very different ideas about what an elegant gait looks like.</p></div>
+        <div class="col zh"><p>我猜到了那时候，我们对什么叫“优雅的步态”会有完全不同的看法。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>the most valuable synthetic data might be two nearly identical frames</h2></div>
+        <div class="col zh"><h2>最有价值的合成数据，可能是两张几乎一模一样的画面</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>when i worked on generating synthetic data for robotics, i had to keep two descriptions of the world around.</p></div>
+        <div class="col zh"><p>我在做机器人合成数据生成时，必须同时维护两套对世界的描述。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>one described what was happening inside the physics engine. the other described what the robot could infer from its sensors.</p></div>
+        <div class="col zh"><p>一套描述物理引擎里真实发生的一切；另一套描述机器人通过传感器所能推断出的一切。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>take a connector that’s a millimeter short of engaging its latch. from the overhead camera, it can look identical to a properly seated connector. it might even pass a continuity test.</p></div>
+        <div class="col zh"><p>拿一个离卡扣还差 1 毫米没插到底的连接器来说：从头顶摄像头看下去，它可能和完全插好的连接器长得一模一样，甚至连导通测试都能通过。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>now imagine you have a million labeled images of both states and your model still struggles to tell them apart.</p></div>
+        <div class="col zh"><p>现在假设你手里有一百万张两种状态的标注图片，但你的模型依然很难把它们区分开。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>before training a larger model, i’d want to know whether the distinction survives the camera’s resolution and viewing angle at all.</p></div>
+        <div class="col zh"><p>在急着训练更大的模型之前，我想先知道：这个差异到底能不能穿透摄像头的分辨率和视角限制留存下来？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>one useful output of a simulator would be a list of things your machine has no way of knowing.</p></div>
+        <div class="col zh"><p>仿真器最有用的产出之一，是一张清单——列出“你的机器根本无从得知的事情”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>that list could change where you put a camera, which sensor you buy or the shape of the part itself. you might get more value from the simulation before you train anything.</p></div>
+        <div class="col zh"><p>那张清单可能会改变你把摄像头装在哪里、买哪种传感器，甚至改变零件本身的几何形状。在你开始训练任何模型之前，仿真器或许就已经能创造出更大的价值。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>a world model that knows how to fail</h2></div>
+        <div class="col zh"><h2>一个懂得如何“失败”的世界模型</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>if i deliberately open the gripper too early, does the cup fall?</p></div>
+        <div class="col zh"><p>如果我故意提前张开夹爪，杯子会掉下来吗？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>if the model quietly corrects my grip and finishes the task, it’s edited out the very failure i’m trying to study.</p></div>
+        <div class="col zh"><p>如果模型悄悄帮我纠正了抓握姿势并完成了任务，它就把我最想研究的那个“失败”给抹掉了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>a <a href="https://arxiv.org/abs/2612.11851" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">december preprint called worldtruth</a> sets out 506 ways of inducing failures in manipulation tasks to study this problem.</p></div>
+        <div class="col zh"><p>12 月发表的一篇名为 WorldTruth 的预印本论文，设计了 506 种在操作任务中诱发失败的方式，专门研究这个问题。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’d move the fingers apart a millimeter at a time, then repeat the test with a drop of oil. where does the model say the cup will slip? where does it actually slip?</p></div>
+        <div class="col zh"><p>我会把手指每次张开 1 毫米，然后滴上一滴油再重复实验。模型预测杯子会在哪里滑落？它实际又在哪里滑落？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>that boundary is where i’d spend my next hour on the real robot. if i let another model judge the prediction, how do i know the two models don’t share the same blind spot?</p></div>
+        <div class="col zh"><p>那个临界边界，就是我在真机上接下来一小时最该死磕的地方。如果我让另一个模型来评判预测结果，我怎么知道这两个模型没有犯相同的盲区？</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>three pieces of iron</h2></div>
+        <div class="col zh"><h2>三块铁板</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>how do you make a flat surface if you don’t already have a flat surface to compare it with?</p></div>
+        <div class="col zh"><p>如果你手里还没有一块“标准平面”作为参照，你怎么造出一块绝对平整的表面？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>take two pieces of iron and work them until they fit together. one could be slightly convex and the other slightly concave. they’d fit beautifully.</p></div>
+        <div class="col zh"><p>拿两块铁板互相研磨直到严丝合缝。但完全可能一块略微凸起、另一块略微凹陷，它们贴合得极其完美。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>introduce a third plate. compare all three in pairs, in different orientations, and gradually remove the high spots. now the curvature that let the first two fool you becomes visible.</p></div>
+        <div class="col zh"><p>引入第三块铁板：两两配对、变换角度进行比对，并逐步铲平高点。此时，原本让前两块铁板把你骗过去的弧度就会无所遁形。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134201079193845760.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p><a href="https://collection.sciencemuseumgroup.org.uk/objects/co59390/two-whitworth-surface-plates-6-x-4-in-box" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">this is how early machine tool builders produced accurate reference surfaces</a>.</p></div>
+        <div class="col zh"><p>早期的机床制造师正是用这种方法造出高精度基准平面的。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>what i love about this is that the third comparison exposes an error the first two agree on.</p></div>
+        <div class="col zh"><p>我最喜欢这个方法的点在于：第三个参照的引入，暴露了前两个彼此“达成一致”的错误。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i think about those plates whenever i see a system where one model generates the training data, another learns from it and a third judges the result.</p></div>
+        <div class="col zh"><p>每当我看到一个系统——由一个模型生成训练数据、另一个模型从中学习、第三个模型评判结果——我都会想起这三块铁板。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>where did the third model get its idea of flat?</p></div>
+        <div class="col zh"><p>第三个模型对“平”的概念，又是从哪儿来的？</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>what happens when a coding agent gets a workbench</h2></div>
+        <div class="col zh"><h2>当编程 Agent 拥有了一张工作台</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the first thing i’d put on a coding agent’s workbench is an independent way to check its work. for that connector, a simple pull test could tell the agent what a million images couldn’t.</p></div>
+        <div class="col zh"><p>我会放在编程 Agent 工作台上的第一样东西，是一个独立验证它工作成果的手段。对于前面那个连接器，一次简单的拉力测试，就能告诉 Agent 一百万张图片也告诉不了的真相。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>there’s an early version of this in <a href="https://arxiv.org/abs/2606.19980" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">enpire</a>. the researchers put coding agents in a position to examine how a real robot failed, change the learning software and evaluate the change on hardware. somebody had to engineer a way to restore the scene and check the result of each attempt.</p></div>
+        <div class="col zh"><p>EnPIRE 项目展示了这一幕的早期雏形：研究人员让编程 Agent 检查真实机器人是如何失败的、修改学习软件，再在真机硬件上验证改动。而有人必须先工程化解决“如何复位现场并判定每次尝试成败”的问题。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>there’s that reset again.</p></div>
+        <div class="col zh"><p>又是那个 env.reset()。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in enpire’s pin insertion experiment, one robot working with one coding agent took over 90 minutes to reach a near-perfect success rate. eight robots, each with its own agent, got there in about 40 minutes.</p></div>
+        <div class="col zh"><p>在 EnPIRE 的插销实验里，一台机器人配一个编程 Agent 用了 90 多分钟才达到接近完美的成功率；而八台机器人各配一个 Agent，大约 40 分钟就做到了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the eight agents used more tokens in total. each robot spent a smaller fraction of its time running experiments.</p></div>
+        <div class="col zh"><p>八个 Agent 总共消耗了更多 token，但每台机器人把更少的时间比例浪费在单步试错上。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’d want to know what time the machine shop closes. if it closes at 5, getting a drawing to the machinist at 4:45 instead of 5:15 can buy you an entire day.</p></div>
+        <div class="col zh"><p>我想知道机加工车间几点下班。如果车间 5 点下班，4 点 45 分而不是 5 点 15 分把图纸交到师傅手里，就能为你抢回整整一天。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the experiment i’d like to run is to give an agent a small motor, a dynamometer to measure torque and a fixed electricity budget. give it the freedom to change the controller. see how much useful work it can get out of the motor over a week within the manufacturer’s limits.</p></div>
+        <div class="col zh"><p>我最想跑的一个实验是：给一个 Agent 一台小电机、一台测扭矩的测功机和一份固定的电量预算，放手让它修改控制器——看看一周内它在厂商安全限制内能压榨出多少有用功。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>then give it a 3d printer and let it change the cooling duct.</p></div>
+        <div class="col zh"><p>然后再给它一台 3D 打印机，让它连散热风道都能自己改。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134200987619672064.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>i can give the agent one objective and let it change the code, the electronics or the shape of the duct. how fast it learns now depends on how long it takes to get a measurement i trust.</p></div>
+        <div class="col zh"><p>我可以只给 Agent 一个最终目标，让它自由修改代码、电子电路或风道外形。它学得有多快，如今只取决于我多久能拿到一次“可信的测量结果”。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>the industrialization of experimentation</h2></div>
+        <div class="col zh"><h2>实验的工业化</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>a small <a href="https://pubs.rsc.org/en/content/articlepdf/2026/dd/d5dd00353a" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">automated laboratory called brine</a> tested about 230 different electrolyte formulations in under 20 hours. it could prepare a mixture, measure how well it conducted electricity and use the result to help choose what to try next.</p></div>
+        <div class="col zh"><p>一个叫 Brine 的小型自动化实验室在不到 20 小时内测试了约 230 种不同的电解液配方。它能自动配液、测量导电率，并根据结果决定下一组要试什么。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>conductivity is one property. finding out how a battery ages is a considerably longer commitment.</p></div>
+        <div class="col zh"><p>导电率只是一个指标；搞清楚一块电池如何随时间老化，则需要漫长得多的等待。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i think the financial value of a good early test is going to go up as the cost of generating candidates comes down.</p></div>
+        <div class="col zh"><p>我认为，随着生成候选方案的成本不断暴跌，“一次可靠的早期测试”本身的金融价值会水涨船高。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>if an afternoon’s measurement can reliably predict which cells are worth cycling for the next six months, you’ve effectively expanded the capacity of a battery lab without adding a single test channel.</p></div>
+        <div class="col zh"><p>如果一个下午的测量就能可靠预测哪些电芯值得接下来半年反复充放电，你就相当于在不增加任何一台测试通道的情况下，把整个电池实验室的产能翻倍了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’d expect some of the best businesses in automated science to sell a measurement.</p></div>
+        <div class="col zh"><p>我预计自动化科学领域最赚钱的生意里，有一批卖的将是“测量本身”。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>humanoids and the price of a doorway</h2></div>
+        <div class="col zh"><h2>人形机器人与一扇门框的价格</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the strongest argument for a humanoid is all the money we’ve already spent building a world for people.</p></div>
+        <div class="col zh"><p>支持人形机器人最有力的论据是：我们为了适配“人”的身体，已经在物理世界砸下了海量基建成本。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the strongest argument against putting one at a particular workstation is that sometimes you can move the shelf.</p></div>
+        <div class="col zh"><p>而反对把人形机器人放进某个工位的有力论据是：有时候你直接挪一下货架就行了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p><a href="https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">bmw reports</a> that figure 02 handled over 90,000 sheet metal components during a ten-month deployment in spartanburg. i’d be very interested in what bmw would choose if it were designing that portion of the plant from an empty piece of land.</p></div>
+        <div class="col zh"><p>宝马（BMW）报告称，Figure 02 在斯帕坦堡工厂的十个月部署中搬运了超过 9 万件钣金件。我很好奇：如果宝马是在一片空地上从零设计那块车间，它会怎么选？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>my guess is that the same company could rationally order humanoids for an existing plant and spend millions designing the need for them out of its next one.</p></div>
+        <div class="col zh"><p>我猜，同一家公司完全可能非常理性地一面为老工厂采购人形机器人，一面砸下数百万美元在下一座新工厂里把“需要人形机器人”的理由彻底设计掉。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>there’s also a peculiar possibility that the humanoid is the machine you send in to figure out what the specialized machine should look like. let it work for six months. find the handful of motions it spends most of its time repeating. build a cheaper mechanism for those and move the humanoid to the next messy job.</p></div>
+        <div class="col zh"><p>还有一种奇特的可能性：人形机器人是你派进去“侦察未来专用设备该长什么样”的先遣兵。让它干六个月，找出它最常重复的那几个动作，造一台更便宜的专用机构接管掉，然后把人形机器人调去下一个混乱的新岗位。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>how big is the market for a machine whose job is to work itself out of a job?</p></div>
+        <div class="col zh"><p>一台使命是“让自己失业”的机器，它的市场到底有多大？</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>check the announcement again in six months</h2></div>
+        <div class="col zh"><h2>六个月后再回头看那条公告</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in october 2025, amazon announced blue jay, a system that coordinated multiple robotic arms to handle packages.</p></div>
+        <div class="col zh"><p>2025 年 10 月，亚马逊发布了多臂协同包裹分拣系统 Blue Jay。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>in february 2026, amazon added a short update to the <a href="https://www.aboutamazon.com/news/operations/new-robots-amazon-fulfillment-agentic-ai" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">original announcement</a>. it had stopped using blue jay in operations. parts of the technology would live on.</p></div>
+        <div class="col zh"><p>2026 年 2 月，亚马逊在原公告里悄然追加了一条简短更新：已停止在业务运营中使用 Blue Jay，其中部分技术将在别处延续。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’d read an entire publication devoted to following up on robotics announcements a year later.</p></div>
+        <div class="col zh"><p>如果有一份专门追踪“一年前机器人官宣项目后来怎么样了”的刊物，我肯定每期必读。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>the orders that never get placed</h2></div>
+        <div class="col zh"><h2>那些从来没下出来的订单</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>even if somebody gave me a robotic arm for free, there are hundreds of things i still couldn’t afford to automate.</p></div>
+        <div class="col zh"><p>就算有人白送我一台机械臂，依然有几百件事我还是自动化不起。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>suppose i want to build 500 servo motors. automating the final test saves me a dollar per motor after running costs. i have $500 to spend getting the station working. a custom fixture and a few hours of an engineer’s time could eat the entire budget.</p></div>
+        <div class="col zh"><p>假设我要生产 500 台伺服电机，自动化终检扣除运行成本后每台能省 1 美元，也就是说我的总预算只有 500 美元。光是一个定制夹具和工程师几小时工时，就能把预算烧光。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>give me an order for 500,000 identical motors and i can justify hiring a small engineering team to solve the same problem.</p></div>
+        <div class="col zh"><p>但如果你给我一份 50 万台同款电机的订单，我就能理直气壮地雇一个小工程团队来搞定同一件事。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>now suppose the first station costs $5,000 to set up, but it can learn to test each subsequent motor design for $100. suddenly it matters a great deal whether i know 20 other people who also want 500 motors.</p></div>
+        <div class="col zh"><p>现在假设第一套测试工位需要 5000 美元搭建，但学会测试后续每一款新电机只需要 100 美元——突然之间，我认不认识另外 20 个同样只想做 500 台电机的人，就变得至关重要了。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134200881457631232.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>i think cheaper robotics could make it easier to start a hardware company and simultaneously concentrate production in the hands of a few very good contract manufacturers.</p></div>
+        <div class="col zh"><p>我认为更便宜的机器人一方面会让创立一家硬件公司变得更容易，另一方面又会把生产进一步集中在少数极优秀的代工厂手里。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>if i were trying to estimate the size of that market, i’d ask a factory for the last 100 orders it declined to quote.</p></div>
+        <div class="col zh"><p>如果我要估算这个市场的规模，我会直接问一家工厂：“把你们最近 100 笔因为太小而懒得报价的订单拿给我看看。”</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>china may benefit twice</h2></div>
+        <div class="col zh"><h2>中国可能会赢两次</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>china installed <a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">354,000 industrial robots in 2025</a>, about 59% of the world total.</p></div>
+        <div class="col zh"><p>2025 年中国新增安装了 35.4 万台工业机器人，约占全球总量的 59%。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>one common argument is that as the cost of labor falls out of manufacturing, production will move closer to the customer. that makes sense for some goods.</p></div>
+        <div class="col zh"><p>常见的一种论点是：随着劳动力成本在制造业里的占比下降，产能会回流到离消费者更近的地方。这对部分商品确实成立。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’m more interested in what happens to the geography of engineering.</p></div>
+        <div class="col zh"><p>但我更感兴趣的是“工程研发的地理版图”会发生什么。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>imagine two teams. both need 20 days to write the software for a new machine. after that, one team can get a revised gearbox made in two days. the other waits 20.</p></div>
+        <div class="col zh"><p>想象两支团队，写一套新机器的软件都要 20 天；之后一支团队两天就能拿到改版后的减速箱，另一支团队要等 20 天。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>their development cycles take 22 days and 40 days.</p></div>
+        <div class="col zh"><p>它们的开发周期分别是 22 天和 40 天。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>give both teams ai tools that cut the software work to two days. now their cycles take four days and 22 days.</p></div>
+        <div class="col zh"><p>现在给两支团队都配上 AI 工具，把软件时间压缩到两天。它们的总周期变成了 4 天和 22 天。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the slower team almost doubled its speed and fell further behind. its competitor used to test 1.8 designs in the time it took to test one. now the ratio is 5.5 to one.</p></div>
+        <div class="col zh"><p>慢的那支团队速度几乎翻了一倍，却被甩得更远了！对手以前在它测 1 次的时间里能测 1.8 次设计，现在这个比例拉大到了 5.5 比 1。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134200770799259649.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>this is a simplified example. engineers do plenty of work in parallel. the awkward cases are the ones where you need to open the failed gearbox before you know what to change in the next one.</p></div>
+        <div class="col zh"><p>这是一个简化模型，工程师平时当然会并行干很多活。真正棘手的是那些“必须先拆开坏掉的减速箱，才能知道下一版怎么改”的场景。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>that’s a big part of why i’m interested in shenzhen. i want to know how many times you can be wrong about a piece of hardware in a month and still have time to get it right.</p></div>
+        <div class="col zh"><p>这也是我为什么如此关注深圳。我想知道在一个月里，你在一件硬件上能犯多少次错、同时还有时间把它改对。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>what i’d build in pakistan</h2></div>
+        <div class="col zh"><h2>如果我在巴基斯坦创业，我会做什么</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the temptation for a country with a lot of software talent is to do the software and leave the hardware to somebody else.</p></div>
+        <div class="col zh"><p>对于一个拥有大量软件人才的国家来说，最容易产生的诱惑就是只做软件、把硬件丢给别人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i think that’s a reasonable way to get started and a terrible place to stop.</p></div>
+        <div class="col zh"><p>我觉得那是起步的好办法，却是停步的烂归宿。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>take electric motors. a small team could start by building a test bench. measure torque, speed, current, temperature, vibration and backlash in the geared units. publish comparable results for motors that are difficult to evaluate from their datasheets.</p></div>
+        <div class="col zh"><p>以电机为例：一个小团队完全可以从搭一套测试台起步，测量扭矩、转速、电流、温度、振动以及齿轮箱背隙。为那些光看规格书很难评估的电机发布可横向对比的实测数据。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>then start taking apart the ones that fail. build the fixtures to test the individual components. work out which manufacturing tolerances actually matter. try making one of those components locally.</p></div>
+        <div class="col zh"><p>接着开始拆解坏掉的产品，做夹具去测单个零部件，搞清楚哪些加工公差真正关键，然后试着在本地造出其中某一个零件。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>somewhere along the way you’ve acquired the beginnings of a motor company.</p></div>
+        <div class="col zh"><p>走着走着，你就不知不觉攒出了一家电机制造公司的雏形。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’d like to see more engineering companies in pakistan start with the ability to measure something extremely well. it gives you a useful service to sell while you learn how to manufacture the thing you’re measuring.</p></div>
+        <div class="col zh"><p>我希望看到巴基斯坦更多工程公司从“把某样东西测到极致”起步：这既能让你在学着制造它之前就有一项有用的服务可卖，也能为你攒下真本事。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>machines building their successors</h2></div>
+        <div class="col zh"><h2>造出自己下一代的机器</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the first version of a self-improving robot factory i can imagine looks fairly ordinary.</p></div>
+        <div class="col zh"><p>我能想象到的第一代“自我改进型机器人工厂”，看起来其实非常朴素。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>a robot spends a month assembling gearboxes. its force measurements reveal that a particular bearing is unusually difficult to seat. an engineer changes the housing. the next batch needs less force, suffers fewer damaged bearings and takes less time to assemble.</p></div>
+        <div class="col zh"><p>一台机器人花了一个月装配齿轮箱，它的力觉传感器数据显示某个轴承特别难压装进去。工程师改了壳体设计，下一批产品需要的压装力更小、轴承损伤更少、装配时间也更短。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>if those gearboxes go into the joints of the next generation of robots, the machine has participated in improving its own production process.</p></div>
+        <div class="col zh"><p>如果这些齿轮箱被装进下一代机器人的关节里，这台机器就参与了改进自身的制造流程。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>factories can already record how much force it took to press a bearing into place at every point along its travel. you can look up that curve by serial number.</p></div>
+        <div class="col zh"><p>现代工厂早已能按序列号记录下把每个轴承压到位时沿行程每一点的受力曲线。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>now suppose a batch of gearboxes comes back under warranty three years later. an agent compares their curves with those of gearboxes still running under similar loads and spots a tiny spike halfway through the stroke.</p></div>
+        <div class="col zh"><p>现在假设三年后有一批齿轮箱因保修退回。一个 Agent 把它们的压装曲线和相似负载下仍在正常运转的齿轮箱对比，发现在行程中段有一个微小的尖峰。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>what interests me is whether it can trace that spike back to a machining tolerance, change the drawing and run a test to see if the bearing lasts longer.</p></div>
+        <div class="col zh"><p>最让我着迷的问题是：它能不能把这个尖峰追溯到某一项机加工公差、修改图纸并跑一次测试，看看轴承寿命会不会因此延长？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>the most valuable training example from a factory in 2027 might acquire its label in 2030.</p></div>
+        <div class="col zh"><p>2027 年一座工厂里最有价值的训练样本，或许要等到 2030 年才能拿到它的“标签”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’d be very careful about throwing that data away.</p></div>
+        <div class="col zh"><p>我会非常小心，绝不轻易丢掉那些数据。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>a few bets for 2027</h2></div>
+        <div class="col zh"><h2>对 2027 年的几个押注</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>• a robotics company will publish the engineering hours required to deploy its system at customers one, two and ten. i suspect the shape of that curve will tell us more about its business than the list of things its robot can do.</p></div>
+        <div class="col zh"><p>• 某家机器人公司会公开自己在第 1、第 2 和第 10 位客户现场部署系统所需的工程工时。我猜那条曲线的形状，比它能干的事清单更能说明这门生意的本质。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>• we’ll see a convincing demonstration of an ai agent improving a piece of physical hardware overnight. the most interesting part of the video will be the equipment surrounding it.</p></div>
+        <div class="col zh"><p>• 我们会看到一段令人信服的演示：一个 AI Agent 在一夜之间改进了一件物理硬件。而视频里最精彩的部分，将是围绕着它搭建的那些测试与辅助设备。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>• at least one widely shared humanoid deployment will quietly disappear. another will expand doing something so repetitive that the footage barely circulates.</p></div>
+        <div class="col zh"><p>• 至少有一个曾被广泛转发的人形机器人部署项目会悄然消失；而另一个项目会因为干的活太重复无聊、视频几乎没人转发，却默默扩大了规模。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>• a small team will sell a tool for testing robots and discover that its customers are more interested in the failure data than the tool.</p></div>
+        <div class="col zh"><p>• 某个小团队会推出一款机器人测试工具，然后惊喜地发现客户真正想买单的其实是失败数据，而不是工具本身。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>• i’m considerably more optimistic about a robot learning to do ten jobs in one workshop than doing the same job in ten unfamiliar homes.</p></div>
+        <div class="col zh"><p>• 相比于让机器人学会在十个陌生家庭里做同一件事，我对它在同一个车间里学会做十件事要乐观得多。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>what abundance would look like to me</h2></div>
+        <div class="col zh"><h2>对我来说，“丰饶”长什么样</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>when i think about the long-term implications of physical intelligence, i keep coming back to the economics of making one of something.</p></div>
+        <div class="col zh"><p>每当我思考物理智能的长远意义，我总会回到一个经济学问题：“只制造一件东西”的成本。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>a replacement gear for a machine whose manufacturer disappeared. a farming tool that makes sense for one valley. a piece of scientific equipment for a lab with an idea that six other people in the world care about.</p></div>
+        <div class="col zh"><p>为一台厂家早已倒闭的机器配一个替换齿轮；为某一条山谷量身打造一件农具；为一个只有全球六个人关心的研究想法做一套科学仪器。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>there are things we know how to make, have the materials to make, and have perfectly good reasons to make, that will never exist because too few people need the same thing.</p></div>
+        <div class="col zh"><p>世界上有很多东西，我们知道怎么造、有材料造、也有充分的理由造，但它们永远不会问世——仅仅因为需要完全相同产品的人太少了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i’d like to spend the next decade working on that problem. the factory i want to build would take an engineering problem through design, simulation, prototyping, testing and manufacturing, with the results of each physical test going back to the people and machines doing the design.</p></div>
+        <div class="col zh"><p>我想用接下来的十年去啃这个难题。我理想中的工厂，能把一个工程问题一路推过设计、仿真、打样、测试和制造，并把每一次物理测试的结果实时回流给负责设计的人与机器。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i think about what i’ll do when the printer finally gets here.</p></div>
+        <div class="col zh"><p>我常常在想，等那台 3D 打印机终于送到时，我要做什么。</p></div>
+      </div>
+      <div class="media-block"><img src="oprydai-physical-intelligence-2027-assets/2134200644546494464.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>the first version of a part will probably be wrong. i’ll put it on the motor, find out where it binds, change the drawing and print it again.</p></div>
+        <div class="col zh"><p>第一版零件大概率是错的。我会把它装上电机，找出卡在哪里，改图纸，再打印一次。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>what i’m buying is the ability to be wrong at 9 in the morning and have a better idea in my hands by lunch.</p></div>
+        <div class="col zh"><p>我花钱买下来的，其实是一种能力：早上 9 点发现自己错了，中午吃饭前手里就能拿到一个更好的想法。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>i think that’s what’s about to get a lot cheaper.</p></div>
+        <div class="col zh"><p>我想，这就是即将大幅变便宜的东西。</p></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留全部 10 张原文配图 · 依据 Mustafa (@oprydai) 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
+

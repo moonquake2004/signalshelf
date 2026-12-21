@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我们正身处 AI 文艺复兴之中：如何借此实现财富增长 | We're in the middle of an AI renaissance. Here's how to get rich from it.</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #b45309;
+      --accent-soft: #fffbeb;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 返回信号书架</a>
+        <span class="brand-tag">中英对照</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="codard-ai-renaissance-assets/cover.jpg" alt="Cover illustration" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Codard (@0xcodard)</span>
+          <span>发布时间：2026-12-17</span>
+          <a href="https://x.com/0xcodard/status/2133543461823676707" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>我们正身处 AI 文艺复兴之中：如何借此实现财富增长</h1>
+        <p class="title-en">We're in the middle of an AI renaissance. Here's how to get rich from it.</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>How making money is changing, why the people who use AI first will win before universal income ever arrives and seven simple ways to get paid with zero followers.</p></div>
+        <div class="col zh"><p>赚钱的规则正在改变：为什么在全民基本收入到来之前，最先用上 AI 的人会先赢？以及零粉丝也能立刻变现的 7 条简单路径。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Around 1450, a German craftsman named Johannes Gutenberg built the first printing press in Europe. Before that, almost every book was copied by hand.</p></div>
+        <div class="col zh"><p>大约 1450 年，一位名叫约翰内斯·古腾堡的德国工匠在欧洲造出了第一台活字印刷机。在此之前，几乎每一本书都是靠手抄完成的。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Within 50 years, print shops were running in about 280 cities. One writer said twenty men with a press could now make more books in a month than a hundred scribes could copy in a year.</p></div>
+        <div class="col zh"><p>短短 50 年内，约有 280 座城市开起了印刷作坊。当时一位作家感叹道：二十个人配一台印刷机一个月印出的书，比一百名抄写员抄一整年还要多。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Gutenberg didn&#x27;t get rich. He borrowed to build the press, his lender sued him and most historians believe he lost his shop. A monk in Venice even wrote pamphlets begging for printing to be banned.</p></div>
+        <div class="col zh"><p>但古腾堡自己并没有发财。他借钱造印刷机，结果被债主告上法庭，多数历史学家认为他最终丢掉了自己的作坊。威尼斯的一位修士甚至写小册子恳求当局禁止印刷术。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The money went to people who used the press to give readers what they wanted. In Venice, a printer named Aldus Manutius made small, cheap books that fit in a pocket. Big books back then were printed 100 to 250 at a time. His little 1501 Virgil was printed around 4,000 times, and his shop became the most famous in Europe.</p></div>
+        <div class="col zh"><p>钱最终流向了那些“用印刷机给读者提供所需之物”的人。在威尼斯，印刷商阿尔杜斯·马努提乌斯做出了小巧便宜、能塞进口袋的书。当时大开本书每次只印 100 到 250 册，而他 1501 年出版的袖珍版《维吉尔》足足印了约 4000 册，他的作坊也成了全欧洲最著名的印书馆。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In a renaissance, you don&#x27;t have to invent the machine. You just have to use it to make what people want.</p></div>
+        <div class="col zh"><p>在文艺复兴时代，你不需要亲手发明那台机器，你只需要用它做出人们真正想要的东西。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>We&#x27;re living through the same kind of moment now. This time the machine doesn&#x27;t print books. It does work.</p></div>
+        <div class="col zh"><p>我们如今正经历着同样性质的历史时刻。只不过这一次，机器印刷的不是书，而是“工作本身”。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Part 1: The big shift in how people make money</h2></div>
+        <div class="col zh"><h2>第一部分：赚钱方式的巨大转变</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For hundreds of years, the rule was simple. You traded your time for money. One hour of work, one hour of pay. The better your skill, the more each hour was worth.</p></div>
+        <div class="col zh"><p>几百年来，赚钱的规则很简单：你用时间换钱。干一小时活，拿一小时工资。技能越强，每一小时就越值钱。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That rule is starting to break.</p></div>
+        <div class="col zh"><p>这条规则正在崩塌。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>AI can now write the email, answer the customer, build the website, make the slides, read the contract and write the code. A job that took a full day can take ten minutes.</p></div>
+        <div class="col zh"><p>AI 现在能写邮件、回复客户、搭网站、做幻灯片、审合同，还能写代码。过去要干一整天的活，现在十分钟就能搞定。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>This isn&#x27;t hype. In an MIT study, office workers using ChatGPT finished writing tasks 40% faster, and their work was rated better. Another study found AI raised the output of the newest workers by about a third.</p></div>
+        <div class="col zh"><p>这绝非炒作。麻省理工学院（MIT）的一项研究显示，使用 ChatGPT 的白领完成写作任务的速度快了 40%，而且成品评分更高。另一项研究发现，AI 让职场新人的产出提升了约三分之一。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That last part matters. AI helps beginners the most. You don&#x27;t need ten years of experience to compete anymore.</p></div>
+        <div class="col zh"><p>最后一点尤为关键：AI 对新手的帮助最大。你不再需要十年经验才能上场竞争。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When work gets this cheap, the money moves. It goes to the person who points AI at a real problem and gets paid for the result.</p></div>
+        <div class="col zh"><p>当劳动变得如此廉价，金钱的流向就会改变——它会流向那些把 AI 对准真实问题、并按“结果”收费的人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The old way: learn a skill, sell your hours, wait for a raise, maybe own something one day.</p></div>
+        <div class="col zh"><p>旧模式：学一门手艺、出售时间、等待加薪、也许哪天能拥有点什么资产。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The new way: learn to use AI, sell results people already pay for, and own the system that makes them.</p></div>
+        <div class="col zh"><p>新模式：学会使用 AI、出售别人本来就在买单的结果，并拥有能够持续产出这些结果的系统。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Here&#x27;s the opportunity. Most businesses still pay old prices for this work. A clinic pays someone to call back patients. A roofer loses jobs because nobody picks up after 5 PM. AI can now handle a lot of that for a few dollars a day. Whoever sets it up keeps the difference.</p></div>
+        <div class="col zh"><p>机会就在这里：大多数企业依然在为这些工作支付“旧时代的价格”。诊所花钱雇人回访患者；屋顶维修公司因为下午 5 点后没人接电话而白白丢单。AI 现在每天只需花几美元就能接管其中大量工作，谁来帮他们搭好这套系统，差价就归谁。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That gap won&#x27;t stay open forever. As more people learn this, prices fall. The ones who start first get the clients and the referrals.</p></div>
+        <div class="col zh"><p>这个窗口期不会永远敞开。随着学会的人越来越多，价格就会下跌。最先动手的人，将率先拿下客户和口碑转介绍。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Part 2: Why the people who move first win</h2></div>
+        <div class="col zh"><h2>第二部分：为什么先行动的人能赢</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every big shift paid the people who moved before it was obvious.</p></div>
+        <div class="col zh"><p>每一次重大技术变革，奖赏的都是那些在机会尚不明显时就先动起来的人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Printing, 1450s. The scribes waited for it to pass. The printers built the first publishing houses.</p></div>
+        <div class="col zh"><p>1450 年代的印刷术：抄写员在等风头过去；印刷商建起了第一批出版社。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The internet, late 1990s. Anyone who could build a website could charge almost anything, because so few people knew how.</p></div>
+        <div class="col zh"><p>1990 年代末的互联网：当时任何会搭网站的人几乎可以随便开价，因为会做的人实在太少了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Smartphones, after 2008. The first apps in a nearly empty app store reached millions of people for free.</p></div>
+        <div class="col zh"><p>2008 年后的智能手机：在几乎空无一物的应用商店里，首批上架的 App 零成本触达了数百万人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Each time, the new tool starts out cheap, empty and underrated. A few years later it&#x27;s everywhere, and the easy wins are gone.</p></div>
+        <div class="col zh"><p>每一次都是如此：新工具在起步时既便宜、又冷清、又被低估；几年后它无处不在，轻松赚钱的红利也就消失了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The gap keeps growing</p></div>
+        <div class="col zh"><p>差距会越拉越大</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Picture two friends with the same office job.</p></div>
+        <div class="col zh"><p>想象两位做着同样办公室工作的朋友。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The first uses AI for an hour every day. She works faster and starts doing small jobs for local businesses on the side.</p></div>
+        <div class="col zh"><p>第一位每天花一小时用 AI。她干活更快，并开始利用业余时间接点本地小商家的零活。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The second one decides to wait and see.</p></div>
+        <div class="col zh"><p>第二位决定“先观望一下再说”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>After one month, you can&#x27;t tell them apart. After one year, the first has clients and a system she reuses. The second starts from zero in a more crowded market.</p></div>
+        <div class="col zh"><p>一个月后，你看不出两人有任何区别；一年后，第一位已经有了稳定客户和一套可复用的系统，而第二位才刚在一个拥挤得多的市场里从零起步。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Skills build on skills. Happy clients send new clients. That&#x27;s why the early lead keeps growing.</p></div>
+        <div class="col zh"><p>技能会叠加技能，满意的客户会带来新客户。这就是为什么早期领先优势会越滚越大。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Most businesses haven&#x27;t started yet</p></div>
+        <div class="col zh"><p>绝大多数企业甚至还没开始</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In early 2026, the U.S. Census Bureau found that only about 1 in 5 American businesses used AI anywhere in their work. Among small businesses, the number barely moved.</p></div>
+        <div class="col zh"><p>2026 年初，美国人口普查局（U.S. Census Bureau）发现，美国只有约五分之一的企业在工作中任何环节用到了 AI；而在小企业中，这个比例几乎原地踏步。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Most aren&#x27;t against AI. They just don&#x27;t have the time or know where to start.</p></div>
+        <div class="col zh"><p>大多数老板并不是反感 AI，他们只是没时间，也不知道该从哪儿下手。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Nvidia&#x27;s CEO Jensen Huang said it simply: you won&#x27;t lose your job to AI, you&#x27;ll lose it to someone who uses AI.</p></div>
+        <div class="col zh"><p>英伟达 CEO 黄仁勋说得非常直白：你不会把工作输给 AI，你会输给那个会用 AI 的人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The good news is that you can be that someone. No followers needed. Just a business with a problem and the money to fix it.</p></div>
+        <div class="col zh"><p>好消息是，你可以成为“那个会用 AI 的人”。不需要任何粉丝，只需要找到一家有痛点且愿意花钱解决的企业。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Part 3: The road toward universal income</h2></div>
+        <div class="col zh"><h2>第三部分：通往全民基本收入之路</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Some of the people building AI believe the future looks very different from today.</p></div>
+        <div class="col zh"><p>一些造出 AI 的人相信，未来会与今天截然不同。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In 2021, OpenAI CEO Sam Altman wrote an essay called &quot;Moore&#x27;s Law for Everything.&quot; He argued that as AI makes more of the world&#x27;s goods, a fund should pay every adult a yearly share.</p></div>
+        <div class="col zh"><p>2021 年，OpenAI CEO Sam Altman 写过一篇题为《万物摩尔定律》的文章。他认为，随着 AI 生产出世界上越来越多的商品，应该建立一个基金，每年向每位成年人发放分红。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Elon Musk goes even further. In April 2026, he posted that &quot;universal high income&quot; paid by government checks is the best answer to job losses from AI. In December 2026, he raised the bet and predicted &quot;universal epic income&quot; within five to ten years.</p></div>
+        <div class="col zh"><p>埃隆·马斯克走得更远。2026 年 4 月，他发帖称由政府发支票的“全民高收入（universal high income）”是应对 AI 导致失业的最佳答案；2026 年 12 月，他进一步加码，预测五到十年内将迎来“全民史诗级收入（universal epic income）”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Many economists say the math doesn&#x27;t work. Nobody knows if or when it happens, so plan for more than one future.</p></div>
+        <div class="col zh"><p>许多经济学家认为这笔账算不平。没人知道它会不会到来、什么时候到来，所以最好为不止一种未来做准备。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A check is not a fortune</p></div>
+        <div class="col zh"><p>一张支票成不了财富</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Even if universal income arrives, it&#x27;s designed to be a floor. It covers the basics. It doesn&#x27;t give you ownership or freedom.</p></div>
+        <div class="col zh"><p>就算全民收入真的到来，它被设计的初衷也只是“兜底线”——只负责解决温饱，给不了你所有权与真正的自由。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The people in the best position in that world will be the ones who built something before it came:</p></div>
+        <div class="col zh"><p>在那个世界里处境最好的人，一定是那些在它到来之前就建好了自己东西的人：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>A business with customers who pay every month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>拥有一批每月按时付费的客户和生意。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>A product that sells while you sleep.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>拥有一个在你睡觉时也能继续售卖的产品。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Skills that let you use AI better than most people.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>拥有比大多数人更擅长驾驭 AI 的技能。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Savings and assets built from all of the above.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>拥有由上述一切积累下来的储蓄与资产。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If universal income never comes, those same things still make you richer and much harder to replace.</p></div>
+        <div class="col zh"><p>而且即便全民收入永远不会到来，这些同样的东西依然会让你更富有、更难被替代。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Part 4: The renaissance playbook</h2></div>
+        <div class="col zh"><h2>第四部分：AI 文艺复兴实操手册</h2></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Who does what in the AI renaissance</h2></div>
+        <div class="col zh"><h2>在 AI 文艺复兴中，谁扮演什么角色</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The readers: dentists, roofers, real estate agents, lawyers, gyms, clinics and online stores. They have customers and money, but no time.</p></div>
+        <div class="col zh"><p>读者：牙医、屋顶维修工、房产中介、律师、健身房、诊所和网店老板。他们有客户也有钱，唯独没时间。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The press: AI. It can do a week of office work in an afternoon.</p></div>
+        <div class="col zh"><p>印刷机：AI。它能在一个下午干完过去一周的办公室工作。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The printers: people like you who learn one thing well and sell it to one kind of business.</p></div>
+        <div class="col zh"><p>印刷商：就是像你这样的人——把一件事学精，然后专门卖给某一类商家。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>The cheat sheet</h2></div>
+        <div class="col zh"><h2>速查清单</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI receptionists for local businesses: first dollar in 7 to 21 days. Realistic goal after 6 months: $2,000 to $8,000 a month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>本地商家 AI 接线员：7 到 21 天内赚到第一笔钱。6 个月后的现实目标：每月 2000 至 8000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Win-back campaigns: first dollar in 3 to 10 days. Realistic goal: $1,500 to $6,000 a month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>老客户唤醒活动（Win-back campaigns）：3 到 10 天内赚到第一笔钱。现实目标：每月 1500 至 6000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>One-day websites: first dollar in 5 to 14 days. Realistic goal: $1,500 to $5,000 a month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>一日极速建站：5 到 14 天内赚到第一笔钱。现实目标：每月 1500 至 5000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI content for busy experts: first dollar in 7 to 21 days. Realistic goal: $2,000 to $9,000 a month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>为忙碌专家做 AI 内容团队：7 到 21 天内赚到第一笔钱。现实目标：每月 2000 至 9000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI freelancing: first dollar in 2 to 7 days. Realistic goal: $1,000 to $5,000 a month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>AI 自由职业交付：2 到 7 天内赚到第一笔钱。现实目标：每月 1000 至 5000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI setup and training for small teams: first dollar in 14 to 30 days. Realistic goal: $2,000 to $10,000 a month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>小团队 AI 配置与内训：14 到 30 天内赚到第一笔钱。现实目标：每月 2000 至 10000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Selling what you learn: first dollar in 30 to 60 days. Realistic goal: $500 to $5,000 a month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>出售你学到的经验：30 到 60 天内赚到第一笔钱。现实目标：每月 500 至 5000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>These are goals, not promises. Your results depend on your offer, your market and how many people you contact.</p></div>
+        <div class="col zh"><p>以上是现实目标而非保证。最终结果取决于你的报价方案、所在市场以及你主动联系了多少人。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Three rules before you pick</h2></div>
+        <div class="col zh"><h2>选方向前的三条铁律</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Sell to people who are already losing money. Missed calls, lost customers and slow replies cost businesses every single day. Fixing that is easy to sell.</p></div>
+        <div class="col zh"><p>卖给已经在丢钱的人：漏接的电话、流失的老客、缓慢的回复，每天都在让商家实打实地亏钱。帮他们堵住漏洞最容易成交。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Sell the result, not the AI. Owners don&#x27;t care about tools. They care about more bookings, more sales and less busywork.</p></div>
+        <div class="col zh"><p>卖结果，别卖 AI：老板根本不在乎你用了什么工具，他们在乎的是更多预约、更多订单和更少杂活。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Show it working first. Build a small demo, record it, then ask for money.</p></div>
+        <div class="col zh"><p>先演示效果，再谈钱：先做一个小样（demo），录屏发过去，然后再开口报价。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>1. AI receptionists for local businesses</h2></div>
+        <div class="col zh"><h2>1. 本地商家 AI 接线员</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: An AI assistant that answers calls and messages, books appointments and texts back anyone whose call was missed. Busy owners can&#x27;t pick up every call, and every missed call can be a lost job. You set it up once and charge a setup fee plus a monthly fee.</p></div>
+        <div class="col zh"><p>它是什么：一个能自动接电话和回消息、预约时间，并在漏接来电时自动发短信跟进的 AI 助手。忙碌的老板不可能接起每一通电话，而每漏接一通就可能丢掉一单生意。你一次性搭好，收取安装费加月费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works: A Harvard Business Review study of over a million sales leads found that businesses replying within an hour were nearly 7 times more likely to reach the buyer than those that waited longer.</p></div>
+        <div class="col zh"><p>为什么有效：《哈佛商业评论》对超过一百万条销售线索的研究发现，在一小时内回复的商家，联系上买家的概率是拖延商家的近 7 倍。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A former HVAC dispatcher records himself calling a demo line at 10 PM. A friendly AI answers, asks what&#x27;s wrong and books a repair for 8 AM. He sends it to 40 heating and plumbing companies. Five pay a $400 setup, and four stay on at $350 a month.</p></div>
+        <div class="col zh"><p>真实案例：一位前暖通空调（HVAC）调度员在晚上 10 点录下自己拨打演示热线的过程——友好的 AI 接起电话，问清故障，并帮他预约了第二天早上 8 点的维修。他把视频发给 40 家暖通和水管公司，5 家付了 400 美元安装费，其中 4 家长期续费每月 350 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start:</p></div>
+        <div class="col zh"><p>如何起步：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick one trade that lives on the phone: HVAC, plumbing, roofing, dental, med spas.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>选定一个高度依赖电话接单的行业：暖通空调、水管维修、屋顶翻新、牙科、医美诊所。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Set up one AI receptionist using a ready-made voice AI tool, and record a 2-minute demo.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>用现成的语音 AI 工具搭好一个 AI 接线员，录一段 2 分钟演示视频。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Call 10 businesses after hours. Send the demo to every one that goes to voicemail.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在下班后拨打 10 家同行的电话，只要转进语音信箱的，就立刻把演示视频发过去。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Charge a setup fee, then $300 to $800 a month.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先收一笔安装费，之后每月收取 300 至 800 美元维护费。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Help me sell AI receptionists to [trade] businesses in [city]. First, find 30 of these businesses using Google Maps and list their name, phone, website and rating in a sheet. Then write my demo call script: a greeting under 10 words, 4 questions to understand the problem, how to book a time, and when to pass the call to a human. Finish with a missed-call text under 30 words. Show me everything before anything is sent.</p></div>
+        <div class="col zh"><p>帮我向 [城市] 的 [行业] 商家推广 AI 接线员。首先使用 Google Maps 找出 30 家这类商家，把店名、电话、网址和评分列成表格。然后帮我写一段演示通话脚本：不超过 10 个字的开场白、4 个了解痛点的问题、如何预约时间，以及什么情况下转接人工。最后附一条不超过 30 字的漏接来电跟进短信。发出去之前先全部给我过目。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Pitching &quot;AI.&quot; Ask how many calls they missed last month and what one job is worth. Sell that.</p></div>
+        <div class="col zh"><p>常见误区：开口闭口推销“AI”。应该先问他们上个月漏接了多少电话、每一单值多少钱——去卖那个损失。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>2. Win-back campaigns</h2></div>
+        <div class="col zh"><h2>2. 老客户唤醒活动（Win-back campaigns）</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: Every local business has a list of old customers who stopped coming back. You use AI to write short, friendly, personal messages to them, and the business sends them from its own email or texting tool. Some book again. It&#x27;s often the fastest money on this list, because the customers already exist.</p></div>
+        <div class="col zh"><p>它是什么：每一家本地商家手里都有一堆很久没再光顾的老客户名单。你用 AI 给他们写出简短、友好、有人情味的唤醒消息，让商家用自己的邮件或短信工具发出去，总有一批人会重新预约。这往往是这份清单里来钱最快的一招，因为客户本来就是现成的。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A former dental receptionist offers three dentists a &quot;lapsed patient campaign&quot; for $750, or $75 for every patient who books. She writes the messages with AI, the office sends them, and the first campaign books 14 cleanings in two weeks. Two offices ask her to repeat it.</p></div>
+        <div class="col zh"><p>真实案例：一位前牙科前台给三家牙医诊所提供“沉睡患者唤醒活动”，收费 750 美元或每成功预约一位收 75 美元。她用 AI 写文案，诊所负责发送，第一次活动两周内就预约了 14 次洗牙。随后两家诊所请她定期再做。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start:</p></div>
+        <div class="col zh"><p>如何起步：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick a business with repeat customers: dentists, vets, salons, car repair, HVAC.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>选择有复购属性的商家：牙医、宠物医院、美容院、汽修厂、暖通维修。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Write a sample 3-message campaign for a made-up business.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先为一家虚构的店写出一套 3 条消息组成的演示方案。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Offer it as a one-time campaign, priced per campaign or per booking.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>作为一次性活动对外报价，按场次或按实际预约人数收费。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Only message real past customers who agreed to hear from the business, and follow your local texting and email rules.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>务必只向真正同意接收消息的历史客户发送，并遵守当地短信和邮件合规要求。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I run win-back campaigns for [type of business] called [name] in [city]. Their old customers last bought [service] between [dates]. Write a 3-message campaign: a warm first text under 300 characters, a follow-up 3 days later with a simple reason to come back, and a last message 7 days later. Make it sound like a real person who works there, not an ad. Then write versions for customers gone 6 months, 1 year and 2+ years. Add an easy opt-out line to every message.</p></div>
+        <div class="col zh"><p>我正在为 [城市] 一家名为 [店名] 的 [商家类型] 策划老客户唤醒活动。他们的老客户上次购买 [服务] 的时间在 [日期范围]。请写一套 3 条消息的唤醒序列：第一条温暖简短（300 字符以内）；3 天后第二条给出一个简单实在的回归理由；7 天后发最后一条。语气要像店里真正在工作的人，而不是冷冰冰的广告。再分别为流失 6 个月、1 年和 2 年以上的客户各写一个版本，并在每条消息末尾附上简便的退订提示。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Sending a coupon blast. People ignore discounts. They reply to messages that sound like someone who remembers them.</p></div>
+        <div class="col zh"><p>常见误区：群发优惠券轰炸。大家早已无视打折短信，但会回复那些“听起来真的记得自己”的消息。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>3. One-day websites</h2></div>
+        <div class="col zh"><h2>3. 一日极速建站</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: A clean, fast website for a local business, built in a day with AI website builders and AI-written text. You charge a small monthly fee for hosting and updates. Many small businesses still have no website or one that looks 10 years old.</p></div>
+        <div class="col zh"><p>它是什么：用 AI 建站工具和 AI 文案，在一天内为本地商家做好一个干净、加载飞快的新网站，之后每月收一点托管和更新维护费。至今仍有大量小商家要么压根没有网站，要么网站还停留在十年前的审美。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A college student finds 20 local businesses with no website or a bad one. She builds each a free sample homepage and sends the link: &quot;I made this for you. If you like it, it&#x27;s yours for $600.&quot; Four say yes in two weeks, and three pay $79 a month for updates.</p></div>
+        <div class="col zh"><p>真实案例：一位大学生找了 20 家没网站或网站很烂的本地商家，先免费给每家做出一个首页样品，把链接发过去说：“我给您做了这个。如果喜欢，600 美元归您。”两周内 4 家点头成交，其中 3 家还每月付 79 美元让她负责更新维护。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start:</p></div>
+        <div class="col zh"><p>如何起步：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Search Google Maps for local businesses with no website or an old one.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在 Google Maps 上搜索没有网站或网站明显过时的本地商家。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Build a sample homepage for 10 of them before you contact anyone.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在联系任何人之前，先挑 10 家把首页样品做出来。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Send the link with one clear price, plus a monthly plan for updates.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>把演示链接发过去，附带一个清晰的一口价，外加一个按月更新维护的套餐。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Find 20 [type of business] in [city] on Google Maps that have no website or a clearly outdated one, and list them in a sheet. Then pick the best 3 and write a one-page website for each: a headline, 3 service sections, a &quot;why us&quot; section, 3 common questions and a call to action. Mark every spot where I need a real photo, detail or review from the owner. Never make up reviews or facts.</p></div>
+        <div class="col zh"><p>在 Google Maps 上找出 [城市] 里 20 家没有网站或网站明显过时的 [商家类型] 并列成表格。接着挑出最好的 3 家，分别为它们撰写单页网站文案：主标题、3 个服务板块、一个“为什么选我们”板块、3 个常见问题以及行动号召。用标记标出所有需要老板提供真实照片、细节或评价的位置，绝不编造评价或事实。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Building the whole site before anyone pays. Build one homepage, send it, and only finish the site for people who say yes.</p></div>
+        <div class="col zh"><p>常见误区：还没人付钱就把整站全做完。只需先做一页首页样品发出去，等对方确认买了再做完剩余页面。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>4. AI content for busy experts</h2></div>
+        <div class="col zh"><h2>4. 为忙碌专家做 AI 内容团队</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: Lawyers, doctors, coaches, consultants and founders know they should post online, but they never find the time. You become their content team. Once a week you record a 30-minute chat. AI turns it into posts, a newsletter and short clips in their voice.</p></div>
+        <div class="col zh"><p>它是什么：律师、医生、教练、顾问和创业者都知道自己应该在网上发内容，但永远腾不出时间。你就成为他们的“专属内容团队”：每周录一次 30 分钟的语音聊天，再用 AI 把它变成符合他们口吻的社交媒体帖子、时事通讯和短视频切片脚本。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why now: Dan Koe, who built a multi-million-dollar one-person business, called this &quot;one-person creative team&quot; the most lucrative AI business to start in 2027.</p></div>
+        <div class="col zh"><p>为什么是现在：打造了数百万美元一人公司的 Dan Koe，将这种“一人创意团队”称为 2027 年最赚钱的 AI 创业方向。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A former marketing assistant offers financial advisors a content month: one call becomes 16 posts, 4 newsletters and 8 clips, for $1,500. She sends each a free sample made from their old podcast interview. Two sign up.</p></div>
+        <div class="col zh"><p>真实案例：一位前营销助理向理财顾问提供月度内容包：一次通话变成 16 篇帖子、4 封邮件简报和 8 个短视频脚本，月费 1500 美元。她拿对方以前的播客访谈免费做出一周样品发过去，直接签下两位客户。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start:</p></div>
+        <div class="col zh"><p>如何起步：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick one type of expert with high-value clients.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>选定一类客单价高的专家群体。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Find a public video or podcast of one of them and turn it into a free sample week of posts.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>找一位目标客户公开的视频或播客，免费拆解成一周的样稿帖子。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Send it with one line: &quot;I made this from your interview. I can do this every week.&quot;</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>发过去并附上一句话：“这是我用您的访谈做的，我每周都能帮您这么产出。”</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Raise your price after your third client.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>签下第三位客户后立刻涨价。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>You are the content team for [name], a [job] who helps [audience]. Here is the transcript of our 30-minute call: [paste]. Turn it into 12 social posts, 2 newsletters and 5 short clip ideas with the exact quotes to use. Keep their voice and their opinions. Only use facts from the transcript, and flag anything they need to approve before it goes out.</p></div>
+        <div class="col zh"><p>你是 [姓名] 的专属内容团队，他/她是一位面向 [受众] 的 [职业]。这是我们 30 分钟通话的逐字稿：[粘贴]。请把它转化为 12 条社交帖子、2 封邮件简报以及 5 个短视频切片创意（附上可直接引用的原话）。保留他/她本人的口吻与观点，只使用逐字稿里出现的事实，并标出发布前需要本人审核确认的任何内容。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Posting generic AI content. Every post needs something only this person would say. That&#x27;s what clients pay for.</p></div>
+        <div class="col zh"><p>常见误区：发布千篇一律的 AI 套话。每一条内容都必须带有“只有这个人才会这么说”的独特观点——这才是客户付钱买的东西。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>5. AI freelancing</h2></div>
+        <div class="col zh"><h2>5. AI 自由职业交付</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You sell finished work businesses already buy, at normal prices: product descriptions, translations, slide decks, spreadsheet cleanup, résumés. AI does the first 80%. You check and polish the last 20%.</p></div>
+        <div class="col zh"><p>它是什么：按正常市场价出售企业本来就在采购的成品交付物：商品详情文案、多语种翻译、幻灯片、表格清洗、简历优化。AI 完成前 80%，你负责把关和润色最后那 20%。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A bilingual office worker posts a simple offer on freelance sites: &quot;50 product descriptions for your online store, rewritten and translated into Spanish, in 48 hours.&quot; AI writes the first drafts, and she checks every line. Her first order pays $300. Within a month, three stores order from her again at $450 a batch.</p></div>
+        <div class="col zh"><p>真实案例：一位双语白领在自由职业平台挂出一个简单服务：“48 小时内为您的网店重写并翻译 50 条西班牙语商品描述。”AI 负责出初稿，她逐行人工校对。第一单赚了 300 美元；一个月内，三家网店以每批 450 美元的价格复购。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start:</p></div>
+        <div class="col zh"><p>如何起步：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Write down three things you already judge well: writing, a language, numbers, a tool or an industry.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>写下三件你本来就擅长判断好坏的事：写作、某门外语、数字表格、某个工具或某个行业。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Turn one of them into a fixed package with a fixed price and deadline.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>把其中一项打包成固定价格、固定交付周期的标准服务包。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Post it on two freelance sites and send it directly to 20 businesses that clearly need it.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>同时挂到两个自由职业平台，并直接发给 20 家明显需要它的商家。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Check everything by hand before you deliver, and follow each site&#x27;s rules on AI.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>交付前务必全部人工检查一遍，并遵守各个平台关于使用 AI 的规则。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I want to sell a fixed-price freelance service using AI. My skills: [skills]. Languages: [languages]. Industries I know: [industries]. Suggest 5 services I could deliver at a professional level in 48 hours, with what I deliver, a fair price, who buys it, and the checks I must do myself so the work is right. Then write the listing for my best one.</p></div>
+        <div class="col zh"><p>我想利用 AI 出售固定价格的自由职业服务。我的技能：[技能]。语言：[语言]。熟悉的行业：[行业]。请推荐 5 项我能在 48 小时内达到专业交付水准的服务，列出具体交付物、合理定价、目标买家，以及我必须亲自把关的质检项。然后为其中最好的一项写好上架详情页文案。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Handing over raw AI output. The client can get that for free. They&#x27;re paying for your judgment.</p></div>
+        <div class="col zh"><p>常见误区：直接把 AI 原始输出丢给客户。那东西客户自己免费就能拿到，他们付钱买的是你的专业判断力。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>6. AI setup and training for small teams</h2></div>
+        <div class="col zh"><h2>6. 小团队 AI 配置与内训</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: Many companies already pay for AI tools, but their staff use them like a search bar. You set up AI for their daily tasks, like emails, reports and quotes, then run a short training so the team actually uses it.</p></div>
+        <div class="col zh"><p>它是什么：很多公司已经在为 AI 工具付钱了，但员工只拿它当搜索框使。你帮他们把邮件、周报、报价单等日常任务接入 AI，再做一场简短实操培训，让团队真正用起来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: An office manager starts offering local companies a half-day &quot;AI for your office&quot; session built around their own tasks, for $1,500. Within five months, she runs four sessions a month and has three companies on a $500 monthly check-in.</p></div>
+        <div class="col zh"><p>真实案例：一位行政主管开始向本地公司提供围绕对方真实工作定制的半天期“办公室 AI 实战课”，每场收费 1500 美元。五个月内，她每月能开四场，还有三家公司签了每月 500 美元的答疑跟进服务。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start:</p></div>
+        <div class="col zh"><p>如何起步：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Build one workshop around real office tasks, not AI features.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>围绕真实日常办公任务（而不是 AI 功能名词）设计一节工作坊。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Run a free 30-minute session for one local business and ask for a review.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先免费给一家本地公司上一节 30 分钟体验课，顺便拿到真实好评。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Charge $750 to $2,500 per session, plus a monthly check-in.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>正式按每场 750 至 2500 美元收费，另加每月定期回访辅导。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I&#x27;m running a 3-hour AI workshop for the staff of a [type of company] with [number] people. Their main daily tasks are [tasks]. Build the agenda in 30-minute blocks, with one hands-on exercise per block using tasks like theirs. Write a one-page handout with 10 prompts they can use the next day and 5 rules for keeping customer data safe with AI. Then find 20 companies like this near [city].</p></div>
+        <div class="col zh"><p>我要为一家 [人数] 人规模的 [公司类型] 员工举办一场 3 小时 AI 工作坊。他们的核心日常任务是 [任务]。请以每 30 分钟为一个模块设计议程，每个模块配一个基于他们真实工作的动手练习。写一份单页讲义，包含第二天就能直接用的 10 条提示词，以及保护客户数据安全的 5 条 AI 使用守则。最后帮我找出 [城市] 附近的 20 家同类公司。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Teaching every feature. Teach their real tasks, so they use AI at work the very next morning.</p></div>
+        <div class="col zh"><p>常见误区：恨不得把工具的每个功能都讲一遍。只教他们手头的真实任务，保证他们第二天一早就能在工位上用起来。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>7. Selling what you learn</h2></div>
+        <div class="col zh"><h2>7. 出售你学到的经验</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: Once you&#x27;ve done any of the jobs above, you know things other people will pay for. You turn your scripts, templates and lessons into a small product, like a guide, a template pack or a mini course, and sell it for $20 to $100. You make it once, and it keeps selling while you sleep.</p></div>
+        <div class="col zh"><p>它是什么：只要你亲手干成了上面任何一项业务，你手里就攒下了别人愿意花钱买的实战经验。把你的脚本、模板和避坑指南打包成一个 20 到 100 美元的小产品（指南、模板包或迷你课）。只需做一次，睡觉时它也会持续售卖。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A woman runs AI receptionists for roofers for six months. She packs her scripts and setup steps into a $97 &quot;Roofer Missed-Call Kit&quot; and posts one useful tip a day on X and LinkedIn. It sells 22 copies in the first month.</p></div>
+        <div class="col zh"><p>真实案例：一位女士帮屋顶维修公司做了六个月的 AI 接线员。她把脚本和配置步骤打包成一份 97 美元的《屋顶工漏接来电急救包》，每天在 X 和 LinkedIn 上分享一条实用小技巧，首月就卖出了 22 份。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start:</p></div>
+        <div class="col zh"><p>如何起步：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Do one of the jobs above first. Real results make real products.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先亲自做完上面七选一里的实战业务——真实战果才能做出靠谱产品。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Post one specific lesson every day: a script, a number, a before and after.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>每天分享一条具体的实战心得：一段脚本、一组数据、一个前后对比。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>After 30 days, package your best material into one product.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>坚持 30 天后，把最好的干货打包成一个数字产品。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I&#x27;ve been doing [what you do] for [type of client]. Here&#x27;s what I learned and what worked: [notes]. Design a digital product I can sell for $[price]: the title, who it&#x27;s for, what&#x27;s inside (templates, scripts, checklists), and an outline for the sales page. Then write 30 daily post ideas that lead to it. Only use claims my notes can back up.</p></div>
+        <div class="col zh"><p>我一直为 [客户类型] 提供 [你做的服务]。这是我积累的经验和跑通的做法：[笔记]。请设计一个定价 $[价格] 的数字产品：包含标题、目标人群、具体内容清单（模板、脚本、检查表）以及销售页大纲。再写出 30 条能够自然引流到该产品的日常帖子选题。所有承诺必须完全基于我的笔记事实。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Starting here with zero experience. The product comes from the work. Do the work first.</p></div>
+        <div class="col zh"><p>常见误区：零经验就直接从这里起步。好产品是从一线干活里长出来的——先去干活。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>How to pick your path</h2></div>
+        <div class="col zh"><h2>如何挑选属于你的路径</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>You like talking to business owners: 1, 2 or 6.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>喜欢和老板打交道：选 1、2 或 6。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>You want money this week: 2 or 5.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>想这周就见到回头钱：选 2 或 5。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>You like building things: 3.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>喜欢动手搭东西：选 3。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>You like writing and video: 4.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>喜欢写作和做视频：选 4。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>You want money every month: 1, 4 or 6.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>想要每月稳定复购收入：选 1、4 或 6。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>You want income while you sleep: 7, after one of the others.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>想要睡后被动收入：先做通上面任一项，再做 7。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>You want a steady paycheck: learn 1 and 6, record three demos, and apply for &quot;AI operations&quot; or &quot;automation specialist&quot; jobs.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>想要一份稳定薪水：学通 1 和 6，录好 3 个演示视频，直接去投递“AI 运营（AI operations）”或“自动化专家”岗位。</p></div></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Your first $1,000 this week</h2></div>
+        <div class="col zh"><h2>本周赚到第一个 1000 美元的 7 天计划</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Day 1: Pick one path, one type of business and one price.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>第 1 天：选定一条路径、一类商家和一个明确报价。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Day 2: Build a demo for a made-up client and record it.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>第 2 天：为虚构客户做出一个演示样品并录屏。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Day 3: List 50 real businesses that fit.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>第 3 天：列出 50 家真正匹配的本地商家名单。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Days 4 and 5: Contact 25 a day with your demo. Follow up once.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>第 4、5 天：每天联系 25 家，附上你的演示视频，跟进一次。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Day 6: Deliver your first job fast and well.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>第 6 天：又快又好地交付你的第一单。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Day 7: Get paid, ask for a review and ask who else needs this.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>第 7 天：收款、索要一条好评，并顺口问问对方“身边还有谁需要这个”。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Two jobs at $500 is $1,000.</p></div>
+        <div class="col zh"><p>两单 500 美元，就是 1000 美元。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>The master prompt for Grok Bot</h2></div>
+        <div class="col zh"><h2>给 Grok Bot 的终极主提示词</h2></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I want to make money with AI by selling results that businesses already pay for. My situation: my skills are [skills], I have [hours] free this week, my budget is [$], I live in [city], and I am [comfortable / not comfortable] talking to business owners. Read this article and pick the one path that can get me to my first $1,000 this week. Then give me the offer in one sentence, the price, the demo to build today, 50 real businesses to contact in a sheet, 3 outreach messages, 1 follow-up and a day-by-day plan. Show me everything before anything is sent.</p></div>
+        <div class="col zh"><p>我想通过“向企业出售它们本来就在买单的结果”来用 AI 赚钱。我的现状：技能是 [技能]，本周空闲时间 [小时数]，预算 [美元]，所在城市 [城市]，我 [习惯 / 不太习惯] 与老板直接沟通。请阅读这篇文章，帮我挑出最可能在本周帮我赚到第一个 1000 美元的一条路径。然后给我一句话报价、定价、今天就能做出来的演示样品方案、一份包含 50 家真实商家的联系表格、3 条破冰话术、1 条跟进话术以及按天执行的计划。发出任何消息前先全部给我确认。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>The last thing</h2></div>
+        <div class="col zh"><h2>最后想说的话</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Gutenberg built the machine and lost it. The monk who begged for printing to be banned lost too. The scribes waited for it to blow over.</p></div>
+        <div class="col zh"><p>古腾堡造出了印刷机却失去了它；那位恳求禁止印刷术的修士也输了；抄写员们则在原地等待风头过去。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The printers who asked what readers wanted got rich.</p></div>
+        <div class="col zh"><p>真正发财的，是那些问出“读者想要什么”的印刷商。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Making money is moving from selling hours to owning systems. The people who learn AI now are building that while it&#x27;s still cheap.</p></div>
+        <div class="col zh"><p>赚钱的底层逻辑正在从“出售时间”转向“拥有系统”。现在就开始学习 AI 的人，正趁着入场成本还很低，亲手搭建属于自己的系统。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Nobody can promise you a fortune. What you can control is whether you start this week or wait until everyone else has.</p></div>
+        <div class="col zh"><p>没人能向你保证一夜暴富。你能掌控的，是选择这周就动手，还是等到所有人都拥挤入场后再开始。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Four out of five businesses still haven&#x27;t started with AI. Pick one path, build one demo, and go find your first 50.</p></div>
+        <div class="col zh"><p>五家企业里依然有四家还没用上 AI。挑一条路、做一个演示样品，现在就去找你的前 50 个潜在客户吧。</p></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留原文封面图 · 依据 Codard 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
+

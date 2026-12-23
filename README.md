@@ -15,6 +15,7 @@
 
 | 标题 | 作者 | 发布日期 | 在线阅读 |
 | :--- | :--- | :--- | :--- |
+| 如何在 2027 年实现 1000 倍跃迁（HOW TO 1000x YOUR 2027） | Digi (`@digiii`) | 2026-12-22 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/digiii-1000x-2027.html) |
 | 2027 年，物理智能的加速到来（the acceleration of physical intelligence in 2027） | Mustafa. (`@oprydai`) | 2026-12-19 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/oprydai-physical-intelligence-2027.html) |
 | 我们正身处 AI 文艺复兴之中：如何借此实现财富增长（We're in the middle of an AI renaissance. Here's how to get rich from it.） | Codard (`@0xcodard`) | 2026-12-17 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/codard-ai-renaissance.html) |
 | 2027 年，AI 将迎来 10 倍加速（AI 10X acceleration in 2027） | Elad Gil (`@eladgil`) | 2026-12-17 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/eladgil-ai-10x-2027.html) |

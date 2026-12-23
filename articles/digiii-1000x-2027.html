@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如何在 2027 年实现 1000 倍跃迁 | HOW TO 1000x YOUR 2027</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #dc2626;
+      --accent-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 返回信号书架</a>
+        <span class="brand-tag">中英对照</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="digiii-1000x-2027-assets/cover.jpg" alt="Cover illustration" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Digi (@digiii)</span>
+          <span>发布时间：2026-12-22</span>
+          <a href="https://x.com/digiii/status/2135354696713773264" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>如何在 2027 年实现 1000 倍跃迁</h1>
+        <p class="title-en">HOW TO 1000x YOUR 2027</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>... and not waste another year of your potential. The rat race is a lie. The only competition you are in is with yourself. Block out the noise </p></div>
+        <div class="col zh"><p>……别再白白浪费又一年的潜能了。内卷赛跑是个谎言，你唯一的对手只有自己。屏蔽噪音。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Have more fun.<br/>Let them be.<br/>Be delusionally optimistic.</p></div>
+        <div class="col zh"><p>玩得更开心一点。<br/>随他们去。<br/>保持“盲目乐观”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Earlier this year I wrote about the three simple things that separate the guy who is winning from the guy who is &quot;locked in&quot; and losing.<br/>6 million people read it.<br/>but how many of you actually put it into practise? <br/>2027 is 9 days away.<br/>You do not need a new secret.<br/>You need to actually just do it and keep doing it. <br/>The sooner you realise that nobody is coming to save you or stop you is the moment your life changes forever. </p></div>
+        <div class="col zh"><p>今年早些时候，我写过三件简单的小事——正是这三件事，拉开了“一路赢的人”与“拼命死磕却还在输的人”之间的差距。<br/>600 万人读过那篇文章。<br/>但你们当中，又有多少人真正把它付诸实践了？<br/>2027 年只剩 9 天就要到了。<br/>你不需要新的秘诀。<br/>你需要的是真正去做，并且一直做下去。<br/>你越早意识到“没有人会来拯救你，也没有人能阻止你”，你的人生就越早彻底改变。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>BOOKMARK THIS IF YOU WANT TO 1000x YOUR 2027.</p></div>
+        <div class="col zh"><p>如果你想在 2027 年实现 1000 倍跃迁，先收藏这篇。</p></div>
+      </div>
+      <div class="media-block"><img src="digiii-1000x-2027-assets/2135270093978316800.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row heading-row">
+        <div class="col en"><h2>HAVE MORE FUN IN 2027</h2></div>
+        <div class="col zh"><h2>在 2027 年，玩得更开心一点</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Most people walk into a new year treating it like a punishment.<br/>Strict rules<br/>Zero joy<br/>Grinding until they burn out by February<br/>Trying to &quot;catch up&quot; what they failed to accomplish this year. <br/>Still pursuing the goals they set at the beginning of 2026. <br/>Still moving like the person they were in 2025. </p></div>
+        <div class="col zh"><p>大多数人跨进新的一年，就像在领受一场惩罚。<br/>严苛的规矩<br/>零快乐<br/>拼命内耗到二月就彻底燃尽<br/>总想着“补上”今年没做完的事<br/>还在追逐 2026 年初定下的旧目标<br/>还在像 2025 年的自己一样原地打转</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then they wonder why they quit.</p></div>
+        <div class="col zh"><p>然后他们还纳闷，自己为什么总是半途而废。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The reason you didn&#x27;t win in 2026 is simple. You took it too seriously.<br/>Your losses<br/>Your timeline<br/>Your peers<br/>Your work<br/>Your situation<br/>EVERYTHING. </p></div>
+        <div class="col zh"><p>你在 2026 年没赢下来的原因很简单：你把一切看得太沉重、太当回事了。<br/>你的亏损<br/>你的时间表<br/>你的同龄人<br/>你的工作<br/>你的处境<br/>一切的一切。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The people who are going to run 2027 are not the ones suffering the hardest.<br/>They are the ones having the most fun.</p></div>
+        <div class="col zh"><p>真正能主宰 2027 年的人，从来不是咬牙受苦最狠的人。<br/>而是玩得最开心的那批人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Those of us who win at the game... simply play the game for the fun of it.<br/>The moment i stopped taking myself and the things around me so seriously is the moment they started going up and to the right for me. I was suffocating myself with inflated expectations. Looking at others, letting comparison steal my joy. Always feeling like i was behind or hard done by. I was asking &quot;why me&quot; and &quot;why is this happening to me&quot; instead of &quot;why not me&quot; and &quot;why should things work out for me&quot;. A pessimistic outlook on every aspect of life. <br/>and i wondered why i wasn&#x27;t winning...  </p></div>
+        <div class="col zh"><p>我们这些在游戏里赢下来的人……只是单纯因为觉得好玩才去玩。<br/>我不再把自己和周遭一切看得那么沉重的那一刻，所有事情才开始一路向上、走向正轨。过去我用膨胀的预期把自己憋得喘不过气，盯着别人看，让攀比偷走了快乐。总觉得自己落后了、吃亏了，满脑子都是“为什么偏偏是我”“为什么这种事会发生在我头上”，而不是“为什么不能是我”“为什么事情就该朝着对我有利的方向发展”。对生活的方方面面都抱着悲观态度。<br/>然后我还纳闷自己为什么赢不了……</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Stop waiting until you &quot;make it&quot; to enjoy your life.<br/>Have more fun, and 2027 becomes more fruitful.<br/>Inject positivity into every single thing you touch.<br/>Don&#x27;t overthink it.<br/>Just do.<br/>Every time you hesitate in 2027, someone less talented will take your spot.<br/>Trust in your natural ability to perform.<br/>Stop acting like you have to prove something to everyone.<br/>Simply do what feels right.<br/>Simply do what you want to do. </p></div>
+        <div class="col zh"><p>别再等到“成功了”才开始享受生活。<br/>玩得越开心，2027 年就越丰收。<br/>往你触碰的每一件事里注入正向能量。<br/>别想太多。<br/>直接去做。<br/>2027 年，你每犹豫一次，就会有天赋不如你的人占掉你的位置。<br/>相信你天生就具备把事做好的能力。<br/>别再表现得好像你非得向全世界证明什么。<br/>就去做感觉对的事。<br/>就去做你想做的事。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The more playful you are about 2027, the better it goes.<br/>The better it goes, the more you win.<br/>The more you win, the more fun you have.<br/>The more fun you have, the harder you are to stop.<br/>A perpetual cycle of positive reinforcement. </p></div>
+        <div class="col zh"><p>你对待 2027 年的心态越轻松爱玩，事情就越顺。<br/>事情越顺，你赢得就越多。<br/>你赢得越多，玩得就越开心。<br/>你玩得越开心，就越没人能挡住你。<br/>这是一个永续运转的正向强化飞轮。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You can&#x27;t beat someone who is having fun.<br/>So make 2027 the year you are the one having the most fun.<br/>Rinse and repeat.</p></div>
+        <div class="col zh"><p>你永远打不败一个乐在其中的人。<br/>所以，让 2027 年成为你玩得最开心的一年。<br/>周而复始，循环迭代。</p></div>
+      </div>
+      <div class="media-block"><img src="digiii-1000x-2027-assets/2135266978092748800.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row heading-row">
+        <div class="col en"><h2>LET 2026 BE</h2></div>
+        <div class="col zh"><h2>把 2026 年留在 2026</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Half of you are about to drag your 2026 baggage into 2027 like dead weight.<br/>The bad trades<br/>The missed shots<br/>The people who doubted you<br/>The months you wasted<br/>The things that didn&#x27;t go your way<br/>The times you failed </p></div>
+        <div class="col zh"><p>你们当中有一半人，正准备把 2026 年的沉重包袱像死重一样拖进 2027 年。<br/>糟糕的交易<br/>错失的机会<br/>曾经怀疑过你的人<br/>被你浪费掉的几个月<br/>没能如你所愿的事<br/>那些失败的时刻</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Leave it all in 2026.</p></div>
+        <div class="col zh"><p>统统留在 2026 年吧。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Let them feel what they want<br/>Let them say what they want<br/>Let them do what they want<br/>Let them.</p></div>
+        <div class="col zh"><p>随他们怎么感受<br/>随他们怎么说<br/>随他们怎么做<br/>随他们去。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And let 2026 be what it was.<br/>It is done. You cannot replay it. The only thing you can do is make 2027 better. </p></div>
+        <div class="col zh"><p>也让 2026 年就停在它本来的样子。<br/>它已经结束了，你没法重播。你唯一能做的，就是把 2027 年过得更好。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The only thing you control in 2027 is YOU.<br/>How you react<br/>How you feel<br/>What you say<br/>What you do<br/>Where you put your attention<br/>What you focus on </p></div>
+        <div class="col zh"><p>2027 年，你唯一能掌控的只有你自己。<br/>你如何反应<br/>你如何感受<br/>你说什么<br/>你做什么<br/>你把注意力放在哪里<br/>你聚焦于什么</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>2026 was a year of ups and downs. WIns and losses. Some things went my way and some things didn&#x27;t. I made a lot of money and lost a lot of money. Something that i have done this year is leave things where they are when they have run their course. Not getting caught up in the highs or the lows. I am practising letting things be. Not carrying the baggage into the next trade or the next move. Going into every situation with an objective view and no prior biases to the best of my ability. </p></div>
+        <div class="col zh"><p>2026 年起起伏伏，有赢有输，有的如愿以偿，有的事与愿违。我赚了很多钱，也亏了很多钱。但今年我一直在练习的一件事就是：当一件事走完它的周期，就把它留在原地。不沉溺于高光，也不陷在低谷。我在练习“随它去”，不把上一笔交易或上一步棋的包袱带进下一局。尽量以客观、不带预设偏见的眼光去面对每一个新局面。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Once you stop worrying about what happened last year and what everyone else is doing, you get all your bandwidth back.<br/>To have more fun<br/>To build what you want to <br/>To work on yourself<br/>To be better<br/>To do better</p></div>
+        <div class="col zh"><p>一旦你不再为去年发生的事和别人正在干的事焦虑，你所有的心力带宽就全回来了。<br/>用来玩得更开心<br/>用来造你想造的东西<br/>用来打磨你自己<br/>用来变得更好<br/>用来做得更好</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Accept what is out of your control.<br/>Change the things that are in your control.<br/>Realize the difference between the two.</p></div>
+        <div class="col zh"><p>接纳你无法掌控的。<br/>改变你能掌控的。<br/>认清这两者之间的区别。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Stop giving your power away to people who are wasting it. <br/>Take it back before January 1.</p></div>
+        <div class="col zh"><p>别再把你的力量白白交给那些正在浪费它的人。<br/>在 1 月 1 日到来之前，把它收回来。</p></div>
+      </div>
+      <div class="media-block"><img src="digiii-1000x-2027-assets/2135267057637707776.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row heading-row">
+        <div class="col en"><h2>BE DELUSIONALLY OPTIMISTIC ABOUT 2027</h2></div>
+        <div class="col zh"><h2>对 2027 年保持“盲目乐观”</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>2026 was brutal for a lot of people.<br/>It is easy to walk into 2027 scared, playing small, expecting the worst.<br/>That is how you guarantee another average year. Another losing year. Another wasted year of potential. <br/>DO NOT ACCEPT MEDIOCRITY. DO NOT GO GENTLE INTO THAT GOOD NIGHT. </p></div>
+        <div class="col zh"><p>2026 年对很多人来说都很残酷。<br/>人们很容易带着恐惧、畏手畏脚、做着最坏打算地走进 2027 年。<br/>而这恰好能“确保”你再迎来平庸的一年、失败的一年、浪费潜能的一年。<br/>不要接受平庸。不要温顺地走入那个良夜。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Life becomes exponentially better when you simply believe that things will work out in your favour.<br/>Even when you don&#x27;t know how or when.</p></div>
+        <div class="col zh"><p>当你单纯相信“事情一定会朝着有利于我的方向发展”时，生活会呈指数级变好。<br/>即便你此刻还不知道会怎样发生、何时发生。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Believe 2027 is yours and it will be.<br/>Believe it will work out and it will.<br/>Believe you are capable and you will achieve.<br/>Believe in your potential and you will reach it.</p></div>
+        <div class="col zh"><p>相信 2027 年属于你，它就会属于你。<br/>相信事情会跑通，它就会跑通。<br/>相信你有能力做到，你就会达成。<br/>相信你的潜能，你就会触达它。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Be delusional enough to believe 2027 is your best year yet.<br/>Be disciplined enough to prove yourself right.</p></div>
+        <div class="col zh"><p>“盲目”到坚信 2027 年是你迄今为止最好的一年。<br/>同时自律到用行动证明自己是对的。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Embedded X Post: <a href="https://x.com/i/status/2093291236522139667" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2093291236522139667 ↗</a></p></div>
+        <div class="col zh"><p>引用 X 推文：<a href="https://x.com/i/status/2093291236522139667" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2093291236522139667 ↗</a></p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It is as simple as this: look for the good and the good will find you.<br/>Glass half full rather than half empty.<br/>Unshakeable belief in yourself first.<br/>Then back it up with the work every single day.<br/>All it is then, is a matter of consistency.</p></div>
+        <div class="col zh"><p>道理就这么简单：去寻找美好，美好就会找到你。<br/>永远看到杯子里还有半杯水，而不是空了一半。<br/>首先是对自己毫不动摇的信念。<br/>然后日复一日用汗水与行动去兑现它。<br/>剩下的，不过是持续坚持罢了。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Embedded X Post: <a href="https://x.com/i/status/2020862373234372928" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2020862373234372928 ↗</a></p></div>
+        <div class="col zh"><p>引用 X 推文：<a href="https://x.com/i/status/2020862373234372928" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2020862373234372928 ↗</a></p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>DON&#x27;T WASTE ANOTHER YEAR </h2></div>
+        <div class="col zh"><h2>别再浪费又一年</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Reading this feels good. Running it changes your year.<br/>Bookmark this list and come back to it every Sunday in 2027.</p></div>
+        <div class="col zh"><p>读起来感觉很爽，但真正去执行才能改变你的一年。<br/>收藏这份清单，2027 年的每一个周日都回来对照一遍。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Write your 2027 target down. If it does not sound a little delusional, it is too small. BE DELUSIONAL ABOUT YOUR POTENTIAL. </p></div>
+        <div class="col zh"><p>写下你的 2027 年目标。如果它听起来不带点“痴人说梦”的味道，那就定得太小了。对自己的潜能保持狂妄的乐观。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Pick the ONE lane that moves it the most. Obsess on it.</p></div>
+        <div class="col zh"><p>选定最能推动目标的那“唯一赛道”，痴迷地死磕它。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Give that one thing your first focused hour every single morning before the noise starts.</p></div>
+        <div class="col zh"><p>每天早晨在所有噪音涌入之前，把第一个完全专注的小时留给这唯一的事。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Stack small wins before noon so you build momentum early.</p></div>
+        <div class="col zh"><p>在中午之前先拿下几个小胜利，提前把势能拉起来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Have more fun doing the work than anyone else in your lane.</p></div>
+        <div class="col zh"><p>做这件事的时候，比你赛道里的任何人都玩得更开心。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Let the critics, doubters, and distractions talk. Keep moving.</p></div>
+        <div class="col zh"><p>随批评者、怀疑者和干扰项去说吧，你继续向前走。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every Sunday ask three questions: what worked, what wasted my time, what is next.</p></div>
+        <div class="col zh"><p>每个周日问自己三个问题：什么有效？什么浪费了我的时间？下一步做什么？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>On the hard days, stay delusional anyway.</p></div>
+        <div class="col zh"><p>在艰难的日子里，依然保持这份盲目乐观。</p></div>
+      </div>
+      <div class="media-block"><img src="digiii-1000x-2027-assets/2135279917482860544.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row heading-row">
+        <div class="col en"><h2>THE 9-DAY HEAD START </h2></div>
+        <div class="col zh"><h2>提前 9 天抢跑</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>2027 is not won on January 1.<br/>It is won in the 9 days before it.<br/>While everyone else is waiting for Monday or waiting for the new year, get moving now.</p></div>
+        <div class="col zh"><p>2027 年的胜负不是在 1 月 1 日才决定的。<br/>而是在它到来之前的这 9 天。<br/>当所有人还在等下周一、等新年钟声敲响时，你现在就开始动起来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Days 1-2: Write down your 2027 target and the ONE vertical you are going all in on.<br/>Days 3-4: Cut one leak. One bad habit, one distraction, or one thing draining your bandwidth.<br/>Days 5-6: Lock in your first focused hour of the morning. Test it before the year even starts.<br/>Days 7-8: Take one shot you have been putting off all year.<br/>Day 9: Walk into January 1 already in motion while everyone else is still making resolutions.</p></div>
+        <div class="col zh"><p>第 1-2 天：写下你的 2027 年目标，以及你要全情投入的那唯一垂直方向。<br/>第 3-4 天：堵住一个漏口——改掉一个坏习惯、一个干扰源，或一件消耗你心力的事。<br/>第 5-6 天：锁定早晨的第一个专注小时，在新年开始前先把它跑顺。<br/>第 7-8 天：去尝试一件你拖延了一整年的事。<br/>第 9 天：当所有人还在列新年计划时，你已经在高速奔跑着跨入 1 月 1 日。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>HAVE MORE FUN.<br/>LET THEM BE.<br/>BE DELUSIONALLY OPTIMISTIC.</p></div>
+        <div class="col zh"><p>玩得更开心一点。<br/>随他们去。<br/>保持盲目乐观。</p></div>
+      </div>
+      <div class="media-block"><img src="digiii-1000x-2027-assets/2135280286531198976.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>Implement these 3 things and watch your 2027 change forever.</p></div>
+        <div class="col zh"><p>践行这三件事，看着你的 2027 年彻底改写。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Be delusionally optimistic.<br/>Work hard to prove yourself right. <br/>Build up the confidence in yourself.<br/>Perform at a higher level.<br/>Continue making your delusions come true.<br/>Rinse and repeat.</p></div>
+        <div class="col zh"><p>保持盲目乐观。<br/>拼命努力证明自己是对的。<br/>建立起对自己的信心。<br/>在更高的维度上发挥。<br/>不断把你的“痴人说梦”变成现实。<br/>周而复始，循环迭代。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Something i tell myself everyday:<br/>&quot;I am a delusional optimist and i will win.&quot;<br/>and since implementing this mindset, i have been winning.<br/>and i will keep winning in 2027.<br/>because i believe i will keep winning.</p></div>
+        <div class="col zh"><p>我每天都会告诉自己的一句话：<br/>“我是个盲目乐观主义者，我一定会赢。”<br/>自从践行了这套心态，我一直在赢。<br/>而且 2027 年我还会继续赢。<br/>因为我坚信我会一直赢下去。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I HAVE NO PRIME I WILL EVOLVE UNTIL I DIE.<br/>GOD WILLING, WE 1000x 2027.</p></div>
+        <div class="col zh"><p>我没有什么“巅峰期”，我会一直进化到死。<br/>愿天遂人愿，2027 年我们实现 1000 倍跃迁。</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Embedded X Post: <a href="https://x.com/i/status/2097380483613040754" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2097380483613040754 ↗</a></p></div>
+        <div class="col zh"><p>引用 X 推文：<a href="https://x.com/i/status/2097380483613040754" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2097380483613040754 ↗</a></p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Delusional Optimism is the only way out.</p></div>
+        <div class="col zh"><p>盲目乐观，是唯一的出路。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Thanks for reading!<br/>Checkout my other articles: </p></div>
+        <div class="col zh"><p>感谢阅读！<br/>也可以看看我的其他文章：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Embedded X Post: <a href="https://x.com/i/status/2104499347522003015" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2104499347522003015 ↗</a></p></div>
+        <div class="col zh"><p>引用 X 推文：<a href="https://x.com/i/status/2104499347522003015" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2104499347522003015 ↗</a></p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Embedded X Post: <a href="https://x.com/i/status/2083837784461033834" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2083837784461033834 ↗</a></p></div>
+        <div class="col zh"><p>引用 X 推文：<a href="https://x.com/i/status/2083837784461033834" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2083837784461033834 ↗</a></p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Embedded X Post: <a href="https://x.com/i/status/2060358213669638269" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2060358213669638269 ↗</a></p></div>
+        <div class="col zh"><p>引用 X 推文：<a href="https://x.com/i/status/2060358213669638269" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://x.com/i/status/2060358213669638269 ↗</a></p></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留全部 6 张原文配图 · 依据 Digi (@digiii) 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
+

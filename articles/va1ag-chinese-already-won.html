@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国人其实已经赢了 | The Chinese already won</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #be123c;
+      --accent-soft: #fff1f2;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 返回信号书架</a>
+        <span class="brand-tag">中英对照</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="va1ag-chinese-already-won-assets/cover.jpg" alt="Cover illustration" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Valag (@va1ag)</span>
+          <span>发布时间：2026-12-22</span>
+          <a href="https://x.com/va1ag/status/2135453155278406084" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>中国人其实已经赢了</h1>
+        <p class="title-en">The Chinese already won</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>A month ago, I set foot in China for the first time since November 2019. Last time I came here, it was a two-day trip to Shanghai. The internet was horrible, the air was still bad, there were a lot of beggars in the streets, and outside the city centre the feeling was grim. You could feel the entire city was in transition.</p></div>
+        <div class="col zh"><p>一个月前，我自 2019 年 11 月以来第一次踏上中国。上一次来是在上海待了两天：网速很糟，空气依然不好，街上有很多乞讨者，市中心以外的地方气氛沉重压抑，你能明显感觉到整座城市正处在转型阵痛之中。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But over the last seven years, everything has changed. Most of you have probably seen it on social media, but setting foot in a Chinese city today feels like entering a utopian sci-fi movie.</p></div>
+        <div class="col zh"><p>但在过去的七年里，一切都变了。你们大多数人大概在社交媒体上刷到过，而亲身踏进今天的中国城市，感觉就像走进了一部乌托邦科幻电影。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I had been thinking about going to China since 2021. So when I arrived in Hangzhou a few weeks ago, I was extremely excited to discover everything this place had to offer. Not only was I pleasantly surprised, but I realised how far ahead China had pulled.</p></div>
+        <div class="col zh"><p>我从 2021 年起就一直想着再来中国。所以几周前抵达杭州时，我对探索这里的一切充满兴奋。结果不仅惊喜万分，我更意识到中国已经把别人甩出了多远。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>To the point where I don&#x27;t think any country will be able to compete for the centuries to come. Let me explain why.</p></div>
+        <div class="col zh"><p>远到我觉得，未来几个世纪恐怕都不会有哪个国家能与之竞争。让我来解释为什么。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>I. QUICK HISTORY RECAP</h2></div>
+        <div class="col zh"><h2>一、简短的历史回顾</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For most of the recorded civilised human history, China was the largest and the most technologically advanced economy on the planet. Up to the early 19th Century, China alone accounted for roughly 1/3 of the world&#x27;s GDP.</p></div>
+        <div class="col zh"><p>在人类有文字记载的大多数文明史里，中国一直是全球规模最大、技术最先进的经济体。直到 19 世纪初，中国一国仍占全球 GDP 的约三分之一。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then came the Industrial Revolution in Europe, which China largely missed. Then the Opium Wars, rebellions, the fall of the last Chinese dynasty, the Japanese invasion and a civil war. By 1950, China&#x27;s share of the world&#x27;s GDP had fallen to roughly 1/20.</p></div>
+        <div class="col zh"><p>随后欧洲爆发了工业革命，而中国大体错过了。紧接着是鸦片战争、内乱、最后一个王朝覆灭、日本侵华与内战。到了 1950 年，中国在全球 GDP 中的占比跌到了约二十分之一。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Things didn&#x27;t exactly get better overnight with Mao taking power in 1949. The Great Leap Forward led to one of the deadliest famines in human history, followed a few years later by a decade of chaos during the Cultural Revolution. But Mao did what very few leaders managed to do: unifying an entire country&#x27;s population.</p></div>
+        <div class="col zh"><p>1949 年新中国成立后，情况也没有一夜之间好转。“大跃进”酿成了人类历史上最惨重的饥荒之一，几年后又经历了长达十年的“文化大革命”动荡。但毛泽东完成了一件极少数领袖才能做到的事：统一了整个国家的人心与版图。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In 1978, two years after Mao&#x27;s death, Deng Xiaoping started opening up the Chinese economy to the rest of the world. Private entrepreneurship gradually came back, foreign investments were pushed and China slowly became the factory of the world.</p></div>
+        <div class="col zh"><p>1978 年，毛泽东逝世两年后，邓小平开始推动中国经济向世界开放。民营创业逐步回归，外资不断涌入，中国慢慢成为“世界工厂”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Over the following four decades, nearly 800 million Chinese people escaped extreme poverty.</p></div>
+        <div class="col zh"><p>在随后的四十年里，近 8 亿中国人摆脱了极端贫困。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That&#x27;s more than the entire current population of Europe.</p></div>
+        <div class="col zh"><p>这个数字，比今天整个欧洲的总人口还要多。</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135424100848074753.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>A Chinese person turning 60 today has lived through pretty much the entire transformation of modern China. From the Cultural Revolution to the country I&#x27;m currently writing this from.</p></div>
+        <div class="col zh"><p>今天年满 60 岁的中国人，几乎亲历了现代中国的全部蜕变——从“文革”一路走到了我正在写下这篇文章的这个国家。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And for the better part of those last 40 years, we&#x27;ve been asking ourselves how long it would take China to catch up with the West.</p></div>
+        <div class="col zh"><p>而在过去四十年的大部分时间里，我们一直在问：中国需要多久才能追上西方？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>After spending a few weeks here, I&#x27;m starting to think we&#x27;re asking the question the wrong way around.</p></div>
+        <div class="col zh"><p>在这里待了几周之后，我开始觉得，我们把这个问题的方向问反了。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>II. THE GAP</h2></div>
+        <div class="col zh"><h2>二、那道鸿沟</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>On what exact date did the United States overtake Great Britain as the world&#x27;s leading superpower?</p></div>
+        <div class="col zh"><p>美国究竟是在哪一天正式超越大英帝国、成为全球头号超级大国的？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And at what point did the average British citizen realise that the centre of the world had shifted to New York?</p></div>
+        <div class="col zh"><p>普通的英国公民又是在哪一刻突然意识到，世界的中心已经转移到了纽约？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>We tend to associate the rise and fall of civilisations with specific dates because it makes history easier to teach. But the fall of the Western Roman Empire was a succession of events that took place over generations.</p></div>
+        <div class="col zh"><p>我们习惯把文明的兴衰绑定在具体年份上，因为这样历史课更好教。但西罗马帝国的衰落，其实是一代又一代人经历的一连串事件。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I doubt the average Roman citizen woke up one morning with the sudden realisation that he was living through the collapse of one of the greatest civilisations in human history.</p></div>
+        <div class="col zh"><p>我怀疑普通的罗马公民并不会某天早上醒来，突然顿悟自己正活在人类最伟大文明之一的崩塌之中。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And I wonder how future historians will describe the period we&#x27;re currently living through.</p></div>
+        <div class="col zh"><p>我也很好奇，未来的历史学家会如何描述我们正在经历的这个时期。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Will they consider the early 21st century the beginning of China&#x27;s ascension to first place, or will they consider that the transition had already taken place?</p></div>
+        <div class="col zh"><p>他们会把 21 世纪初看作中国迈向第一的起点，还是会认为这场交接其实早已完成？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Because if you were to spend a few weeks travelling between the 20 most developed cities in China and their American or European equivalents, I think you&#x27;d have a very hard time convincing yourself that China is still behind.</p></div>
+        <div class="col zh"><p>因为如果你花几周时间，走遍中国最发达的 20 座城市，再去看看美国或欧洲对应的城市，我觉得你很难说服自己“中国依然落后”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I&#x27;m not even talking about Shanghai, Beijing and Shenzhen.</p></div>
+        <div class="col zh"><p>我甚至不是在说上海、北京和深圳。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Look at Hangzhou, Chengdu, Chongqing, Wuhan, Suzhou, Nanjing or Qingdao.</p></div>
+        <div class="col zh"><p>看看杭州、成都、重庆、武汉、苏州、南京或青岛吧。</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135424571109228544.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>Cities that a considerable portion of the Western population wouldn&#x27;t locate on a map, yet would completely change their perception of what a modern city should look like.</p></div>
+        <div class="col zh"><p>很多西方人甚至在地图上找不到这些城市的位置，但只要来过一次，它们就会彻底颠覆你对“现代城市该长什么样”的认知。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What surprised me the most, however, was the magnitude of the changes that had taken place during my seven years away from China.</p></div>
+        <div class="col zh"><p>然而最令我震惊的，是我阔别中国这七年间变化之剧烈。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>To give you an idea, when I visited Shanghai in November 2019, China already had the largest high-speed railway network in the world, with approximately 35,000 kilometres of track.</p></div>
+        <div class="col zh"><p>给你个概念：2019 年 11 月我到访上海时，中国已经拥有全球最大的高铁网络，总里程约 3.5 万公里。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>By the end of 2025, it was above 50,000.</p></div>
+        <div class="col zh"><p>到 2025 年底，这个数字突破了 5 万公里。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>France, one of the historical pioneers, has only 2,700 kilometres.</p></div>
+        <div class="col zh"><p>而作为高铁历史先驱之一的法国，总里程只有 2700 公里。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In six years, China added the equivalent of more than five entire French high-speed railway networks to what was already the largest network on earth.</p></div>
+        <div class="col zh"><p>短短六年里，中国在原本就全球第一的高铁网上，又新增了相当于五个多法国全国高铁网的总里程。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And this is where I think most people make a fundamental mistake when comparing China to the West.</p></div>
+        <div class="col zh"><p>我觉得大多数人在比较中国与西方时，恰恰犯了一个根本性错误。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>They compare the two at a given moment, completely disregarding the speed at which each one is moving.</p></div>
+        <div class="col zh"><p>他们只比较两者在某一瞬间的静态快照，却完全忽略了双方各自前行的速度。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I could understand someone visiting China 20 years ago and concluding that it would eventually catch up with the West.</p></div>
+        <div class="col zh"><p>二十年前来过中国的人得出“它终将追上西方”的结论，我完全理解。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But today, the question I keep asking myself is the complete opposite.</p></div>
+        <div class="col zh"><p>但今天，我脑海里反复盘旋的问题正好反了过来：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How long would it take us to catch up with them?</p></div>
+        <div class="col zh"><p>我们要花多久，才能追上他们？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And EVEN IF we somehow managed to mobilise the political, financial and human resources necessary to do so, where exactly would China be by the time we got there?</p></div>
+        <div class="col zh"><p>而且即便我们不知怎的动员起了所需的政治、金融和人力资源去追赶，等我们好不容易追到那个位置时，中国又已经走到哪里去了？</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>III. THE NEW LAND OF OPPORTUNITIES</h2></div>
+        <div class="col zh"><h2>三、新的机会之地</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Think about what attracted some of the most talented and ambitious people on earth to the United States throughout the 20th century.</p></div>
+        <div class="col zh"><p>想想整个 20 世纪，究竟是什么吸引着全球最有才华、最有野心的人奔向美国？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Great infrastructure. An enormous domestic market. Access to the latest technologies. High purchasing power. Plenty of room to build. A culture that rewarded ambition, encouraged risk-taking and genuinely believed tomorrow would be better than yesterday.</p></div>
+        <div class="col zh"><p>一流的基础设施、庞大的国内市场、接触前沿技术的机会、强劲的购买力、广阔的建设空间，以及一种奖赏野心、鼓励冒险、并真心相信明天会比昨天更好的文化。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Success stories everywhere, from people of all ages and backgrounds.</p></div>
+        <div class="col zh"><p>到处都是不同年龄、不同背景的人逆袭成功的故事。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now take a look at China in the 21st century.</p></div>
+        <div class="col zh"><p>现在再看看 21 世纪的中国。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A considerable part of that description applies almost word for word to what&#x27;s happening here today.</p></div>
+        <div class="col zh"><p>上面那段描述里的很大一部分，几乎可以一字不差地套在今天的中国身上。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What made the American Dream so powerful was the idea that you could arrive in the United States with absolutely nothing, work your ass off and build something that would fundamentally change the trajectory of your entire family within a single generation.</p></div>
+        <div class="col zh"><p>“美国梦”之所以如此强大，是因为你可以两手空空来到美国，拼命工作，在一代人之内彻底改写整个家族的命运轨迹。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And I think somewhere along the way, America became an increasingly attractive destination for people who had already made it, while becoming a considerably more expensive place for those who were still trying to, and for those just trying to live their lives there.</p></div>
+        <div class="col zh"><p>但在前行的某个节点上，美国变得越来越适合“已经成功的人”，却对“仍在拼搏的人”和普通谋生者变得越来越昂贵。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Imagine you&#x27;re 23 years old, have $30,000 in savings and want to dedicate the next two years of your life to building a company.</p></div>
+        <div class="col zh"><p>想象你今年 23 岁，手里有 3 万美元积蓄，打算接下来两年全心投入创业。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How much of that money would you have left after spending a year living in San Francisco or New York?</p></div>
+        <div class="col zh"><p>如果你在旧金山或纽约住一年，这笔钱还剩多少？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And how much would you have left after spending a year living in Shenzhen?</p></div>
+        <div class="col zh"><p>如果你在深圳住一年，又能剩下多少？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every dollar you don&#x27;t spend on rent, transportation, food is an additional dollar you can invest in your business. Every additional month you can afford to live without revenue is another opportunity to figure it out.</p></div>
+        <div class="col zh"><p>你在房租、交通和吃饭上省下的每一美元，都是可以投进生意里的一美元；你在没有营收的情况下多撑住的每一个月，都是把事情跑通的一次新机会。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Entrepreneurship depends on how long you can afford to fail.</p></div>
+        <div class="col zh"><p>创业能不能成，取决于你“能承受失败多久”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And if you&#x27;re building a physical product, the advantages of being in China become even more obvious.</p></div>
+        <div class="col zh"><p>而如果你做的是实体硬件产品，待在中国的优势就更加一目了然。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s a growing community of foreign entrepreneurs, including Americans from Silicon Valley, travelling to Shenzhen to develop prototypes, meet suppliers and build their companies. Dedicated spaces are emerging to accommodate robotics and AI hardware founders.</p></div>
+        <div class="col zh"><p>如今越来越多外国创业者（包括来自硅谷的美国人）飞往深圳做原型、见供应商、搭公司。专门服务机器人与 AI 硬件创始人的空间正在不断涌现。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Outside of a handful of cities where the concentration of talent, capital and connections still provides an exceptional competitive advantage, it&#x27;s hard to justify moving to the United States as a young entrepreneur.</p></div>
+        <div class="col zh"><p>除了极少数在人才、资本和人脉上仍具备非凡优势的城市外，作为一名年轻创业者，如今很难再找出搬去美国的充分理由。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The most ruthless capitalists on this planet currently live in a country governed by a Communist Party.</p></div>
+        <div class="col zh"><p>这个星球上最冷酷高效的“资本主义者”，如今就生活在一个由共产党领导的国家里。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s something incredibly ironic about watching the United States, the historical champion of free-market capitalism, introduce a 100% tariff on Chinese electric vehicles in 2024 to protect its domestic automobile industry.</p></div>
+        <div class="col zh"><p>看着历史上自由市场资本主义的旗手美国，在 2024 年为了保护本土汽车业而对中国电动汽车加征 100% 关税，这画面实在充满讽刺。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For most of the 20th century, if you were young, ambitious, willing to take risks and wanted to be surrounded by people building the future, America was the obvious destination.</p></div>
+        <div class="col zh"><p>20 世纪的大多数时间里，如果你年轻、有野心、敢冒险，想和创造未来的人待在一起，美国是毫无疑问的唯一选择。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For the first time in a very long time, I think there&#x27;s a serious alternative.</p></div>
+        <div class="col zh"><p>而现在，很久以来第一次，我觉得有了一个严肃认真的替代选项。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>IV. THE FUTURE IS ALREADY NORMAL HERE</h2></div>
+        <div class="col zh"><h2>四、未来在这里早已司空见惯</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A few days ago, I walked into a random shopping mall in Hangzhou and a little indoor soccer field with robots for kids to play.</p></div>
+        <div class="col zh"><p>几天前，我走进杭州一座普通的商场，看到一个小型的室内足球场，孩子们正在里面和机器人一起踢球。</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135428055867006979.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>Right next to the lobby of my building, there are people training robots using a PS5 controller.</p></div>
+        <div class="col zh"><p>就在我住的大楼大堂旁边，有人正拿着 PS5 手柄训练机器人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Nobody seems particularly impressed by any of it.</p></div>
+        <div class="col zh"><p>周围没有一个人对此显得特别惊讶。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Of course I&#x27;m standing there like a fucking idiot recording everything.</p></div>
+        <div class="col zh"><p>当然，只有我像个傻子一样站在那儿把一切都录了下来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And I think this shows one of the best aspects of living in China today.</p></div>
+        <div class="col zh"><p>我觉得这恰恰体现了今天生活在中国最棒的一面。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What we consider futuristic in the West has already gone through the entire process of being invented, developed, commercialised, introduced to the general population and eventually becoming normal here.</p></div>
+        <div class="col zh"><p>西方眼里的“未来科技”，在这里已经完整走完了发明、研发、商业化、向大众普及，并最终变得稀松平常的全过程。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s an enormous difference between watching a video of a humanoid robot on X and having to walk past one every morning.</p></div>
+        <div class="col zh"><p>在 X 上刷到一段人形机器人视频，和每天早上出门都得从一台机器人身边走过，这两者之间有着天壤之别。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But some of the things I&#x27;ve appreciated the most about living here have very little to do with advanced technology.</p></div>
+        <div class="col zh"><p>不过，我在这里生活最欣赏的一些地方，其实跟高科技没多大关系。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Cities here are designed to make transportation as convenient as possible for everyone living in it. By walking, cycling, or driving.</p></div>
+        <div class="col zh"><p>这里的城市规划旨在让每个人出行都尽可能方便——无论是步行、骑车还是开车。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In a considerable part of the United States, losing access to your car means potentially losing access to your job, your grocery store, your gym and your social life.</p></div>
+        <div class="col zh"><p>而在美国相当大一部分地区，没有车就可能意味着去不了公司、逛不了超市、进不了健身房，甚至失去社交生活。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>To be honest, in China, I barely see a reason to own one in the first place.</p></div>
+        <div class="col zh"><p>说实话，在中国，我几乎看不出有什么买车的必要。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then there&#x27;s the high-speed railway.</p></div>
+        <div class="col zh"><p>然后就是高铁。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>As a Frenchman who grew up with the TGV, I wasn&#x27;t expecting trains to be among the things that impressed me the most about China.</p></div>
+        <div class="col zh"><p>作为一个坐着 TGV 长大的法国人，我本没想到火车会成为中国最让我惊艳的东西之一。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You sit down in a business class seat that feels very close to flying, open your laptop, get a few hours of work done and suddenly find yourself hundreds of kilometres away in an entirely different city.</p></div>
+        <div class="col zh"><p>坐进接近飞机头等舱体验的商务座，打开笔记本工作几个小时，一抬头你就已经身处几百公里外的另一座完全不同的城市。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>From Hangzhou, I can get to Shanghai in 40 minutes.</p></div>
+        <div class="col zh"><p>从杭州出发，40 分钟就能到上海。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There are people in Los Angeles or Houston who spend more time than that getting to their office every morning.</p></div>
+        <div class="col zh"><p>洛杉矶或休斯敦很多人每天早上上班通勤的时间都比这更长。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>This completely changes your relationship with the country you live in.</p></div>
+        <div class="col zh"><p>这彻底改变了你与所在国家的关系。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A city that would normally require planning an entire weekend around visiting becomes somewhere you can spontaneously decide to have lunch.</p></div>
+        <div class="col zh"><p>原本需要提前规划一整周周末行程才能去的城市，变成你临时起意就能过去吃顿午饭的地方。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The country effectively becomes smaller, while the number of opportunities available to you becomes considerably larger.</p></div>
+        <div class="col zh"><p>国家在体感上变小了，而你能触达的机会却成倍变大了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And when almost every interaction you have throughout your day is cheaper, faster or more convenient than what you&#x27;re accustomed to, you eventually start questioning a lot of the things you accepted as normal.</p></div>
+        <div class="col zh"><p>当你一天中遇到的几乎每一次交互，都比你习惯的更便宜、更快或更方便时，你最终会开始质疑很多你原本以为理所当然的事。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>V. THE AMERICAN DREAM IS DYING</h2></div>
+        <div class="col zh"><h2>五、美国梦正在消亡</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I lived in Houston, Texas for close to a year and a half. While I was there, I had the chance to visit nearly every major city in 21 different states.</p></div>
+        <div class="col zh"><p>我曾在得克萨斯州休斯敦生活了近一年半，其间几乎逛遍了 21 个州的主要城市。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It felt like playing a very cool video game, but a few years after it was popular, a few gaming console generations later.</p></div>
+        <div class="col zh"><p>那种感觉就像在玩一款非常酷的电子游戏——只不过是在它最火爆的年代过去好几年、主机都换了好几代之后才上手。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I grew up with the American dream: for a young French guy like me, the US represented success, individual liberties, freedom, the pinnacle of human achievement.</p></div>
+        <div class="col zh"><p>我是伴着美国梦长大的：对于一个法国年轻人来说，美国代表着成功、个人自由以及人类成就的巅峰。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But over the last decade, this dream has started to die.</p></div>
+        <div class="col zh"><p>但在过去十年里，这个梦开始死去了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The strange part is that America itself is doing fine if we just look at the numbers.</p></div>
+        <div class="col zh"><p>奇怪的是，光看账面数字，美国自己过得其实挺好。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It&#x27;s richer than it has ever been. It has the deepest capital markets, the best universities and most of the companies the rest of the world is trying to copy. The average American still earns several times what the average Chinese person does.</p></div>
+        <div class="col zh"><p>它比以往任何时候都更富有，拥有最深的资本市场、最好的大学，以及全世界都在模仿的大多数公司。美国人的平均收入仍是中国人的好几倍。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>On paper, America is winning.</p></div>
+        <div class="col zh"><p>在纸面上，美国依然在赢。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But let&#x27;s look further.</p></div>
+        <div class="col zh"><p>但再往深里看一层。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Of the Americans born in 1940, around 90% ended up earning more than their parents. Of those born in the 1980s, only 50% did.</p></div>
+        <div class="col zh"><p>1940 年出生的美国人里，约有 90% 最终赚得比父母多；而 1980 年代出生的人里，这个比例只剩下 50%。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Housing is the same story. Before 2008, around 40% of American homes were bought by first-time buyers. This year, it was 22%.</p></div>
+        <div class="col zh"><p>房子也是同样的故事：2008 年之前，美国约 40% 的房产由首次购房者买下；而今年，这一比例降到了 22%。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That&#x27;s what I meant earlier when I said America had become a better place for those who had already made it. Most of the houses go to people who already had one.</p></div>
+        <div class="col zh"><p>这就是我前面说“美国变得更适合已经成功的人”的意思——大多数房子，都落在了本来就有房子的人手里。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Americans can feel it too.</p></div>
+        <div class="col zh"><p>美国人自己也能感受到。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>At that point, you no longer have a national dream, but a lottery. That&#x27;s why the young generation don&#x27;t save anymore, they gamble.</p></div>
+        <div class="col zh"><p>到了这一步，国家梦想就不再是梦想，而变成了一张彩票。这就是为什么年轻一代不再存钱，而是去赌博。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And then there are the people the dream was built for in the first place: the ones who weren&#x27;t born there.</p></div>
+        <div class="col zh"><p>更别提那些“美国梦”最初真正为之而造的人：并非出生在美国的外来者。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For generations, America&#x27;s greatest advantage was that it didn&#x27;t need to produce the most ambitious people on earth. It only had to let them in.</p></div>
+        <div class="col zh"><p>几代人以来，美国最大的优势并不是自己培养了地球上最有野心的人，而是它愿意把这些人放进来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In September 2025, Washington put a $100,000 fee on new visas for skilled workers hired from abroad. The courts blocked it in 2026, and the government has already proposed another one.</p></div>
+        <div class="col zh"><p>2025 年 9 月，华盛顿宣布对从海外雇佣的技术工人新签证征收 10 万美元费用。法院在 2026 年叫停了它，但政府已经又提议了新的收费方案。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Imagine being a 23-year-old engineer in Lagos, Bangalore or Lyon and reading that. The country that spent generations competing for people like you is now charging for it.</p></div>
+        <div class="col zh"><p>想象一下，你是一名住在拉各斯、班加罗尔或里昂的 23 岁工程师，读到这条新闻是什么感受：那个花了几代人争抢像你一样人才的国家，如今开始向你收门票了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I don&#x27;t think America is finished. People have been announcing its decline since the 1970s, and they&#x27;ve been wrong every time.</p></div>
+        <div class="col zh"><p>我不认为美国完了。从 1970 年代起人们就一直在宣布美国衰落，每次都被打脸。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But a country doesn&#x27;t need to collapse for its dream to die. It only needs the people who grew up dreaming about it to start looking somewhere else.</p></div>
+        <div class="col zh"><p>但一个国家不需要崩溃，它的梦想就能死去——只需要曾经怀揣这个梦想长大的人们，开始把目光投向别处。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I was exactly the kind of person that dream was made for. I went, I lived there for a year and a half, and I left.</p></div>
+        <div class="col zh"><p>我曾经就是那个梦想的标准受众。我去了，在那里住了一年半，然后离开了。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>VI. THE WEST IS LIVING OFF ITS INHERITANCE</h2></div>
+        <div class="col zh"><h2>六、西方正在吃祖辈的老本</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Walk through any major city in Western Europe and take a look around you. How much of what you admire was built in the last 30 years?</p></div>
+        <div class="col zh"><p>走过任何一座西欧主要城市，环顾四周：让你赞叹的建筑里，有多少是过去 30 年建成的？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When you visit a European city, do you visit it for what it is today, or for what it used to be?</p></div>
+        <div class="col zh"><p>当你游览一座欧洲城市时，你是因为它今天是什么样子才来的，还是因为它曾经是什么样子？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Remove everything built before 1950 in Paris. How many people would still work 100 extra hours at the job they hate to pay for the trip?</p></div>
+        <div class="col zh"><p>把巴黎所有 1950 年以前建的东西全部抹掉，还有多少人愿意在讨厌的工作上加班 100 小时攒钱去旅游？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Paris has essentially become an open-air museum. And you could make a similar argument for Rome, Brussels, Madrid, Milan and most major European cities.</p></div>
+        <div class="col zh"><p>巴黎本质上已经变成了一座露天博物馆。罗马、布鲁塞尔、马德里、米兰和大多数欧洲大城市也差不多如此。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>So where does this sense of superiority Europeans have towards the rest of the world come from? Especially towards countries that are currently building what we&#x27;re so proud to have inherited?</p></div>
+        <div class="col zh"><p>那么，欧洲人面对世界其他地方时那种优越感究竟从何而来？尤其是面对那些正在建设我们引以为傲的遗产的国家时？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Western nations somehow convinced themselves that they deserved to have a say in how the rest of the world should develop. Yet the people preaching these ideas inherited their prosperity from generations that operated under very different principles.</p></div>
+        <div class="col zh"><p>西方国家不知怎的说服了自己，觉得有权对世界其他地方该如何发展指手画脚。但说出这些话的人，他们的繁荣恰恰继承自当年奉行完全不同原则的先辈。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I often wonder how much of Europe we would have been able to build had we imposed on ourselves the same restrictions we now expect developing countries to respect.</p></div>
+        <div class="col zh"><p>我经常想：如果当年我们给自己套上如今要求发展中国家遵守的同样限制，今天的欧洲还能建成多少东西？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>As a European myself, I&#x27;ve never understood this mentality.</p></div>
+        <div class="col zh"><p>作为一名欧洲人，我从来理解不了这种心态。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You have every right to be proud of what your fathers built, provided you take care of it and leave something even better for your children.</p></div>
+        <div class="col zh"><p>只要你妥善守护它，并给子孙留下更美好的东西，你当然有权利为父辈建成的成就感到自豪。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And this is where I believe the West has severely failed.</p></div>
+        <div class="col zh"><p>而我恰恰认为，西方在这件事上惨败了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Whether you&#x27;re a 20-year-old in Texas, France or Australia, the prospect of buying a house, starting a family and achieving the same standard of living your parents enjoyed at your age feels increasingly out of reach.</p></div>
+        <div class="col zh"><p>无论你是得克萨斯、法国还是澳大利亚的 20 岁年轻人，买房、成家、达到父母在你这个年纪时的生活水平，似乎都变得越来越遥不可及。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But there&#x27;s another, less obvious problem about living off your inheritance.</p></div>
+        <div class="col zh"><p>不过，“吃老本”还有一个不那么显眼的隐患。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every road, bridge, railway, tunnel, sewage system and public building constructed over the last century needs to be maintained, repaired and eventually replaced.</p></div>
+        <div class="col zh"><p>过去一个世纪建成的每一条公路、桥梁、铁路、隧道、下水道和公共建筑，都需要维护、维修，并最终更换。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And as your infrastructure ages, an increasingly large part of your resources goes towards keeping the country functioning as it already does.</p></div>
+        <div class="col zh"><p>随着基础设施不断老化，你不得不把越来越大比例的资源砸进去，仅仅为了维持国家“按原样正常运转”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>This is how you end up spending billions upon billions on infrastructure without fundamentally changing the way people live.</p></div>
+        <div class="col zh"><p>这就是为什么你最终砸下了几十亿又几十亿的基建预算，却没能从根本上改变人们的生活方式。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Renovating a century-old railway line is necessary. But building a new one can completely change the economic geography of a country. Entire cities become more attractive to businesses, previously isolated regions gain access to employment opportunities, and land that was once too far away from economic centres becomes a viable place to live.</p></div>
+        <div class="col zh"><p>翻修一条百年老铁路当然必要，但新建一条铁路能彻底改写一个国家的经济地理：整座城市对企业变得更有吸引力，原本偏远的地区获得就业机会，曾经远离经济中心的土地变得宜居。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every new piece of infrastructure creates opportunities to build something else around it.</p></div>
+        <div class="col zh"><p>每一件新的基础设施，都会在周围催生出更多可以建设的新机会。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What worries me most, however, is how decades of this mentality eventually shape the collective ambition of a population.</p></div>
+        <div class="col zh"><p>然而最令我担忧的是，几十年的这种心态最终会如何塑造整个社会的集体野心。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>At some point, a society becomes so obsessed with preserving its past that it loses its excitement for the future.</p></div>
+        <div class="col zh"><p>到了某个临界点，一个社会会如此沉迷于保护过去，以至于彻底丧失了对未来的兴奋感。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Had the generations that built the Paris we admire today been as obsessed with preserving the Paris they inherited, much of what we love about the city wouldn&#x27;t exist.</p></div>
+        <div class="col zh"><p>如果当年建造了我们今天赞叹不已的巴黎的那几代人，也同样痴迷于原封不动地保留他们继承的巴黎，那么我们爱这座城市的很多东西根本就不会存在。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When I walk through Paris, I wonder what the city looked like 100 years ago.</p></div>
+        <div class="col zh"><p>走在巴黎街头，我会好奇这座城市 100 年前是什么样。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When I walk through Hangzhou, I find myself wondering what the city will look like 10 years from now.</p></div>
+        <div class="col zh"><p>走在杭州街头，我会忍不住想象这座城市 10 年后会是什么样。</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135447971399618561.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row heading-row">
+        <div class="col en"><h2>VII. THEY KNOW EVERYTHING ABOUT US. WE KNOW NOTHING ABOUT THEM.</h2></div>
+        <div class="col zh"><h2>七、他们了解我们的一切，我们对他们却一无所知</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Without opening Google Maps, how many American cities can you name?</p></div>
+        <div class="col zh"><p>不打开 Google Maps，你能说出多少座美国城市的名字？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Probably a few dozen without putting too much thought into it.</p></div>
+        <div class="col zh"><p>大概不用怎么动脑就能报出几十个。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now, how many Chinese cities can you name?</p></div>
+        <div class="col zh"><p>现在，你能说出多少座中国城市？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Same thing with actors, singers, entrepreneurs, athletes and companies.</p></div>
+        <div class="col zh"><p>演员、歌手、企业家、运动员和公司也是如此。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And remember that we&#x27;re talking about a country with more than four times the population of the United States.</p></div>
+        <div class="col zh"><p>别忘了，我们谈论的是一个人口超过美国四倍的国家。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Most of you know who Mark Zuckerberg, Jeff Bezos and Elon Musk are. But how many of you have ever heard of Zhang Yiming?</p></div>
+        <div class="col zh"><p>你们大多数人都知道扎克伯格、贝索斯和马斯克，但有多少人听说过张一鸣？</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135441090983710720.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>Even I have no idea who this was. I asked ChatGPT to give me a random Chinese entrepreneur. I just looked it up.</p></div>
+        <div class="col zh"><p>就连我自己一开始也不知道这是谁。我让 ChatGPT 随便给我一个中国企业家名字，刚去查了查。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Some of you probably doomscroll on one of his company&#x27;s apps, TikTok.</p></div>
+        <div class="col zh"><p>但你们当中有些人，可能天天都在他公司旗下的 App——TikTok 上刷到停不下来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s a very good chance you could sit down with a 25-year-old Chinese guy in Shanghai and have a conversation about American movies you both watched growing up, European football, Western luxury brands or American politics.</p></div>
+        <div class="col zh"><p>你很有可能坐在上海一家店里，和一个 25 岁的中国年轻人畅聊你们从小一起看过的美国电影、欧洲足球、西方奢侈品牌或者美国政治。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How long do you think the conversation would last if you reversed the roles?</p></div>
+        <div class="col zh"><p>如果角色互换，你觉得这场对话能撑多久？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>One of the most fascinating things about coming to China is discovering the existence of an almost entirely parallel world.</p></div>
+        <div class="col zh"><p>来到中国最令人着迷的体验之一，就是发现了一个几乎完全平行的世界。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>An entire internet, entertainment industry, celebrity culture and technological ecosystem that hundreds of millions of people interact with daily, yet remains almost completely unknown to us.</p></div>
+        <div class="col zh"><p>一整套互联网、娱乐产业、明星文化与科技生态，数亿人每天都在其中交互，而我们对它却几乎一无所知。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In 2025, a Chinese animated movie called Ne Zha 2 became the highest-grossing animated movie in history, generating over $2 billion at the box office.</p></div>
+        <div class="col zh"><p>2025 年，一部名叫《哪吒之魔童闹海》（Ne Zha 2）的中国动画电影成为影史票房最高的动画片，全球票房突破 20 亿美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How many of you have heard about it?</p></div>
+        <div class="col zh"><p>你们有多少人听说过它？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>We spend time and energy discussing what Chinese people aren&#x27;t allowed to see on the internet. But what do WE know about China?</p></div>
+        <div class="col zh"><p>我们花了那么多时间和精力去讨论中国人不能在互联网上看到什么，但我们自己又真正了解中国多少？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For decades, Chinese entrepreneurs have been studying our companies, our products, our technologies, our business models and our mistakes. Meanwhile, we were still making jokes about the quality of the &quot;Made in China&quot; products.</p></div>
+        <div class="col zh"><p>几十年来，中国企业家一直在研究我们的公司、产品、技术、商业模式和我们犯过的错；与此同时，我们却还在拿“中国制造”的质量开玩笑。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>We thought that if China ever caught up, we&#x27;d know.</p></div>
+        <div class="col zh"><p>我们以为，如果中国真的追上来了，我们肯定会第一时间知道。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But a Chinese company can become a multibillion-dollar business, accumulate years of experience and serve hundreds of millions of customers before we even hear its name.</p></div>
+        <div class="col zh"><p>但现实是，一家中国公司完全可以在我们听过它名字之前，就已经长成数十亿美元的巨头、攒下多年经验并服务了数亿用户。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And by the time we know it exists, it&#x27;s coming after us.</p></div>
+        <div class="col zh"><p>等我们终于知道它存在时，它已经打到我们家门口了。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>VIII. THE PRICE OF WINNING</h2></div>
+        <div class="col zh"><h2>八、赢下来的代价</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Would I still be writing this if I had to find a job here tomorrow and live off a Chinese salary?</p></div>
+        <div class="col zh"><p>如果明天我必须在这里找份工作、靠一份中国本地薪水过日子，我还会写出这篇文章吗？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s something dishonest about moving to a country with a Western income, enjoying its relatively low cost of living and concluding that everyone living there enjoys a superior quality of life.</p></div>
+        <div class="col zh"><p>拿着西方的收入搬到一个生活成本相对较低的国家，享受完便宜消费后就下结论说“当地人生活质量更高”，这多少有点不诚实。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When I order food and find it cheap, I&#x27;m mentally converting the price into USD.</p></div>
+        <div class="col zh"><p>我点外卖觉得便宜，是因为我脑子里在把价格换算成美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The guy delivering it to me has a very different view.</p></div>
+        <div class="col zh"><p>但把外卖送到我手上的骑手，看到的却是完全另一回事。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Anyone genuinely interested in understanding China&#x27;s success needs to acknowledge the price at which it came.</p></div>
+        <div class="col zh"><p>任何真正想理解中国成功的人，都必须正视它付出的代价。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Imagine spending most of your childhood preparing for an examination that will largely determine which universities you&#x27;ll have access to, only to graduate and find yourself competing against millions of other young people who went through the same process.</p></div>
+        <div class="col zh"><p>想象一下：整个童年和少年时代都在准备一场在很大程度上决定你能上什么大学的考试，好不容易毕业了，却发现自己要和数百万经历了同样过程的年轻人同台肉搏。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The pressure surrounding the &quot;Gaokao&quot;, China&#x27;s national university entrance examination, is difficult to comprehend for someone who grew up in France.</p></div>
+        <div class="col zh"><p>围绕“高考”的巨大压力，对于在法国长大的人来说几乎难以想象。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And the competition is the exact same once you enter the workforce.</p></div>
+        <div class="col zh"><p>而踏入职场后的竞争，激烈程度丝毫不减。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Add to that the difficulty of purchasing an apartment in cities like Shanghai or Shenzhen, the financial responsibility of taking care of ageing parents and the increasingly expensive prospect of raising children.</p></div>
+        <div class="col zh"><p>再加上在上海或深圳这样的城市买房的难度、赡养渐老父母的经济责任，以及越来越高昂的育儿成本。</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135435164092407808.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>China recorded 7.92 million births in 2025, against 11.31 million deaths. Its population declined by 3.39 million people in a single year.</p></div>
+        <div class="col zh"><p>2025 年，中国出生人口为 792 万，死亡人口为 1131 万，单年人口净减少 339 万。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s also the question of individual freedoms and censorship, which I have no need to share to the Western readers.</p></div>
+        <div class="col zh"><p>此外还有个人自由与审查的问题，这些无需我再向西方读者赘述。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But I want to ask the young Chinese people:</p></div>
+        <div class="col zh"><p>但我想问问年轻的中国人：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If you had the financial means, the language skills and the legal right to live anywhere in the world, would you still choose to build your future in China?</p></div>
+        <div class="col zh"><p>如果你拥有足够的财力、语言能力和合法身份，可以去世界上任何地方生活，你还会选择在中国建设你的未来吗？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And why?</p></div>
+        <div class="col zh"><p>为什么？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I left France because I believed I could build a better life elsewhere. It would be incredibly hypocritical of me to dismiss the opinion of a young Chinese person who came to the same conclusion about his own country.</p></div>
+        <div class="col zh"><p>我当年离开法国，是因为我相信自己在别处能过上更好的生活。如果我对自己的祖国得出这个结论，却去否定一个对中国得出同样结论的年轻人，那未免太虚伪了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s another question that I believe will become increasingly important over the coming decades.</p></div>
+        <div class="col zh"><p>还有一个问题，我觉得在未来几十年里会变得越来越重要：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How do you convince a generation born into relative prosperity to make the same sacrifices as a generation born into poverty?</p></div>
+        <div class="col zh"><p>你怎么说服生在相对富足环境中的一代人，去作出与生在贫困中的一代人同样的牺牲？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I can understand why someone who grew up without electricity, running water or enough food would be willing to work 70 hours a week to ensure his children never experienced the same conditions.</p></div>
+        <div class="col zh"><p>我能理解，一个从小没有电、没有自来水、吃不饱饭的人，为什么愿意每周工作 70 小时，只为确保孩子不再受同样的苦。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But what exactly are you offering his grandchildren in exchange for those same 70 hours?</p></div>
+        <div class="col zh"><p>但你拿什么来交换他的孙辈同样去干那每周 70 小时？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If the entire purpose of sacrificing your own quality of life was to give your children a better one, can you really blame them for wanting to enjoy it?</p></div>
+        <div class="col zh"><p>如果当初牺牲自己生活质量的全部目的就是让下一代过得更好，那当他们想要享受这份生活时，你又怎么忍心责怪他们呢？</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>IX. MADE IN CHINA</h2></div>
+        <div class="col zh"><h2>九、中国制造</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When I was growing up, &quot;Made in China&quot; was something you said when a product was terrible.</p></div>
+        <div class="col zh"><p>在我成长的年代，“Made in China”几乎就是“质量差”的代名词。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It was almost universally associated with cheap materials, questionable quality and poorly executed copies of Western products.</p></div>
+        <div class="col zh"><p>它几乎总是和廉价材料、堪忧的品控以及拙劣模仿西方产品联系在一起。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For a very long time, it was justified.</p></div>
+        <div class="col zh"><p>而且在很长一段时间里，这种印象确实有它的道理。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In October 2024, Jim Farley, the CEO of Ford, revealed that he had a Xiaomi SU7 flown from Shanghai to Chicago, had been driving it for six months and didn&#x27;t want to give it up.</p></div>
+        <div class="col zh"><p>2024 年 10 月，福特汽车 CEO 吉姆·法利透露，他专门空运了一辆小米 SU7 从上海到芝加哥，开了六个月，至今舍不得换下来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The CEO of one of the most historically significant automobile manufacturers in the world was driving the first car ever produced by a Chinese smartphone company.</p></div>
+        <div class="col zh"><p>世界上最具历史意义的汽车巨头之一的掌门人，开着一家中国智能手机公司造出来的第一辆车。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>BYD started manufacturing rechargeable batteries in 1995, supplied companies like Motorola and Nokia, and eventually entered the automobile industry in 2003.</p></div>
+        <div class="col zh"><p>比亚迪 1995 年从制造充电电池起家，曾为摩托罗拉和诺基亚供货，最终在 2003 年切入汽车行业。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>DJI became the brand you look for when purchasing a drone. Huawei commercialised a smartphone that folds into three. DeepSeek forced the world to reconsider what it takes to develop competitive AI models. Unitree is making humanoid robots increasingly accessible.</p></div>
+        <div class="col zh"><p>大疆成了你买无人机时的默认首选；华为把三折叠智能手机做成了量产商品；DeepSeek 迫使全世界重新思考研发顶尖 AI 模型究竟需要什么；宇树科技让更多人买得起人形机器人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What exactly did we expect would happen after spending four decades teaching China how to manufacture almost everything we consume?</p></div>
+        <div class="col zh"><p>花了四十年时间手把手教中国制造出我们消费的几乎一切商品之后，我们原本指望会发生什么？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>We convinced ourselves that the valuable part of creating a product was coming up with the idea, and that manufacturing it was the relatively unimportant part we could outsource to whoever offered the cheapest labour.</p></div>
+        <div class="col zh"><p>我们说服自己：创造产品最有价值的部分是“想出点子”，至于制造出来只是相对次要的环节，外包给劳动力最便宜的地方就行。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But how much knowledge do you accumulate after manufacturing several hundred million units of a product?</p></div>
+        <div class="col zh"><p>但是，当你亲手制造出几亿件产品后，你会积累下多少隐性知识？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You know which components fail, which materials are unnecessarily expensive, which manufacturing processes could be improved and which suppliers are capable of solving a particular problem.</p></div>
+        <div class="col zh"><p>你知道哪些零件容易坏、哪些材料贵得没必要、哪道工艺还能再优化、哪个供应商能啃下某个特定难题。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Eventually, you have a pretty good idea of how to build a better version yourself.</p></div>
+        <div class="col zh"><p>到最后，你对“怎么亲手造出一个更好的版本”心里门儿清。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And then there&#x27;s the geographical advantage.</p></div>
+        <div class="col zh"><p>此外还有地理集聚优势。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Imagine you&#x27;re a young entrepreneur trying to build consumer electronics in Shenzhen. Within driving distance, you can find component suppliers, engineers, factories, tooling specialists and manufacturers capable of producing your first prototype.</p></div>
+        <div class="col zh"><p>想象你是一名在深圳做消费电子的年轻创业者：在开车可达的半径内，你能找齐元器件供应商、工程师、工厂、模具专家，以及能打磨出首版原型的制造商。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If something goes wrong, you can physically visit the factory, sit down with the engineer responsible for the component and work on a solution that same afternoon.</p></div>
+        <div class="col zh"><p>如果出了问题，你可以当天直接跑去工厂，和负责那个零件的工程师坐在一起，下午就把解决方案敲定。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now imagine doing the exact same thing from Paris, with your suppliers located 10,000 kilometres away.</p></div>
+        <div class="col zh"><p>现在想象一下你在巴黎干同样的事，供应商远在一万公里之外。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How many versions of your product could you test over the course of a year? How many mistakes could you afford? How much faster could you bring your product to market?</p></div>
+        <div class="col zh"><p>一年里你能迭代几个版本？你能承受几次试错？你的产品上市速度能快多少？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Multiply that advantage across thousands of companies, over several decades, and you start to understand the industrial advantage China has accumulated.</p></div>
+        <div class="col zh"><p>把这个优势乘以成千上万家公司、再乘以几十年，你就能明白中国攒下了怎样的工业护城河。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>We spent decades outsourcing the manufacturing of our inventions to China and we seem surprised that we also outsourced the knowledge required to invent the next ones.</p></div>
+        <div class="col zh"><p>我们花了几十年把发明的制造环节外包给中国，现在却好像很惊讶自己连“发明下一代产品的知识”也一并外包出去了。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>X. CHINA&#x27;S BIGGEST COMPETITOR IS... CHINA</h2></div>
+        <div class="col zh"><h2>十、中国最大的竞争对手是……中国</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Whenever the subject of Chinese electric vehicles comes up in Europe, the conversation usually revolves around how Volkswagen, Renault, BMW or Mercedes are supposed to compete with BYD.</p></div>
+        <div class="col zh"><p>在欧洲，每当聊起中国电动车，话题总是围绕着大众、雷诺、宝马或奔驰该怎么和比亚迪竞争。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I&#x27;m even more curious about how you&#x27;re supposed to compete with BYD if you&#x27;re another Chinese car manufacturer.</p></div>
+        <div class="col zh"><p>但我更好奇的是：如果你是另一家中国车企，你该怎么和比亚迪竞争？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Imagine spending three years and several hundred million dollars developing an electric vehicle, only for one of your competitors to announce a better-equipped model at a 20% lower price a few weeks before your launch.</p></div>
+        <div class="col zh"><p>想象你花了三年时间、烧了几亿美元研发出一款新车，结果在发布前几周，某家竞争对手宣布推出一款配置更高、价格却低 20% 的车型。</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135439275651108865.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row">
+        <div class="col en"><p>And then imagine having another ten competitors capable of doing the exact same thing.</p></div>
+        <div class="col zh"><p>然后再想象一下，你身边还有另外十家同样有能力这么干的对手。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And this phenomenon extends well beyond the automobile industry.</p></div>
+        <div class="col zh"><p>而且这种现象远远不止存在于汽车行业。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In 2025, Alibaba, JD.com and Meituan entered such an aggressive competition over instant deliveries that consumers could receive free breakfasts and drinks through promotional offers.</p></div>
+        <div class="col zh"><p>2025 年，阿里巴巴、京东和美团在即时零售外卖领域展开了极其激烈的竞争，补贴大战一度让消费者白嫖到了免费的早餐和饮品。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Try explaining to a European restaurant owner that, in China, three multibillion-dollar companies are fighting over who gets to deliver your breakfast for free.</p></div>
+        <div class="col zh"><p>你试着去向一位欧洲餐馆老板解释：在中国，三家市值千亿美元级的大公司正在抢着免费帮你送早餐。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s actually a Chinese word that describes this phenomenon:</p></div>
+        <div class="col zh"><p>中文里其实专门有一个词来形容这种现象：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Neijuan (内卷), commonly translated as involution. A situation in which everyone is forced to work increasingly hard simply to maintain their relative position.</p></div>
+        <div class="col zh"><p>内卷（Neijuan）——通常被翻译为 involution，指的是一种所有人都被迫越来越拼命、却仅仅是为了维持相对位置的处境。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It&#x27;s an absolute nightmare for a considerable number of entrepreneurs, employees and investors. Margins disappear, companies go bankrupt and enormous amounts of capital are wasted.</p></div>
+        <div class="col zh"><p>对于相当多的创业者、打工人和投资者来说，这简直是一场噩梦：利润消失、公司破产、巨额资本被烧光。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Think about the type of company that manages to survive ten years in such an environment.</p></div>
+        <div class="col zh"><p>想想看，一家能在这种炼狱里存活十年的公司，得是什么怪物。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now imagine that company entering a foreign market where its competitors have been comfortably operating with considerably higher margins and significantly longer development cycles.</p></div>
+        <div class="col zh"><p>现在想象这家公司杀进海外市场，而那里的对手们多年来一直舒适地享受着高得多的利润率和长得多的新品周期。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And the competition doesn&#x27;t stop at companies either.</p></div>
+        <div class="col zh"><p>而且竞争并不只停留在公司之间。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Shenzhen, Hangzhou, Shanghai, Beijing and Guangzhou are all competing to attract the country&#x27;s most talented graduates, entrepreneurs, researchers and businesses.</p></div>
+        <div class="col zh"><p>深圳、杭州、上海、北京和广州也在激烈争夺全国最顶尖的毕业生、创业者、研究员和企业。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Local governments offer housing incentives, research funding, financial support and preferential conditions to convince promising companies and individuals to settle in their cities.</p></div>
+        <div class="col zh"><p>地方政府开出住房补贴、科研经费、资金支持和优惠政策，只为说服有潜力的公司和人才落户自己城市。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>We considerably underestimate what happens when hundreds of millions of ambitious people compete within the same domestic market, share a common language, have access to an enormous industrial base and can immediately distribute a successful product to a population of 1.4 billion people.</p></div>
+        <div class="col zh"><p>我们严重低估了一件事的威力：当数亿充满野心的人在同一个国内市场竞争、使用同一种语言、背靠庞大的工业基础，而且一旦做出好产品就能立刻推向 14 亿人口时，究竟会发生什么。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>XI. NOW CHINA IS THE ONE BEING COPIED</h2></div>
+        <div class="col zh"><h2>十一、如今，被抄作业的轮到了中国</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>For decades, the joke was that China copied everything.</p></div>
+        <div class="col zh"><p>几十年来，段子一直是“中国什么都抄”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Today, its neighbours are copying China.</p></div>
+        <div class="col zh"><p>而今天，是它的邻居们在抄中国的作业。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Start with Vietnam.</p></div>
+        <div class="col zh"><p>先看越南。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Another country ruled by a Communist Party, and another one coming out of war and poverty. In 1986, eight years after Deng Xiaoping, it launched its own version of the reforms, called Đổi Mới.</p></div>
+        <div class="col zh"><p>同样由共产党执政，同样从战争与贫困中走出来。1986 年，在邓小平改革开放八年后，它启动了自己的改革版图，叫“革新开放（Đổi Mới）”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Back then, GDP per capita was under $500. In 2025, it passed $5,000, and the economy grew by 8% in a single year.</p></div>
+        <div class="col zh"><p>那时越南人均 GDP 不到 500 美元；到 2025 年已突破 5000 美元，单年经济增速达到 8%。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>That same year, the Party officially named the private sector the most important driving force of the economy.</p></div>
+        <div class="col zh"><p>同一年，越南正式将私营经济定性为国民经济最重要的驱动力。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Then there&#x27;s Malaysia.</p></div>
+        <div class="col zh"><p>再看马来西亚。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In January 2025, it signed an agreement with Singapore to create a special economic zone in Johor, just across the water. The model is Shenzhen and Hong Kong: land and labour on one side, capital and global connections on the other. The zone covers nearly twice the area of Shenzhen, and more than $17 billion of investment was approved there in its first year.</p></div>
+        <div class="col zh"><p>2025 年 1 月，它与新加坡签署协议，在对岸的柔佛州设立经济特区。照搬的就是“深圳—香港”模式：一边提供土地与劳动力，另一边提供资本与全球连接。该特区面积接近深圳的两倍，首年就获批了超过 170 亿美元的投资。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And on December 12, the first passenger trains left on a new line built by a Chinese state company across the Malay Peninsula. Getting from the edge of Kuala Lumpur to Kota Bharu used to take seven hours by road. It now takes four by train.</p></div>
+        <div class="col zh"><p>12 月 12 日，一条由中国国企承建、横贯马来半岛的新铁路迎来了首批客运列车。从吉隆坡郊外到哥打巴鲁，过去开车要 7 小时，现在坐火车只要 4 小时。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now Indonesia.</p></div>
+        <div class="col zh"><p>再看印尼。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>It has the largest nickel reserves in the world, and for years it shipped the raw ore abroad for around $1 billion a year at best. In 2020, it banned raw ore exports altogether. You want Indonesian nickel? Come and process it in Indonesia.</p></div>
+        <div class="col zh"><p>它拥有全球最大的镍矿储量，但多年来只靠出口原矿赚钱，好年景一年也就约 10 亿美元。2020 年，印尼干脆彻底禁止原矿出口：想要印尼的镍？来印尼本地建厂冶炼吧。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In 2025, its nickel-related exports reached around $34 billion.</p></div>
+        <div class="col zh"><p>到了 2025 年，印尼镍相关产品出口额飙升到了约 340 亿美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And who came to build the smelters? Mostly Chinese companies.</p></div>
+        <div class="col zh"><p>是谁去帮他们建的冶炼厂？主要是中国企业。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Indonesia also bought the most visible part of the Chinese model, a high-speed train between Jakarta and Bandung. It turned a drive of up to three hours into a 45-minute ride.</p></div>
+        <div class="col zh"><p>印尼还直接采购了中国模式最显眼的标志——连接雅加达与万隆的高铁，把最长三小时的车程压缩到了 45 分钟。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Vietnam is also building its own $67 billion high-speed line.</p></div>
+        <div class="col zh"><p>越南也在筹建自己耗资 670 亿美元的高铁线路。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When Hanoi, Kuala Lumpur or Jakarta looks for an example to follow, it isn&#x27;t looking at Paris.</p></div>
+        <div class="col zh"><p>当河内、吉隆坡或雅加达寻找发展范本时，它们看的早已不是巴黎。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The West spent decades explaining to poorer countries how they should develop. China only had to show them a photo of Shenzhen in 1980, and a photo of Shenzhen today.</p></div>
+        <div class="col zh"><p>西方花了几十年教穷国应该怎么发展；中国只需要给它们看两张照片：一张是 1980 年的深圳，一张是今天的深圳。</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135451738325016576.png" alt="Article illustration" loading="lazy" /></div>
+      <div class="row heading-row">
+        <div class="col en"><h2>XII. THE COMPOUNDING EFFECT OF OPTIMISM</h2></div>
+        <div class="col zh"><h2>十二、乐观主义的复利效应</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>There&#x27;s one advantage China has that I find particularly difficult to quantify, yet I believe might be one of its most important.</p></div>
+        <div class="col zh"><p>中国有一项优势，我觉得特别难以量化，但很可能是它最重要的优势之一。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What does growing up in a country that visibly improves every five years do to your perception of what&#x27;s possible?</p></div>
+        <div class="col zh"><p>在一个每五年就能肉眼可见变好一点的国家里长大，会如何塑造你对“什么是有可能的”的认知？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Imagine being born in Hangzhou in 2000.</p></div>
+        <div class="col zh"><p>想象你 2000 年出生在杭州。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>When you&#x27;re 12 years old, your city opens its first metro line.</p></div>
+        <div class="col zh"><p>12 岁那年，你的城市开通了第一条地铁。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>By the time you&#x27;re 22, its urban rail network extends over 500 kilometres.</p></div>
+        <div class="col zh"><p>等你 22 岁时，这座城市的轨道交通线网已经超过 500 公里。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Entire neighbourhoods that didn&#x27;t exist during your childhood are now home to hundreds of thousands of people. Companies founded in your city are competing with some of the most powerful corporations in the world.</p></div>
+        <div class="col zh"><p>你童年时还不存在的整片整片城区，如今住着几十万人；诞生在你城市里的企业，正在和全球最强大的巨头正面交锋。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Your grandparents can still remember a time when owning a bicycle was a considerable financial achievement, while you&#x27;re trying to decide which electric vehicle to purchase.</p></div>
+        <div class="col zh"><p>你的祖辈还记得买得起一辆自行车就算了不起的成就，而你已经在纠结买哪一款电动汽车了。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How does witnessing this amount of progress within your own lifetime shape your expectations for the next 30 years?</p></div>
+        <div class="col zh"><p>在有生之年亲眼见证如此剧烈的进步，会如何塑造你对未来 30 年的预期？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now let me tell you what growing up in France felt like.</p></div>
+        <div class="col zh"><p>现在让我告诉你，在法国长大是什么感觉。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Since a kid, I&#x27;ve been hearing about how much better things used to be.</p></div>
+        <div class="col zh"><p>从小到大，我听到的全都是“以前有多好”。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How much easier it was to purchase a house. How much safer certain neighbourhoods were. How much better the education system was. How much more purchasing power people had. How my generation would probably have to work longer to receive a smaller pension.</p></div>
+        <div class="col zh"><p>以前买房有多容易、某些街区以前有多安全、教育系统以前有多棒、人们的购买力以前有多强、我们这一代以后大概率得工作更久却领更少的养老金。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What happens to an entire generation that grows up constantly hearing that the best years of its country are behind it?</p></div>
+        <div class="col zh"><p>如果整整一代人都是在“自己国家最好的日子已经过去了”的耳濡目染中长大的，会发生什么？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And more importantly, how does that influence the decisions these people make once they become adults?</p></div>
+        <div class="col zh"><p>更重要的是，这会如何影响他们成年后做出的每一个决定？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>If you genuinely believe that your city will be twice as prosperous in 20 years, purchasing property there makes sense. Starting a business makes sense. Investing your savings locally makes sense. Building a family there makes sense.</p></div>
+        <div class="col zh"><p>如果你真心相信自己所在的城市 20 年后会繁荣两倍，那么在这里买房很合理，创业很合理，把积蓄投在本地很合理，在这里安家立业也很合理。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You&#x27;re willing to accept a certain amount of discomfort and financial risk today because you expect to participate in something considerably bigger tomorrow.</p></div>
+        <div class="col zh"><p>你愿意承受眼下的一些不适与财务风险，因为你期待着参与一个大得多的明天。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But if you believe your country is slowly deteriorating, your priorities change.</p></div>
+        <div class="col zh"><p>但如果你认为自己的国家正在慢慢变糟，你的优先级就会彻底改写。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You start thinking about protecting what you already have. Moving your capital elsewhere. Obtaining a second passport. Finding a better country to raise your children in.</p></div>
+        <div class="col zh"><p>你会开始想着保住已有的东西、把资金转到海外、弄一本第二本护照、找一个更适合抚养孩子的国家。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And this is where things become particularly interesting.</p></div>
+        <div class="col zh"><p>事情在这里变得格外有趣起来：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Optimism compounds. So does pessimism.</p></div>
+        <div class="col zh"><p>乐观会产生复利，悲观同样如此。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The entrepreneur who believes in the future of his city opens a business. That business creates employment, attracts talent, generates tax revenue and gives other entrepreneurs a reason to settle nearby.</p></div>
+        <div class="col zh"><p>相信自己城市未来的创业者会开公司；公司创造就业、吸引人才、贡献税收，又给其他创业者提供了来这里扎根的理由。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>His initial optimism contributes to creating the very future he was optimistic about.</p></div>
+        <div class="col zh"><p>他最初的乐观，亲手促成了他所乐观的那个未来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The opposite is equally true.</p></div>
+        <div class="col zh"><p>反过来也完全成立。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every talented individual who leaves a country because he no longer believes in its future contributes, in some small way, to making his prediction come true.</p></div>
+        <div class="col zh"><p>每一个因为不再相信祖国未来而选择离开的优秀人才，都在某种微小却真实的方式里，亲手让自己的悲观预言变成了现实。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I don&#x27;t think every Chinese person is optimistic about the future. The economic difficulties, employment pressures and demographic issues I&#x27;ve mentioned earlier give young Chinese people plenty of legitimate reasons to be concerned.</p></div>
+        <div class="col zh"><p>我不觉得每个中国人都对未来充满乐观。我前面提到的经济困难、就业压力和人口问题，确实给了年轻中国人很多合理的担忧理由。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But there&#x27;s an enormous psychological difference between experiencing a difficult period after witnessing 30 years of extraordinary progress and experiencing another difficult period after spending 30 years hearing about your country&#x27;s decline.</p></div>
+        <div class="col zh"><p>但是，“亲历了 30 年非凡进步后遭遇一段困难时期”，与“听了 30 年国家衰落后又遭遇一段困难时期”，这两者之间的心理落差是巨大的。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I don&#x27;t think a civilisation can remain dominant once most of its own people stop believing in its future.</p></div>
+        <div class="col zh"><p>我认为，一旦一个文明里的大多数国民不再相信自己的未来，这个文明就不可能继续保持主导地位。</p></div>
+      </div>
+      <div class="media-block"><img src="va1ag-chinese-already-won-assets/2135440719343144960.jpg" alt="Article illustration" loading="lazy" /></div>
+      <div class="row heading-row">
+        <div class="col en"><h2>XIII. THE EMPEROR&#x27;S LETTER</h2></div>
+        <div class="col zh"><h2>十三、皇帝的回信</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In 1793, a British delegation arrived in China with the best things Europe knew how to make. Telescopes, clocks, scientific instruments, even a hot-air balloon. They wanted to open up trade.</p></div>
+        <div class="col zh"><p>1793 年，一支英国使团带着当时欧洲所能制造的顶尖器物来到中国：望远镜、钟表、科学仪器，甚至还有一个热气球。他们希望能打开通商大门。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Emperor Qianlong sent them home with a letter for King George III. China already had everything it needed, he wrote, and had no use for what Britain was making.</p></div>
+        <div class="col zh"><p>乾隆皇帝打发他们回去，捎给英王乔治三世一封回信，信里写道：中国地大物博、无所不有，根本用不着英国造的东西。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You could almost understand him. China was the largest economy on the planet. What could it possibly need from a small island on the other side of the world?</p></div>
+        <div class="col zh"><p>你几乎能理解他：当时中国是地球上最大的经济体，怎么可能还需要遥远世界另一头一座小岛上的玩意？</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Less than 50 years later, British warships were sailing up the Yangtze.</p></div>
+        <div class="col zh"><p>不到 50 年后，英国战舰就开进了长江。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>China hadn&#x27;t become less intelligent or less hard-working in the meantime. It had been first for so long that it stopped paying attention to what everybody else was building.</p></div>
+        <div class="col zh"><p>在这期间，中国人并没有变笨，也没有变懒。它只是在第一名的位置上坐得太久了，久到停止去留意其他所有人都在造什么。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Now open the comments under any video of a Chinese city.</p></div>
+        <div class="col zh"><p>现在，打开任何一条展示中国城市的视频，翻翻下面的评论区吧：</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>&quot;It&#x27;s fake.&quot;</p></div>
+        <div class="col zh"><p>“假的。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>&quot;It&#x27;s propaganda.&quot;</p></div>
+        <div class="col zh"><p>“这是宣传。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>&quot;It will collapse within five years.&quot;</p></div>
+        <div class="col zh"><p>“五年之内必崩。”</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>We&#x27;re the ones writing the Emperor&#x27;s letter.</p></div>
+        <div class="col zh"><p>如今在写那封“皇帝回信”的，正是我们自己。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I&#x27;m not telling you to move to China.</p></div>
+        <div class="col zh"><p>我不是劝你搬来中国。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>But come and see it. Then go home, walk through your own city and count the cranes.</p></div>
+        <div class="col zh"><p>但请亲自来看看。然后回家，走过你自己的城市，抬头数一数那里有几台塔吊。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>I left Europe because I didn&#x27;t believe the future would be built there.</p></div>
+        <div class="col zh"><p>我离开欧洲，是因为我不相信未来会在那里建成。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>And I&#x27;m one of the people who could have stayed and built it.</p></div>
+        <div class="col zh"><p>而我，本是原本可以留在那里亲手建设它的人之一。</p></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留全部 10 张原文配图 · 依据 Valag (@va1ag) 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
+

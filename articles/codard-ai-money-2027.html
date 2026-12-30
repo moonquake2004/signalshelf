@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 年如何用 AI 赚钱：10 种已被验证的方法 | How People Will Make Money with AI in 2027 (10 Proven Ways)</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe8;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2da;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    html.dark {
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-alt: #23262c;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2d3139;
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand a { text-decoration: none; color: inherit; opacity: 0.78; }
+    .brand a:hover { opacity: 1; }
+    .brand-tag { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-group { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    button { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { color: var(--text); }
+    button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .theme-btn { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; color: var(--text); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 32px; }
+    .hero-cover { width: 100%; max-height: 440px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-content { padding: 32px 36px 30px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 800; }
+    .hero .title-en { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2.3vw, 24px); line-height: 1.35; color: var(--text-muted); margin: 0; font-weight: 500; }
+
+    .article-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      align-items: start; transition: border-color 0.15s ease;
+    }
+    .row:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+    .row.heading-row {
+      background: transparent; border: none; border-bottom: 2px solid var(--border);
+      border-radius: 0; padding: 26px 4px 12px; margin-top: 10px;
+    }
+    .row.heading-row h2 { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text); }
+    .row.heading-row .en h2 { font-family: Georgia, "Times New Roman", serif; color: var(--text-muted); font-size: 19px; }
+
+    .row.quote-row {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+    }
+
+    .col p { margin: 0; font-size: 15.5px; line-height: 1.78; }
+    .col.en p { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72; color: color-mix(in srgb, var(--text) 90%, var(--text-muted)); }
+
+    .bullet { display: flex; gap: 10px; align-items: flex-start; }
+    .bullet-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
+
+    .media-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .media-block img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    body.mode-stacked .row { grid-template-columns: 1fr; gap: 10px; }
+    body.mode-stacked .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    body.mode-en .row { grid-template-columns: 1fr; }
+    body.mode-en .col.zh { display: none; }
+    body.mode-zh .row { grid-template-columns: 1fr; }
+    body.mode-zh .col.en { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-content { padding: 22px 20px; }
+      .row { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+      .col.en { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+      body.mode-en .col.en, body.mode-zh .col.en { border-bottom: none; padding-bottom: 0; }
+    }
+
+    footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+
+</head>
+<body class="mode-side">
+  <div class="progress-bar" id="progress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../index.html">← 返回信号书架</a>
+        <span class="brand-tag">中英对照</span>
+      </div>
+      <div class="controls">
+        <div class="btn-group" role="group" aria-label="阅读模式">
+          <button class="active" data-mode="mode-side">并排对照</button>
+          <button data-mode="mode-stacked">逐段对照</button>
+          <button data-mode="mode-zh">仅中文</button>
+          <button data-mode="mode-en">仅英文</button>
+        </div>
+        <button class="theme-btn" id="themeBtn">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-cover" src="codard-ai-money-2027-assets/cover.jpg" alt="Cover illustration" />
+      <div class="hero-content">
+        <div class="meta">
+          <span>作者：Codard (@0xcodard)</span>
+          <span>发布时间：2026-12-26</span>
+          <a href="https://x.com/0xcodard/status/2136817186866069698" target="_blank" rel="noopener noreferrer">查看 X 原文 ↗</a>
+        </div>
+        <h1>2027 年如何用 AI 赚钱：10 种已被验证的方法</h1>
+        <p class="title-en">How People Will Make Money with AI in 2027 (10 Proven Ways)</p>
+      </div>
+    </section>
+
+    <div class="article-body">
+      <div class="row">
+        <div class="col en"><p>Ten AI businesses you can start this month with under $100. Exactly what each one is, how to start, what it pays, and a Grok Bot prompt that does the first hour of work for you. The first one can pay you inside 14 days.</p></div>
+        <div class="col zh"><p>十门本月花不到 100 美元就能启动的 AI 生意。每一门都写清了它是什么、怎么起步、能赚多少，还附上一条直接替你干完头一小时活的 Grok Bot 提示词。排在第一的那一门，14 天内就能让你见到回头钱。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>In 2023, a business that wanted 30 short videos, a weekly newsletter, a new website and someone to answer the phone had to hire four different people. In 2027, one person with AI can make the first version of all four in a single day.</p></div>
+        <div class="col zh"><p>2023 年，一家企业如果想要 30 条短视频、一份每周简报、一个新网站外加一个接电话的人，必须雇四个人；到了 2027 年，一个人带着 AI，一天就能把这四样的第一版全做出来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Businesses still pay the old prices for every one of them. That&#x27;s the opportunity, in one sentence.</p></div>
+        <div class="col zh"><p>而企业至今依然在为这四样支付“旧时代的价格”。用一句话概括，这就是机会所在。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Making the work got far cheaper. The price of the result barely moved. A local gym still pays thousands for a website. A skincare brand still pays hundreds for one short ad. You sit in the middle, with AI as your staff, and keep the difference.</p></div>
+        <div class="col zh"><p>把活儿做出来的成本暴跌了，但结果的售价几乎没动。本地健身房依然花几千美元做网站，护肤品牌依然花几百美元买一条短广告。你坐在中间，把 AI 当员工，赚走其中的差价。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>You don&#x27;t need special software to start. Every business below begins with a free AI chat and under $100. If you want AI agents doing the grunt work around the clock, every prompt here is written for Grok Bot.</p></div>
+        <div class="col zh"><p>起步不需要任何昂贵的专业软件。下面每一门生意，都可以从一个免费 AI 对话框和不到 100 美元开始。如果你想让 AI Agent 全天候帮你干脏活累活，本文所有提示词都已针对 Grok Bot 写好。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The 10 are ordered from easiest to start to most technical. Number 10 is last for a reason. It pays the most, every month, and clients rarely cancel.</p></div>
+        <div class="col zh"><p>这 10 门生意按照“从最容易起步”到“技术门槛最高”排序。第 10 个压轴是有原因的：它每月赚得最多，而且客户极少退订。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>The cheat sheet</h2></div>
+        <div class="col zh"><h2>速查清单</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Read this first, then jump to the one that fits you.</p></div>
+        <div class="col zh"><p>先看这里，然后直接跳到适合你的那一门。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI clipping pages: first dollar in 7 to 14 days. Month-6 range: $300 to $3,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>AI 切片号：7 到 14 天内赚到第一笔钱。第 6 个月区间：每月 300 至 3000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Faceless YouTube channels: first dollar in 30 to 90 days. Month-6 range: $300 to $5,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>不露脸 YouTube 频道：30 到 90 天内赚到第一笔钱。第 6 个月区间：每月 300 至 5000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI UGC video ads: first dollar in 7 to 21 days. Month-6 range: $500 to $5,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>AI UGC 视频广告：7 到 21 天内赚到第一笔钱。第 6 个月区间：每月 500 至 5000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI product photos for online stores: first dollar in 3 to 10 days. Month-6 range: $500 to $4,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>网店 AI 产品图：3 到 10 天内赚到第一笔钱。第 6 个月区间：每月 500 至 4000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI newsletters: first dollar in 60 to 90 days. Month-6 range: $500 to $5,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>AI 邮件简报（Newsletters）：60 到 90 天内赚到第一笔钱。第 6 个月区间：每月 500 至 5000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI tutors and interactive courses: first dollar in 30 to 60 days. Month-6 range: $500 to $5,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>AI 导师与互动课程：30 到 60 天内赚到第一笔钱。第 6 个月区间：每月 500 至 5000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Websites and booking apps for local businesses: first dollar in 7 to 21 days. Month-6 range: $2,000 to $8,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>本地商家网站与预约应用：7 到 21 天内赚到第一笔钱。第 6 个月区间：每月 2000 至 8000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI phone receptionists: first dollar in 14 to 30 days. Month-6 range: $2,000 to $8,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>AI 电话接线员：14 到 30 天内赚到第一笔钱。第 6 个月区间：每月 2000 至 8000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI-built apps and micro-tools: first dollar in 30 to 60 days. Month-6 range: $500 to $5,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>AI 构建的 App 与小工具：30 到 60 天内赚到第一笔钱。第 6 个月区间：每月 500 至 5000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>AI agents and automations for businesses: first dollar in 14 to 30 days. Month-6 range: $3,000 to $12,000.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>企业级 AI Agent 与自动化：14 到 30 天内赚到第一笔钱。第 6 个月区间：每月 3000 至 12000 美元。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Ranges assume about six months of steady work. They&#x27;re goals, not promises.</p></div>
+        <div class="col zh"><p>以上区间假设你持续稳定投入约六个月。它们是目标，而非保证。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Three rules before you pick</h2></div>
+        <div class="col zh"><h2>挑方向前的三条铁律</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>One business, one niche, 30 days. Don&#x27;t start three at once. Pick one, pick one kind of customer, and give it a full month before you judge it.</p></div>
+        <div class="col zh"><p>一门生意、一个细分市场、坚持 30 天。别同时开三个摊子。选定一个方向、锁定一类客户，扎扎实实干满一个月再做评判。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Sell to people who already pay for this. Brands already pay for ads. Local businesses already pay for websites and phone help. You&#x27;re not creating a new budget. You&#x27;re winning an old one.</p></div>
+        <div class="col zh"><p>卖给本来就在为此花钱的人。品牌本来就在买广告，本地商家本来就在买网站和雇人接电话。你不是去创造新预算，而是去赢下旧预算。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>AI drafts, you decide. AI does the first 80%. You choose the angle, check the work and put your name on it. That last 20% is what you&#x27;re paid for.</p></div>
+        <div class="col zh"><p>AI 起草，你来拍板。AI 搞定前 80%，你负责挑角度、审质量并署上自己的名字。客户付钱买的，恰恰是最后那 20%。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>1. AI clipping pages</h2></div>
+        <div class="col zh"><h2>1. AI 切片号</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The easiest first payout on this list. Brands and creators pay you for views on short clips.</p></div>
+        <div class="col zh"><p>这份清单里最容易拿到第一笔收入的玩法。品牌和创作者按你短视频切片的播放量给你付钱。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You take long videos, like podcasts, streams and interviews, cut the best 20 to 60 seconds, and post them on short-video pages you run on TikTok, Instagram and YouTube Shorts. Brands and creators fund &quot;clipping campaigns&quot; that pay you for every 1,000 views your clips get.</p></div>
+        <div class="col zh"><p>它是什么：你把播客、直播、访谈等长视频里最精彩的 20 到 60 秒剪出来，发到你在 TikTok、Instagram 和 YouTube Shorts 上运营的切片账号。品牌方和创作者会发起“切片悬赏活动”，按每 1000 次播放给你结账。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: Long videos are where content gets made. Short videos are where people actually watch. Creators have hours of footage and no time to cut it. On the biggest clipping marketplace, Content Rewards, the median campaign in November 2026 paid about $1.09 per 1,000 views, and the platform says it has paid creators over $18 million.</p></div>
+        <div class="col zh"><p>为什么现在行得通：深度内容都在长视频里诞生，但大家的注意力都花在短视频上。创作者手里有几小时素材，却没时间剪。在最大的切片撮合平台 Content Rewards 上，2026 年 11 月的活动中位价约为每千次播放 1.09 美元，平台称已向创作者支付了超过 1800 万美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A 19-year-old student joins three campaigns for business podcasts. He posts four clips a day across three pages and gets 1.5 million views in his second month, about $1,600. In month three, he shows his best page to two smaller podcasters and starts clipping for them directly at $600 a month each.</p></div>
+        <div class="col zh"><p>真实案例：一名 19 岁的学生参加了三个商业播客的切片活动。他在三个账号上每天发 4 条切片，第二个月拿下 150 万播放，赚了约 1600 美元。第三个月，他拿着数据最好的账号去找两位小型播客主，直接签下每人每月 600 美元的长期切片合作。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick a niche with long videos and loyal fans: business podcasts, sports, gaming, finance, self-improvement.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>选一个长视频多、粉丝粘性高的领域：商业播客、体育、游戏、财经、自我提升。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Join 3 active clipping campaigns. Read every rule on sources, captions and payout dates.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>加入 3 个活跃的切片悬赏活动，仔细阅读每一条关于素材来源、字幕和结账日期的规则。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Use an AI clipping tool to find 10 moments per episode. Post only the best 2.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>用 AI 切片工具每期找出 10 个高光片段，只挑最好的 2 条发布。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Post 3 to 5 clips a day per page. Copy the hooks that get the most views.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>每个账号每天发 3 到 5 条，复刻那些播放量最高的开场钩子。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>After 30 days, pitch creators directly and use your page as proof.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>坚持 30 天后，直接拿着你的账号当案例去联系创作者接私单。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: An AI clipping app (OpusClip and similar), CapCut for edits, an AI captions tool, and a spreadsheet to track views and payouts.</p></div>
+        <div class="col zh"><p>工具：AI 切片应用（OpusClip 等）、剪映/CapCut、AI 字幕工具，以及一张记录播放量与收入的表格。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $300 to $3,000 a month on 1 to 3 pages, more with direct creator deals.</p></div>
+        <div class="col zh"><p>能赚多少：运营 1 到 3 个账号每月 300 至 3000 美元；接创作者直单赚得更多。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Posting random moments. Pick the 30 seconds with a strong claim, a story or an argument, and put the hook in the first two seconds. And never break a campaign&#x27;s rules. That&#x27;s how pages lose their payouts.</p></div>
+        <div class="col zh"><p>常见误区：随手剪平淡片段。一定要挑包含强观点、故事或争论的 30 秒，并把钩子塞进前两秒。千万别违反活动规则，否则会直接丢掉佣金。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Here is the transcript of a long podcast episode: [paste transcript]. Find the 10 moments most likely to hold attention as a 30-second vertical clip. For each one, give me the start and end time, a hook under 8 words, an on-screen caption, and one sentence on why it works. Rank them from best to worst and tell me which 2 to post first.</p></div>
+        <div class="col zh"><p>这是一期长播客的逐字稿：[粘贴逐字稿]。请找出最有可能作为 30 秒竖屏切片留住观众的 10 个片段。每个片段请给出起止时间、不超过 8 个字的开场钩子、画面字幕以及一句“为什么它能火”的理由。按潜力从高到低排序，并告诉我最先发哪 2 条。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>2. Faceless YouTube channels</h2></div>
+        <div class="col zh"><h2>2. 不露脸 YouTube 频道</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Build a channel without ever showing your face. AI helps you write, voice and edit.</p></div>
+        <div class="col zh"><p>全程不用露脸就能搭起一个频道。AI 帮你完成调研、配音与剪辑。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You run a YouTube channel built from research, visuals and voiceover instead of your face: history stories, explainers, tutorials, mini documentaries. AI helps with research, scripts, voice and editing. You earn from ads, sponsors and affiliate links.</p></div>
+        <div class="col zh"><p>它是什么：你做一个靠资料调研、画面与旁白驱动的 YouTube 频道，比如历史故事、科普解析、教程或迷你纪录片。AI 协助调研、写稿、配音和剪辑，你靠广告分成、赞助和联盟推广链接赚钱。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: AI cuts a week of video work down to a day. But YouTube is strict about lazy AI content. In July 2026 it made clear that generic, repetitive or template-based videos, and AI personas discussing sensitive topics like health or money, can&#x27;t earn ad money. From February 1, 2027, new channels also need 1,000 subscribers plus 8,000 watch hours in a year, or 20 million Shorts views in 90 days, to earn from ads. So the channels that win have real research and a real point of view. That&#x27;s why most people quit, and why there&#x27;s room for you.</p></div>
+        <div class="col zh"><p>为什么现在行得通：AI 把一周的视频制作压缩到了一天。但 YouTube 对偷懒的 AI 垃圾内容卡得很严：2026 年 7 月平台明确规定，泛泛而谈、重复套模板的视频，以及讨论健康或理财等敏感话题的 AI 虚拟形象，无法获得广告收益。从 2027 年 2 月 1 日起，新频道还需一年内达到 1000 订阅加 8000 小时观看时长（或 90 天内 2000 万 Shorts 播放）才能开通广告分成。因此真正能赢的频道必须有扎实调研和真实观点——这也正是大多数人放弃、而你留有空间的原因。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A warehouse worker who loves aviation starts a channel explaining famous plane incidents in 12-minute videos. He researches each story, uses AI for scripts and visuals, and records the voiceover himself. By month five, affiliate links for flight simulators and one small sponsor bring in about $900 a month, before he even qualifies for ads.</p></div>
+        <div class="col zh"><p>真实案例：一名喜欢航空的仓库工人开了个频道，用 12 分钟的视频讲解著名空难事件。他自己查资料、用 AI 辅助写稿和配画面，再亲自录旁白。第五个月，飞行模拟器的联盟链接和一个小赞助商就为他带来了约 900 美元月收入——此时他甚至还没达到广告分成门槛。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick a topic you&#x27;d watch for hours: history, science, true stories, finance basics, a hobby you know well.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>挑一个你自己能连看几小时的主题：历史、科学、真实故事、理财基础或你精通的爱好。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Study the top 10 channels in that topic. Note what their best videos have in common.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>研究该领域排名前 10 的频道，记下它们最爆视频的共同点。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Make each video original: your research, your opinion, your voice. Use AI to speed it up, not to replace it.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>保证每期视频都是原创：你的调研、你的观点、你的声音。用 AI 加速，而不是取代你。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Post one strong video a week. Add affiliate links that truly fit.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>每周更新 1 期高质量视频，顺手附上真正契合内容的联盟链接。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pitch small sponsors once a few videos pass 10,000 views.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>等几条视频突破 1 万播放后，主动联系小型赞助商。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: A free AI chat, an AI voice tool or your own microphone, CapCut, stock footage sites and Canva for thumbnails.</p></div>
+        <div class="col zh"><p>工具：免费 AI 对话框、AI 配音工具或你自己的麦克风、CapCut、免费素材库以及做封面的 Canva。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $300 to $5,000 a month from ads, sponsors and affiliates once the channel grows. Slow at first, then it compounds.</p></div>
+        <div class="col zh"><p>能赚多少：频道起量后每月 300 至 5000 美元（广告、赞助与联盟分成）。前期慢，后期复利惊人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Mass-producing the same template video. YouTube&#x27;s rules are designed to demonetize exactly that. One great video a week beats seven forgettable ones.</p></div>
+        <div class="col zh"><p>常见误区：批量生产千篇一律的模板视频。YouTube 的规则就是专门用来给这类内容取消盈利的。一周一条精品，胜过七条没人记得的垃圾。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I&#x27;m starting a faceless YouTube channel about [topic]. Research the 10 biggest channels in this topic and their most-viewed videos from the last year, and tell me what those videos have in common. Then give me 20 original video ideas they haven&#x27;t covered, and write a full outline for the best one: a hook for the first 15 seconds, 5 sections with the key facts and sources to check, and an ending that makes people want the next video.</p></div>
+        <div class="col zh"><p>我打算开一个关于 [主题] 的不露脸 YouTube 频道。请调研该领域最大的 10 个频道以及它们过去一年播放量最高的视频，告诉我这些爆款有什么共同点。然后给我 20 个它们还没讲过的原创选题，并为最好的一题写出完整大纲：前 15 秒钩子、5 个核心章节（附需核实的关键事实与信源），以及一个让人忍不住想看下一期的结尾。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>3. AI UGC video ads</h2></div>
+        <div class="col zh"><h2>3. AI UGC 视频广告</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Brands need dozens of new ads every month. You make them without filming a thing.</p></div>
+        <div class="col zh"><p>品牌每个月都需要几十条新广告。你不用开机拍摄就能把它们做出来。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: UGC means &quot;user-generated content&quot;: short, casual videos that feel like a real customer talking about a product. Brands run them as ads on TikTok, Instagram and YouTube. You write the scripts and make the videos with AI avatars or AI voiceovers over product footage.</p></div>
+        <div class="col zh"><p>它是什么：UGC 即“用户生成内容”，指那种看起来像真实买家随手拍的口播推荐短视频。品牌会在 TikTok、Instagram 和 YouTube 上把它们当广告投。你负责写脚本，用 AI 数字人或 AI 配音配合产品素材做出视频。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: Most ads stop working within weeks, so brands test new ones constantly. An AI-made clip can cost about a dollar to produce, while a real creator&#x27;s video often costs $100 to $500. Brands still need someone who can write hooks and test them. That&#x27;s you. One rule: since July 21, 2026, TikTok requires a label on ads with realistic AI content.</p></div>
+        <div class="col zh"><p>为什么现在行得通：大多数广告几周就会疲软衰退，品牌必须不停测试新素材。用 AI 制作一条切片成本约 1 美元，而请真人创作者通常要花 100 到 500 美元。品牌依然缺一个会写钩子、懂测试的人——那个人就是你。注意一条规则：自 2026 年 7 月 21 日起，TikTok 要求对含有逼真 AI 内容的广告打上标注。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A night-shift nurse finds a small candle brand running weak ads. She sends the owner three free hook scripts, no video. The owner buys a 6-video test pack for $450. Three months later, she has three brands on monthly packs of 10 videos at $900 each.</p></div>
+        <div class="col zh"><p>真实案例：一名夜班护士发现一家小香薰蜡烛品牌的广告很弱，她免费发给老板三条开头钩子脚本（甚至没做视频）。老板花 450 美元买了一个 6 条视频的测试包。三个月后，她手握三家品牌客户，每家每月订购 10 条视频，每包 900 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Find 20 small brands running weak ads. Meta&#x27;s Ad Library shows every ad a brand is currently running.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在 Meta 广告资料库（Ad Library）里找出 20 家广告素材平庸的小品牌。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Write 3 hook scripts for each brand&#x27;s best-selling product.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>为每家品牌最畅销的产品写 3 条开头钩子脚本。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Make one sample video and send it: &quot;Here&#x27;s a test. Want 5 more with different hooks?&quot;</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>做出一条样品视频发过去：“这是一条测试稿，要不要再要 5 条不同钩子的？”</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Sell a test pack first, then a monthly pack.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先卖一个测试包，再转成按月续费套餐。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Label AI content wherever the platform requires it, and never fake a customer review or personal result.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在平台要求的地方如实标注 AI 内容，绝不伪造客户评价或虚假使用效果。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: AI avatar and voice tools, CapCut, Canva, the brand&#x27;s own product footage, Meta&#x27;s Ad Library, and a free AI chat for scripts.</p></div>
+        <div class="col zh"><p>工具：AI 数字人与配音工具、CapCut、Canva、品牌自带的产品素材、Meta 广告资料库以及写脚本的免费 AI 对话框。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $500 to $5,000 a month on 2 to 5 brands. $50 to $150 per AI video, more for packs with testing.</p></div>
+        <div class="col zh"><p>能赚多少：服务 2 到 5 个品牌每月 500 至 5000 美元。每条 AI 视频 50 至 150 美元，含测试服务的打包价更高。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Selling videos. Sell testing: &quot;5 hooks, find the winner.&quot; Brands pay for the winner, not the video.</p></div>
+        <div class="col zh"><p>常见误区：只卖“视频”。要卖“测试”：“给你 5 个钩子，帮你在投放里跑出赢家。”品牌买单的是赢家素材，而不是视频文件本身。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Find 20 small [product type] brands running ads on Meta, using the Meta Ad Library, and list their name, website, best-selling product and what&#x27;s weak about their current ads in a sheet. Then, for the top 3, write 5 UGC video scripts each, 25 to 35 seconds long, in a casual first-person voice. Use a different hook angle for each: pain, curiosity, result, comparison and myth. No fake personal results and no hype words. Show me everything before anything is sent.</p></div>
+        <div class="col zh"><p>使用 Meta Ad Library 找出 20 家正在 Meta 投广告的小型 [产品类型] 品牌，把名称、网站、热销产品以及当前广告的弱点列成表格。然后为排名前 3 的品牌各写 5 条 25 到 35 秒的口语化第一人称 UGC 视频脚本。每条使用不同的钩子角度：痛点、好奇、结果、对比和误区辟谣。不要编造虚假个人体验，也不要用夸大营销词。发出去前先全部给我过目。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>4. AI product photos for online stores</h2></div>
+        <div class="col zh"><h2>4. 网店 AI 产品图</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Online sellers need great photos. Most of theirs are bad.</p></div>
+        <div class="col zh"><p>电商卖家急需好图片，但他们大多数人的图都很烂。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You turn a seller&#x27;s plain phone photos into clean, professional product images: white-background shots for marketplaces, plus lifestyle scenes, like the product on a kitchen counter or a beach towel. AI removes backgrounds, fixes lighting and builds the scenes. You charge per product or per monthly batch.</p></div>
+        <div class="col zh"><p>它是什么：你把卖家随手拍的普通手机照片，变成干净专业的商业产品图：既有平台要求的纯白底主图，也有厨房台面、沙滩巾等生活场景图。AI 负责抠图、打光和生成场景，你按产品数或按月打包收费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: A traditional product shoot can cost hundreds of dollars and take a week. AI makes studio-looking images in minutes, and small sellers can&#x27;t afford a studio for every product.</p></div>
+        <div class="col zh"><p>为什么现在行得通：传统商业棚拍动辄花费数百美元、耗时一周；AI 几分钟就能做出影棚级效果，小卖家根本烧不起每款产品都进棚拍的钱。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A 23-year-old retail worker finds 30 Etsy candle and jewelry shops with dark, cluttered photos. She redoes three photos for 10 of them for free: &quot;Here&#x27;s your bestseller, redone. Want the rest?&quot; Four shops buy a 10-product pack for $150. By month three, six shops pay her $300 a month for every new product they launch.</p></div>
+        <div class="col zh"><p>真实案例：一名 23 岁的零售店员在 Etsy 上找了 30 家照片又暗又乱的蜡烛和饰品店，免费帮其中 10 家重做了 3 张图发过去：“这是您的爆款重修版，剩下的要不要一起做？”四家店花 150 美元买了 10 款产品包。到了第三个月，六家店每月付她 300 美元，包揽所有新品主图。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick one product type that sells on looks: candles, jewelry, skincare, home decor, clothing.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>选一个“靠颜值卖货”的品类：蜡烛、饰品、护肤品、家居装饰、服装。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Find 30 shops with weak photos on Etsy, Amazon or Shopify.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在 Etsy、Amazon 或 Shopify 上找出 30 家图片很差的店铺。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Redo 3 photos for 10 of them for free, and send the before and after.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>免费帮其中 10 家重做 3 张图，把前后对比图发给店主。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Sell a 10-product pack, then a monthly plan for new launches.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先卖 10 款产品包，再推新品上新包月套餐。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Follow each marketplace&#x27;s image rules. Amazon, for example, wants the main image on a pure white background.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>严格遵守各平台图片规范，例如亚马逊要求主图必须是纯白背景。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: AI photo editors (Photoroom and similar), an AI image generator for lifestyle scenes, Canva, and a free AI chat for listing text.</p></div>
+        <div class="col zh"><p>工具：AI 修图工具（Photoroom 等）、生成生活场景的 AI 绘图工具、Canva，以及写商品文案的免费 AI 对话框。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $500 to $4,000 a month. $10 to $30 per image, or $150 to $500 per product pack.</p></div>
+        <div class="col zh"><p>能赚多少：每月 500 至 4000 美元。每张 10 至 30 美元，或每套产品包 150 至 500 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Changing the product. AI can quietly alter a label, a color or a shape. Check every image against the real item, or the seller gets refunds and bad reviews.</p></div>
+        <div class="col zh"><p>常见误区：偷偷改了商品本身。AI 很容易悄无声息地改掉标签、颜色或形状。每一张图都要对照实物核对，否则卖家会遭遇退货和差评。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Find 30 [product type] shops on Etsy and Shopify with weak product photos (dark, cluttered or inconsistent), and list each shop&#x27;s name, link, best-selling product and what&#x27;s wrong with their photos in a sheet. Then, for the top 10, write a short, friendly message offering to redo 3 photos for free, and describe the exact lifestyle scene I should create for each bestseller. Show me everything before anything is sent.</p></div>
+        <div class="col zh"><p>在 Etsy 和 Shopify 上找出 30 家产品图很差（偏暗、杂乱或风格不统一）的 [产品类型] 店铺，将店名、链接、热销产品和图片问题列成表格。然后为前 10 家写一条简短友好的破冰消息，提出免费帮他们重做 3 张图，并为每款爆款设计具体的生活化拍摄场景描述。发出前先全部给我确认。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>5. AI newsletters</h2></div>
+        <div class="col zh"><h2>5. AI 邮件简报（Newsletters）</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>A short email for one audience. Sponsors pay to be inside it.</p></div>
+        <div class="col zh"><p>给一个精准人群发一封简短有用的邮件，赞助商就会付钱把广告塞进去。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You pick a narrow audience, like dental office managers, real estate investors or small restaurant owners, and send them a short, useful email on a set schedule. AI reads dozens of sources every morning and drafts the summary. You add the opinion and the &quot;what to do about it.&quot; You earn from sponsors, affiliate links and a paid tier.</p></div>
+        <div class="col zh"><p>它是什么：你锁定一个窄众人群（比如牙科诊所经理、房产投资者或小餐馆老板），按固定时间表发一封短小精悍的实用简报。AI 每天早上读完几十个信源起草摘要，你补充自己的判断和“下一步怎么做”。收入来自赞助、联盟链接和付费订阅档。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: People are drowning in information and will let someone filter it for them. Beehiiv says general newsletters usually earn $10 to $30 per 1,000 emails delivered, and niche audiences can earn $40 or more. A paid tier adds more: across beehiiv, the typical paid newsletter costs $10 a month.</p></div>
+        <div class="col zh"><p>为什么现在行得通：人们正被信息淹没，很乐意让别人替自己筛选。beehiiv 数据显示，大众类简报每送达 1000 封邮件通常赚 10 至 30 美元，而垂直窄众群体能赚到 40 美元以上；付费档还能额外增收，平台典型的付费简报定价为每月 10 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A former restaurant manager starts a 5-minute weekday email for independent restaurant owners: food costs, new rules, marketing ideas and one tip to use today. AI summarizes 40 sources each morning, and she adds her take. At 4,000 subscribers, she sells two sponsor slots a week to restaurant software companies and earns about $1,500 a month.</p></div>
+        <div class="col zh"><p>真实案例：一位前餐厅经理开了一份面向独立餐馆老板的工作日 5 分钟早报：食材成本、新规动向、营销点子和一条当天就能用的小技巧。AI 每天早上总结 40 个信源，她加上自己的观点。攒到 4000 订阅者时，她每周向餐饮软件公司卖两个赞助位，月入约 1500 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick an audience with money and a weekly need: office managers, contractors, investors, restaurant owners.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>挑一个有钱且有每周信息刚需的群体：行政主管、包工头、投资者、餐馆老板。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Promise one simple thing: &quot;5 bullets, 5 minutes, every weekday.&quot;</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>给出一个简单承诺：“5 条要点，5 分钟读完，每个工作日送达。”</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Set it up on beehiiv or Substack, and list 30 sources for AI to read every morning.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在 beehiiv 或 Substack 上搭建起来，列出 30 个供 AI 每天早晨抓取的信源。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Write each item in three parts: what happened, why it matters, what to do.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>每条新闻按三段写：发生了什么、为什么重要、你该怎么做。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pitch sponsors at 1,000 subscribers. Add affiliate links and a paid tier as you grow.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>达到 1000 订阅时开始找赞助商，随着规模增长加上联盟链接和付费会员。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: beehiiv or Substack, an AI chat with web search and an RSS reader.</p></div>
+        <div class="col zh"><p>工具：beehiiv 或 Substack、支持联网搜索的 AI 对话工具以及 RSS 阅读器。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: Close to nothing for the first few months. Then $500 to $5,000 a month at 3,000 to 10,000 subscribers.</p></div>
+        <div class="col zh"><p>能赚多少：头几个月几乎为零；攒到 3000 至 10000 订阅者后，每月约 500 至 5000 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Going broad. &quot;AI news&quot; competes with everyone. &quot;A brief for restaurant owners&quot; gets sponsors fast. And never send raw AI summaries. Your opinion is what people subscribe for.</p></div>
+        <div class="col zh"><p>常见误区：做得太宽泛。“AI 新闻”是在跟全世界竞争；“餐馆老板经营简报”很快就能拉到赞助。而且千万别原样群发 AI 摘要，读者订阅买单的是你的判断。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>You are the editor of a weekday newsletter for [audience]. Every morning at 6 AM, read these sources: [list of sites]. Pick the 5 stories that matter most. For each, write 2 sentences on what happened and why it matters, plus one line starting &quot;Do this:&quot; with a concrete action. Keep the whole issue under 300 words, flag anything you&#x27;re unsure about, and send me the draft to edit before it goes out.</p></div>
+        <div class="col zh"><p>你是面向 [目标受众] 的工作日早报编辑。每天早上 6 点阅读以下信源：[网站列表]。挑选最重要的 5 条新闻，每条用 2 句话说明发生了什么以及为什么重要，再加一行以“立刻行动：”开头的具体建议。全文控制在 300 词以内，标出任何你不确定的信息，发给我审校后再发送。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>6. AI tutors and interactive courses</h2></div>
+        <div class="col zh"><h2>6. AI 导师与互动课程</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>People are tired of watching courses. They want something that actually coaches them.</p></div>
+        <div class="col zh"><p>人们已经厌倦了被动看录播课，他们想要一个真正能陪练指导的教练。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You turn what you know into an AI tutor: a guided program where an AI coach asks questions, explains mistakes and adapts to each student. You sell it monthly or as a one-time program.</p></div>
+        <div class="col zh"><p>它是什么：你把自己的知识变成一位 AI 导师——一个能主动提问、拆解错题并因材施教的互动项目。按月订阅或一次性买断售卖。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: In a 2025 Harvard study published in Scientific Reports, physics students using a carefully designed AI tutor learned more than twice as much, in less time, as students in an active-learning class. Dan Koe has also argued that classic courses are getting saturated, and that the next wave is interactive learning built with AI.</p></div>
+        <div class="col zh"><p>为什么现在行得通：2025 年哈佛大学发表在《Scientific Reports》上的研究发现，使用精心设计的 AI 导师学习物理的学生，用更短的时间学到了传统主动学习课堂两倍以上的知识。Dan Koe 也指出传统课程已经饱和，下一波浪潮是用 AI 构建的互动式学习。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A math tutor builds an AI practice coach for one high school exam. It asks questions at the right level, explains mistakes step by step and sends parents a weekly progress note. She sells it to her tutoring families for $29 a month. Within four months, 90 students use it.</p></div>
+        <div class="col zh"><p>真实案例：一名数学老师针对某项高中考试做了一个 AI 刷题教练，它能按难度出题、一步步拆解错因，每周还会给家长发学习进度简报。她以每月 29 美元卖给补习家庭，四个月内就有 90 名学生在使用。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick a skill you can teach and test: an exam, a language, a software tool, a trade skill.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>选一项既能教又能测的技能：某门考试、外语、软件工具或行业手艺。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Write the lessons, the practice questions and the rules for how the AI should give feedback.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>写出课程章节、练习题以及 AI 应当如何给反馈的规则。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Build it with a custom AI assistant or an AI app builder, and test it with 5 real students.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>用自定义 AI 助手或 AI 应用构建器搭出来，先找 5 名真实学生内测。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Charge monthly once students say it helped.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>等学生反馈确实有用后，正式开启按月收费。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: A custom AI assistant tool or an AI app builder, Stripe for payments, a simple website and a free AI chat for writing lessons.</p></div>
+        <div class="col zh"><p>工具：自定义 AI 助手工具或 AI 应用构建器、收款工具 Stripe、简单落地页以及用于写讲义的免费 AI 对话框。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $500 to $5,000 a month. $19 to $99 a month per student, or $99 to $499 per program.</p></div>
+        <div class="col zh"><p>能赚多少：每月 500 至 5000 美元。每位学生每月 19 至 99 美元，或单期项目 99 至 499 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: An AI that hands out answers instead of teaching. Make it ask questions and give hints first. And check its facts, especially for anything students will be tested on.</p></div>
+        <div class="col zh"><p>常见误区：让 AI 直接甩出答案而不是引导教学。必须让它先提问、再给提示。同时务必核对事实，尤其是考试相关内容。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I want to build an AI tutor that teaches [skill] to [type of student]. Design the program: 8 lessons in order, 10 practice questions per lesson from easy to hard, and the exact rules the tutor follows when a student gets something wrong. Write its instructions so it asks one question at a time, gives a hint before any answer, and sends a weekly progress summary.</p></div>
+        <div class="col zh"><p>我想做一个教 [学生类型] 掌握 [技能] 的 AI 导师。请设计整套课程：按顺序排列的 8 节课、每节课从易到难的 10 道练习题，以及学生答错时导师应当遵循的具体引导规则。写明系统指令，让它每次只问一个问题、给答案前先给提示，并生成每周进度总结。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>7. Websites and booking apps for local businesses</h2></div>
+        <div class="col zh"><h2>7. 本地商家网站与预约应用</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The most reliable first client. Every town has hundreds of businesses with a bad website or none.</p></div>
+        <div class="col zh"><p>最靠谱的第一位客户来源。每座城市都有数百家网站很烂甚至根本没网站的商家。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You build clean websites, booking apps and simple tools for local businesses using AI website and app builders. You charge a build fee, plus a monthly care plan for hosting, edits and updates.</p></div>
+        <div class="col zh"><p>它是什么：你用 AI 建站与开发工具，为本地商家制作干净利落的网站、预约页面和小工具。先收一笔建站费，再收一份包含托管、微调与更新的月度维护费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: AI builders now let anyone describe a website in plain English and get a working site. Lovable, one of the biggest, says about 80% of the people building on it aren&#x27;t technical. A site that took a freelancer two weeks now takes you an afternoon. The owner still compares you to a $2,500 agency quote.</p></div>
+        <div class="col zh"><p>为什么现在行得通：AI 构建工具让任何人用大白话描述需求就能生成一个可运行的网站。头部平台 Lovable 称约 80% 的用户并非技术人员。过去自由职业者要干两周的网站，现在一个下午就能搞定——而老板依然会拿你去和外包公司 2500 美元的报价做对比。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A car dealership service writer finds 30 local businesses on Google Maps with outdated or missing websites. He builds free homepage mockups for 10 and sends the links. Three say yes at $900, each with a $99 monthly care plan. By month six, he keeps 12 care plans plus new builds.</p></div>
+        <div class="col zh"><p>真实案例：一名 4S 店服务顾问在 Google Maps 上找了 30 家网站过时或缺失的本地商家，免费给其中 10 家做了首页样稿并把链接发过去。三家立刻点头以 900 美元成交，且每家都签了每月 99 美元维护计划。到了第六个月，他手里握着 12 份月度维护单外加不断的新单。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Search Google Maps for 50 businesses in one trade with no site, an old site or a slow one.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在 Google Maps 上搜出同一行业的 50 家没有网站、网站老旧或加载缓慢的商家。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Build a homepage mockup with an AI builder in under an hour.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>用 AI 建站工具在 1 小时内搭出一个首页样稿。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Send the owner the link with two lines: what you built, and that it&#x27;s theirs if they like it.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>把链接发给老板，只附两句话：你做了什么、如果喜欢就可以买下。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Offer a build fee plus a monthly care plan.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>报价采用“建站费 + 月度维护计划”。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Add extras: a booking page, a quote form, Google profile cleanup.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>顺手加点增值项：在线预约页、询价表单、Google 商家资料整理。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: AI site builders like Lovable, Bolt and v0, Netlify or Vercel for hosting, Stripe for payments, and a domain registrar.</p></div>
+        <div class="col zh"><p>工具：Lovable、Bolt、v0 等 AI 建站工具，Netlify 或 Vercel 托管，Stripe 收款以及域名注册商。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $900 to $3,500 per build, plus $99 to $299 a month per care plan.</p></div>
+        <div class="col zh"><p>能赚多少：每单建站 900 至 3500 美元，外加每家每月 99 至 299 美元维护费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Building the full site before anyone pays. Mockups are free. Everything after a yes has a price, and the care plan is sold on day one.</p></div>
+        <div class="col zh"><p>常见误区：还没人付钱就把全站做完。样稿免费，点头成交后的每一步都要明码标价，而且第一天就把维护套餐一起卖出去。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Find 20 [type of business] in [city] on Google Maps with no website or a clearly outdated one, and list them in a sheet with their phone, rating and what&#x27;s wrong with their site. Then write a one-page website for the top 3: a headline with the service and the city, a click-to-call button, 3 service sections, 4 common questions, a quote request form and a spot for real reviews. Never make up reviews or facts. Show me everything before anything is sent.</p></div>
+        <div class="col zh"><p>在 Google Maps 上找出 [城市] 里 20 家没有网站或网站明显过时的 [商家类型]，把电话、评分和网站问题列成表格。然后为前 3 家撰写单页网站文案：包含服务与城市的主标题、一键拨号按钮、3 个服务板块、4 个常见问题、报价申请表单以及留给真实评价的位置。绝不编造评价或事实。发出前先全部给我确认。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>8. AI phone receptionists</h2></div>
+        <div class="col zh"><h2>8. AI 电话接线员</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Every missed call is a lost customer. AI can now answer all of them.</p></div>
+        <div class="col zh"><p>每一个漏接的电话都是流失的客户。AI 现在能接起全部来电。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You set up an AI voice receptionist for businesses that live on the phone. It answers every call, books appointments, answers common questions and texts back anyone who hung up. You charge a setup fee and a monthly fee.</p></div>
+        <div class="col zh"><p>它是什么：你为高度依赖电话接单的商家部署一位 AI 语音接线员：自动接听每通来电、预约时间、回答常见问题，并给挂断电话的访客自动发回短信。你收取一笔部署费加月费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: Speed wins customers. A Harvard Business Review study of over a million sales leads found that businesses that replied within an hour were nearly 7 times more likely to reach the buyer than those that waited longer. AI voice agents can now talk naturally, check a calendar and book a slot, any time of day.</p></div>
+        <div class="col zh"><p>为什么现在行得通：速度决定成败。《哈佛商业评论》对超过一百万条销售线索的研究发现，一小时内回复的商家联系上买家的概率是拖延商家的近 7 倍。如今的 AI 语音代理能自然对话、查日历并全天候自动预约。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A former HVAC dispatcher records himself calling a demo line at 10 PM. A friendly AI answers, asks what&#x27;s wrong and books a repair for 8 AM. He sends the video to 40 heating and plumbing companies. Five pay a $500 setup, and four stay on at $400 a month.</p></div>
+        <div class="col zh"><p>真实案例：一位前暖通空调（HVAC）调度员在晚上 10 点录下自己拨打演示热线的过程——友好的 AI 接起电话，问清故障并帮他约好了早 8 点上门维修。他把视频发给 40 家暖通和水管公司，5 家付了 500 美元部署费，其中 4 家以每月 400 美元持续续费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick one trade that lives on the phone: HVAC, plumbing, roofing, dental, med spas.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>选定一个靠电话吃饭的行业：暖通空调、水管维修、屋顶翻新、牙科、医美诊所。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Build one receptionist on an AI voice platform, and record a 2-minute demo.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在 AI 语音平台上搭好一个接线员，录一段 2 分钟演示视频。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Call 10 businesses after hours. Send the demo to every one that goes to voicemail.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>下班后打 10 家同行的电话，凡是进语音信箱的，立刻把演示视频发过去。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Charge a setup fee, then a monthly fee.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先收一笔部署费，再按月收服务费。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Tell callers they&#x27;re speaking with an AI assistant, and always offer a way to reach a human.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>主动告知来电者对方正在与 AI 助手通话，并始终保留转接人工的入口。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: AI voice agent platforms (Vapi, Retell and similar), a phone number provider like Twilio, Google Calendar and a free AI chat for scripts.</p></div>
+        <div class="col zh"><p>工具：AI 语音代理平台（Vapi、Retell 等）、号码提供商 Twilio、Google 日历以及写脚本的免费 AI 对话框。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $2,000 to $8,000 a month. $500 to $1,500 setup and $300 to $800 a month per client.</p></div>
+        <div class="col zh"><p>能赚多少：每月 2000 至 8000 美元。每家客户收 500 至 1500 美元部署费，外加每月 300 至 800 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Pitching &quot;AI.&quot; Ask how many calls they missed last month and what one job is worth. Sell that number.</p></div>
+        <div class="col zh"><p>常见误区：开口就推销“AI”。应该问他们上个月漏接了多少电话、每单平均赚多少钱——直接卖那个数字。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Help me sell AI receptionists to [trade] businesses in [city]. First, find 30 of them on Google Maps and list their name, phone, website and rating in a sheet. Then write my demo call script: a greeting under 10 words that says it&#x27;s an AI assistant, 4 questions to understand the problem, how to book a time, what to say when it doesn&#x27;t know an answer, and when to pass the call to a human. Finish with a missed-call text under 30 words. Show me everything before anything is sent.</p></div>
+        <div class="col zh"><p>帮我向 [城市] 的 [行业] 商家销售 AI 接线员。先用 Google Maps 找出 30 家商家，把店名、电话、网址和评分列成表格。然后写好演示通话脚本：不超过 10 个字且表明 AI 助手身份的开场白、4 个了解问题的问题、如何预约时间、遇到不会答的问题怎么说，以及何时转接人工。最后附一条不超过 30 字的漏接跟进短信。发出前先全部给我确认。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>9. AI-built apps and micro-tools</h2></div>
+        <div class="col zh"><h2>9. AI 构建的 App 与小工具</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Build a small tool once. Charge for it every month.</p></div>
+        <div class="col zh"><p>一次开发一个小工具，每个月持续收订阅费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You build small paid software for one specific job: a quote calculator for cleaners, a booking tool for tattoo artists, a client portal for wedding photographers. AI writes the code. You decide what it does and who it&#x27;s for. You sell it as a monthly subscription, or build custom versions for businesses.</p></div>
+        <div class="col zh"><p>它是什么：你专门为某一个具体痛点做一款小型付费软件，比如保洁公司的报价计算器、纹身师的预约工具、婚礼摄影师的客户交付门户。AI 写代码，你决定它做什么以及卖给谁。既可以按月收订阅费，也能为企业做定制版。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: Building software has gone mainstream. Lovable passed $500 million in yearly revenue in June 2026, and over a million new projects are made on it every week. But its own report found that most builders don&#x27;t make money from their projects yet. The ones who do pick one painful problem for one specific group of people, and sell to them directly.</p></div>
+        <div class="col zh"><p>为什么现在行得通：做软件已经彻底大众化。Lovable 在 2026 年 6 月年营收突破 5 亿美元，每周新增超过一百万个项目。但它的官方报告也指出，大多数开发者还没从项目里赚到钱——真正赚到钱的人，都是为一个特定人群死磕一个痛点并直接卖给他们。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A former cleaning-company owner builds a simple quote tool: cleaners enter the rooms and extras, and it creates a quote they can text to the customer. He builds it over two weekends, charges $19 a month and shares it in cleaning-business groups. In four months, 60 businesses pay for it.</p></div>
+        <div class="col zh"><p>真实案例：一位前保洁公司老板做了个极简报价工具：输入房间数和附加项，自动生成能直接发短信给客户的报价单。他用了两个周末就做完，定价每月 19 美元发进保洁老板交流群，四个月内就有 60 家企业付费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>List 10 annoying tasks in an industry you know: spreadsheets, paper forms, endless texts.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>在你熟悉的行业里列出 10 件让人抓狂的杂活：烂表格、纸质单据、没完没了的微信/短信。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick one tool that does one job.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>挑出其中一件事，做一个只干好这一件事的小工具。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Describe it to an AI app builder in plain English, one screen at a time.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>用大白话描述给 AI 应用构建器，一次只做一个界面。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Add a login and a payment page.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>加上登录和支付页面。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Give it free to 5 people for a week, fix what they hit, then charge.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>免费给 5 位目标用户试用一周，修掉卡点后再正式收费。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: Lovable, Bolt or Cursor, Supabase for data and logins, Stripe for payments, and a free AI chat for fixing bugs.</p></div>
+        <div class="col zh"><p>工具：Lovable、Bolt 或 Cursor，Supabase 做数据库和登录，Stripe 收款，以及帮你修 Bug 的免费 AI 对话框。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $500 to $5,000 a month in subscriptions, plus $2,000 to $8,000 per custom build.</p></div>
+        <div class="col zh"><p>能赚多少：订阅制每月 500 至 5000 美元，定制开发每单 2000 至 8000 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Spending months adding features before anyone uses it. Ship a rough version in two weeks and charge in week three. Paying users tell you what&#x27;s missing.</p></div>
+        <div class="col zh"><p>常见误区：还没人用就花好几个月狂堆功能。两周做出粗糙可用版，第三周就收费，真正付钱的用户会告诉你还缺什么。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I want to build a simple web app for [type of business owner]. The one job it does: [job]. Act as a product manager and a senior developer. List the screens and the data each one needs, 4 screens at most. Then write step-by-step build instructions I can paste into an AI app builder, one screen at a time, including login, a payment page and what happens right after someone pays. Finish with the 3 features to leave out of version one.</p></div>
+        <div class="col zh"><p>我想为 [商家类型] 做一个简单的 Web 应用，它只完成一件事：[核心任务]。请扮演产品经理兼高级开发工程师，列出界面及所需数据（最多 4 个界面）。然后写出可逐屏粘贴给 AI 应用构建器的分步开发指令，包含登录、支付页以及付费后的跳转流程。最后列出第一版应当刻意砍掉的 3 个功能。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>10. AI agents and automations for businesses</h2></div>
+        <div class="col zh"><h2>10. 企业级 AI Agent 与自动化</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The best one, so it&#x27;s last. Monthly fees that stack up and rarely get cancelled.</p></div>
+        <div class="col zh"><p>压轴自然是最好的一个：月费会不断叠加，而且客户极少退订。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it is: You set up AI agents that do real work inside a business every day: answer emails, follow up on quotes, chase unpaid invoices, ask happy customers for reviews, prepare a morning report and remind the owner what&#x27;s due. Tools like Grok Bot let these agents run on their own schedule, around the clock. The business pays a setup fee, then a monthly fee for you to run and improve them.</p></div>
+        <div class="col zh"><p>它是什么：你为企业部署一批每天干实活的 AI Agent：自动回邮件、跟进报价单、催收逾期账单、邀请满意客户写好评、每天早上发经营简报。像 Grok Bot 这样的工具能让这些 Agent 按日程 24 小时自动运行。客户先付部署费，之后每月付维护优化费。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Why it works now: In Salesforce&#x27;s latest survey of 3,100 small and medium businesses, half already use AI agents, but 54% say setting them up takes more technical skill than they have in-house. That gap is your business. A team of AI agents costs a fraction of a part-time assistant, and you&#x27;re the one who knows how to set it up.</p></div>
+        <div class="col zh"><p>为什么现在行得通：Salesforce 最新针对 3100 家中小企业的调查显示，一半企业已经在使用 AI Agent，但 54% 表示搭建起来所需的技术能力超出了内部水平。这道缺口就是你的生意：一支 AI Agent 团队的成本不到一位兼职助理的零头，而你正是那个懂得怎么把它搭起来的人。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Example: A former executive assistant sells &quot;an AI office team&quot; to busy owners of contracting and cleaning companies: one agent follows up on every quote after two days, one chases unpaid invoices, and one sends the owner a 7 AM summary of the day. Price: $1,500 setup and $800 a month. By month six, she has eight clients and $6,400 a month recurring.</p></div>
+        <div class="col zh"><p>真实案例：一位前高管助理向忙碌的工程承包和保洁公司老板兜售“AI 办公室团队”：一个 Agent 在报价发出两天后自动跟进，一个每周催收未付账单，一个每天早上 7 点向老板发送当日总结。定价 1500 美元部署费加每月 800 美元。到第六个月，她手里有 8 家客户，每月稳定进账 6400 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>How to start</p></div>
+        <div class="col zh"><p>如何起步</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Pick one industry with lots of admin: contractors, cleaners, clinics, agencies, property managers.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>挑一个行政杂活极多的行业：装修承包、保洁、诊所、代理商、物业管理。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Build one reusable set of 3 agents: quote follow-up, invoice chasing and a daily summary.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先做好一套可复用的 3 个 Agent 组合：报价跟进、账单催收、每日晨报。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Run them on your own work first, and record a 2-minute demo.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>先在自己的工作流里跑通，录一段 2 分钟演示视频。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Lead with their numbers: &quot;You have $12,000 in unpaid invoices. This chases them every week.&quot;</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>直接拿对方自己的数字开场：“您还有 12000 美元账单没收回来，这套系统每周自动替您温和催收。”</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Keep a human approval step for anything that sends money, signs contracts or messages customers in a new way.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>任何涉及打款、签合同或以新方式联系客户的动作，务必保留人工审批关卡。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><div class="bullet"><span class="bullet-dot"></span><p>Send a one-page report every month: tasks done, hours saved, money collected.</p></div></div>
+        <div class="col zh"><div class="bullet"><span class="bullet-dot"></span><p>每个月发一份一页纸报告：完成了多少任务、省了多少小时、追回了多少钱。</p></div></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Tools: Grok Bot or a similar AI agent platform, the client&#x27;s email, calendar and invoicing tool, and Zapier, Make or n8n.</p></div>
+        <div class="col zh"><p>工具：Grok Bot 或同类 AI Agent 平台，客户现有的邮箱、日历与开票工具，以及 Zapier、Make 或 n8n。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>What it can make: $1,000 to $3,000 setup per client and $500 to $1,500 a month. Five clients is $2,500 to $7,500 a month recurring.</p></div>
+        <div class="col zh"><p>能赚多少：每家客户部署费 1000 至 3000 美元，月费 500 至 1500 美元。签下 5 家客户就是每月 2500 至 7500 美元稳定收入。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Common mistake: Selling &quot;AI agents.&quot; Owners buy collected invoices, closed quotes and quiet mornings. The other mistake is skipping the monthly report. When clients can&#x27;t see the value, they cancel.</p></div>
+        <div class="col zh"><p>常见误区：到处推销“AI Agent”概念。老板买单的是“追回的欠款、成交的报价和清净的早晨”。另一个大坑是省掉月度报告——一旦客户看不见价值，就会退订。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Copy-paste prompt for Grok Bot:</p></div>
+        <div class="col zh"><p>直接复制给 Grok Bot 的提示词：</p></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>Set up a small AI office team for my [type of business]. Create 3 Bots: one that follows up on every open quote 2 days after it&#x27;s sent, one that reminds customers about unpaid invoices every 7 days in a polite tone, and one that sends me a summary at 7 AM with today&#x27;s jobs, overdue invoices and anything waiting on me. Write each Bot&#x27;s job description and rules, and show me every message template. Nothing goes to a customer until I approve the template.</p></div>
+        <div class="col zh"><p>帮我为 [公司类型] 搭建一支小型 AI 办公室团队，包含 3 个 Bot：一个在报价发出 2 天后自动跟进；一个每 7 天以礼貌语气提醒客户支付逾期账单；一个每天早上 7 点发给我包含今日任务、逾期账单与待办事项的晨报。写出每个 Bot 的岗位说明和规则，并展示所有消息模板。在我批准模板之前，绝不向任何客户发送消息。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>How to stack them</h2></div>
+        <div class="col zh"><h2>如何把它们叠加成组合拳</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>One business gets you started. Two or three that share skills or customers grow faster.</p></div>
+        <div class="col zh"><p>一门生意帮你起步；两三门共享技能或客户群的生意，增长速度会快得多。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The content stack (1, 2, 5): clipping, a faceless channel and a newsletter. Same skills: stories, hooks and fast editing. Target: your first $1,000 in 30 days from clipping.</p></div>
+        <div class="col zh"><p>内容组合（1 + 2 + 5）：切片号 + 不露脸频道 + 邮件简报。复用同一套核心技能：故事、钩子与快剪。目标：靠切片在 30 天内赚到第一个 1000 美元。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The brand stack (3, 4): UGC ads and product photos, sold to the same online brands that need fresh content every month. Target: $3,000 a month in retainers by month six.</p></div>
+        <div class="col zh"><p>品牌组合（3 + 4）：UGC 广告 + 产品主图，卖给同一批每月都需要新鲜素材的电商品牌。目标：第六个月做到每月 3000 美元包月收入。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The local tech stack (7, 8, 10): websites, phone receptionists and AI agents, all sold to the same local owners. One conversation can sell all three. Target: $5,000 a month recurring by month six.</p></div>
+        <div class="col zh"><p>本地技术组合（7 + 8 + 10）：网站 + 电话接线员 + AI Agent，卖给同一批本地商家老板，一次沟通就能打包卖出三样。目标：第六个月做到每月 5000 美元稳定收入。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The asset stack (6, 9): an AI tutor and a micro-tool, built once and sold every month. Target: income that keeps coming while you sleep.</p></div>
+        <div class="col zh"><p>资产组合（6 + 9）：AI 导师 + 微工具，做一次、每月持续收订阅费。目标：打造睡后依然进账的长期收入。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>Your first 7 days</h2></div>
+        <div class="col zh"><h2>你的前 7 天行动计划</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Day 1: Pick one business from the cheat sheet. Paste the master prompt below into Grok Bot.</p></div>
+        <div class="col zh"><p>第 1 天：从速查清单里选定一门生意，把下面的终极提示词粘进 Grok Bot。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Day 2: Pick your niche and write down 20 real names to pitch or join.</p></div>
+        <div class="col zh"><p>第 2 天：确定细分行业，列出 20 个真实可联系的目标对象名单。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Day 3: Build one free sample: a clip, an ad script, a photo, a first issue, a lesson, a mockup or a demo.</p></div>
+        <div class="col zh"><p>第 3 天：做出一个免费样品——一条切片、一份广告脚本、一张修图、第一期简报、一节试听课、一个首页样稿或演示视频。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Day 4: Send 10 messages or post 5 pieces.</p></div>
+        <div class="col zh"><p>第 4 天：发出 10 条开发信或发布 5 条内容。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Days 5 and 6: Send 10 more each day, follow up with anyone who didn&#x27;t reply, and improve your sample based on what people say.</p></div>
+        <div class="col zh"><p>第 5、6 天：每天再发 10 条，跟进所有未回复的人，并根据对方反馈打磨样品。</p></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>Day 7: Count your replies, views and sales. Do more of what worked. Drop what didn&#x27;t.</p></div>
+        <div class="col zh"><p>第 7 天：统计回复数、播放量与成交数。放大有效的，果断砍掉无效的。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>The master prompt for Grok Bot</h2></div>
+        <div class="col zh"><h2>给 Grok Bot 的终极主提示词</h2></div>
+      </div>
+      <div class="row quote-row">
+        <div class="col en"><p>I want to start an AI business in 2027. Here is my situation: [your job and hours free per week], [your budget], [skills you already have], [whether you&#x27;re comfortable on camera or talking to business owners]. Here are 10 options: AI clipping pages, faceless YouTube channels, AI UGC video ads, AI product photos for online stores, AI newsletters, AI tutors and interactive courses, websites and booking apps for local businesses, AI phone receptionists, AI-built apps and micro-tools, and AI agents and automations for businesses. Rank them by fit. Then give me a 7-day launch plan for the top one, find my first 20 prospects, and write my first 10 messages. Show me everything before anything is sent.</p></div>
+        <div class="col zh"><p>我想在 2027 年启动一门 AI 生意。我的现状：[目前工作与每周空闲小时数]、[预算]、[已有技能]、[是否愿意出镜或直接联系老板]。备选方案共 10 个：AI 切片号、不露脸 YouTube 频道、AI UGC 视频广告、网店 AI 产品图、AI 邮件简报、AI 导师与互动课程、本地商家网站与预约应用、AI 电话接线员、AI 构建 App 与小工具、企业级 AI Agent 与自动化。请按匹配度帮我排序，然后为排第一的选项制定 7 天启动计划、找出前 20 位潜在客户并写好前 10 条开发信。发送前先全部给我确认。</p></div>
+      </div>
+      <div class="row heading-row">
+        <div class="col en"><h2>The last thing</h2></div>
+        <div class="col zh"><h2>最后想说的话</h2></div>
+      </div>
+      <div class="row">
+        <div class="col en"><p>The gap between what AI makes cheap and what businesses still pay is open right now, and it gets smaller every month. Pick one business, send your first 10 messages tomorrow, and give it 30 days before you add another.</p></div>
+        <div class="col zh"><p>“AI 让成本暴跌”与“企业仍按旧价付费”之间的这道窗口期此刻正敞开着，而且每个月都在缩小。挑一门生意，明天就发出你的前 10 条消息，坚持干满 30 天再去叠加下一门。</p></div>
+      </div>
+    </div>
+
+    <footer>
+      信号书架 SignalShelf · 保留原文封面图 · 依据 Codard (@0xcodard) 原文完整翻译整理
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn-group button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-side', 'mode-stacked', 'mode-zh', 'mode-en');
+        document.body.classList.add(btn.dataset.mode);
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    });
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
+

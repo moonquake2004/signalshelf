@@ -15,6 +15,7 @@
 
 | 标题 | 作者 | 发布日期 | 在线阅读 |
 | :--- | :--- | :--- | :--- |
+| 2027 年如何用 AI 赚钱：10 种已被验证的方法（How People Will Make Money with AI in 2027） | Codard (`@0xcodard`) | 2026-12-26 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/codard-ai-money-2027.html) |
 | 中国人其实已经赢了（The Chinese already won） | Valag (`@va1ag`) | 2026-12-22 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/va1ag-chinese-already-won.html) |
 | AI正在校园里，制造一种新的不公平。 | 数字生命卡兹克 (`@Khazix0918`) | 2026-12-21 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/khazix-ai-campus-inequality.html) |
 | 如何在 2027 年实现 1000 倍跃迁（HOW TO 1000x YOUR 2027） | Digi (`@digiii`) | 2026-12-22 | [阅读原文](https://moonquake2004.github.io/signalshelf/articles/digiii-1000x-2027.html) |
